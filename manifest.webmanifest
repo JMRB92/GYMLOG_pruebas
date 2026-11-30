@@ -1,7 +1,7 @@
 {
-  "name": "GYM LOG",
-  "short_name": "GYM LOG",
-  "version": "1.18",
+  "name": "GYM LOG 2.0 — Pruebas",
+  "short_name": "GYM Pruebas",
+  "version": "2.0-alfa28",
   "description": "Registra tus rutinas, entrenamientos y progreso.",
   "start_url": "./",
   "scope": "./",
@@ -27,5 +27,6 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "id": "./"
 }

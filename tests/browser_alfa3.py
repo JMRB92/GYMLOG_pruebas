@@ -86,7 +86,7 @@ with sync_playwright() as p:
     page.locator('#libSearch').fill('dumbbell lateral raise')
     expect(page.locator('[data-exercise-id="excel-75"]').first).to_be_visible()
     page.locator('[data-exercise-id="excel-75"]').first.click()
-    expect(page.locator('#exerciseDetailImage')).to_have_attribute("src","assets/exercises/gl-elevacion-lateral.svg")
+    expect(page.locator('#exerciseDetailBackdrop a[href^="https://www.lyfta.app/"]')).to_be_visible()
     page.wait_for_function("document.querySelector('#exerciseDetailImage')?.naturalWidth > 0")
     page.locator('#exerciseDetailClose').click()
     page.locator('#libSearch').fill('curl de cable en polea baja a una mano')

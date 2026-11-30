@@ -27,7 +27,7 @@
  function dashboard(data,escape,at=new Date()){
   const v=weeklySummary(data.sessions,at);
   const days=['L','M','X','J','V','S','D'].map((d,i)=>'<div class="gl-day"><span>'+d+'</span><span class="gl-day-dot '+(v.days[i]?'is-done':'')+'" aria-label="'+v.days[i]+' entrenamientos">'+(v.days[i]?v.days[i]:'–')+'</span></div>').join('');
-  return '<div class="title">Tu entrenamiento</div><div class="small muted gl-home-summary">Esta semana: '+v.count+' entrenamientos · '+v.sets+' series</div>';
+  return '<div class="title">Tu entrenamiento</div><div class="small muted gl-home-summary">Esta semana: '+v.count+' entrenamientos · '+v.sets+' series · <button class="ghost" data-go="history">Historial</button></div>';
  }
  function moreMarkup(){return '<div class="title">Más herramientas</div><div class="gl-shortcuts">'+[['calculators','Calculadoras','calculator'],['history','Historial','calendar'],['timer','Temporizador','timer'],['body','Evolución corporal','progress'],['goals','Objetivos y logros','progress'],['academy','GYM LOG Academy','library'],['coach','GYM LOG Coach','workout'],['exchange','Importar y exportar','settings'],['settings','Ajustes y recuperación','settings']].map(([page,label,i])=>'<button class="gl-shortcut" data-go="'+page+'">'+icon(i)+'<span>'+label+'</span></button>').join('')+'</div><div class="card"><p class="muted small">Tus datos se guardan en este dispositivo.</p><button class="secondary" data-action="share-link">Compartir GYM LOG</button></div>'}
  root.GymUI=Object.freeze({icon,navigation,navMarkup,activePage,theme,weeklySummary,dashboard,moreMarkup});

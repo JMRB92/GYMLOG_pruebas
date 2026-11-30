@@ -451,7 +451,7 @@ function libraryView(){
  ${visible.map(e=>`<div class="card gl-library-card"><div class="row" style="gap:10px;align-items:center">
  <button type="button" class="exercise-thumb-btn" data-exercise-detail="catalog" data-exercise-id="${esc(e.id)}" aria-label="Ver imagen de ${esc(e.name)}"><img class="exercise-cover" src="${esc((e.isExcel?GymCatalog.visual(e).image:safeMediaUrl(e.imageUrl))||FALLBACK_IMAGE())}" alt="Ilustración de ${esc(e.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${esc(FALLBACK_IMAGE())}'"></button>
  <div style="min-width:0;flex:1"><button type="button" class="exercise-open" data-exercise-detail="catalog" data-exercise-id="${esc(e.id)}"><b>${esc(e.name)}</b> <span class="exercise-open-icon">ⓘ</span></button><div class="small muted">${esc(e.group)}${e.isCustom?' · Personalizado':''}</div>
- <div class="small media-links">${e.pageUrl?`<a href="${esc(e.pageUrl)}" target="_blank" rel="noopener">Ficha de ejercicio</a>`:''}
+ <div class="small media-links">${GymCatalog.visual(e).lyfta?`<a href="${esc(GymCatalog.visual(e).lyfta)}" target="_blank" rel="noopener noreferrer">Ver en LYFTA</a>`:e.pageUrl?`<a href="${esc(e.pageUrl)}" target="_blank" rel="noopener noreferrer">Ficha de ejercicio</a>`:''}
  </div></div>
  ${e.isCustom?`<button class="ghost" data-action="edit-exercise" data-id="${esc(e.id)}">Editar</button>`:''}</div></div>`).join('')}</div>${pager()}`;
 }

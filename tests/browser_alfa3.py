@@ -74,6 +74,8 @@ with sync_playwright() as p:
     page.locator('#floatingTimerClose').click()
     expect(page.locator('#floatingTimer')).to_be_hidden()
     page.locator('#nav [data-page="library"]').click()
+    expect(page.locator('.gl-lyfta-link')).to_have_attribute('href','https://www.lyfta.app/es/exercises')
+    assert page.locator('.gl-muscle-choice svg').count()==0
     page.locator('[data-lib-muscle="Pectorales"]').click()
     expect(page.locator('#libGroup')).to_have_value('Pectorales')
     page.locator('[data-lib-muscle="Todos"]').click()

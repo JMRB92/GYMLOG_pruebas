@@ -74,6 +74,9 @@ with sync_playwright() as p:
     page.locator('#floatingTimerClose').click()
     expect(page.locator('#floatingTimer')).to_be_hidden()
     page.locator('#nav [data-page="library"]').click()
+    page.locator('[data-lib-muscle="Pectorales"]').click()
+    expect(page.locator('#libGroup')).to_have_value('Pectorales')
+    page.locator('[data-lib-muscle="Todos"]').click()
     expect(page.locator('.gl-library-card')).to_have_count(24)
     assert len([x for x in state(page)['library'] if x.get('isExcel') and not x.get('legacyOnly')])==350
     page.locator('[data-action="lib-next"]').first.click()

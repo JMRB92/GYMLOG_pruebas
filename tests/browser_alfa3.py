@@ -74,9 +74,12 @@ with sync_playwright() as p:
     page.locator('#floatingTimerClose').click()
     expect(page.locator('#floatingTimer')).to_be_hidden()
     page.locator('#nav [data-page="library"]').click()
-    assert page.locator('.gl-library-card').count()<=24
+    assert 0<page.locator('.gl-library-card').count()<=24
     page.locator('[data-action="lib-next"]').first.click()
     expect(page.locator('.gl-library-pager').first).to_contain_text('2 /')
+    page.locator('#libSearch').fill('zzzz-no-existe')
+    page.locator('[data-action="lib-reset"]').click()
+    assert 0<page.locator('.gl-library-card').count()<=24
     page.locator('#libSearch').fill('barbell bench press')
     expect(page.locator('.exercise-cover').first).to_have_attribute('referrerpolicy','no-referrer')
     expect(page.locator('[data-exercise-id="excel-1"]').first).to_be_visible()

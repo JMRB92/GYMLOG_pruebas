@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 async function runTests(html){
  const results=[];const check=(name,c)=>{if(!c)throw Error('FALLO: '+name);results.push(name)};
- const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];new Function(script);check('Sintaxis completa',true);
+ const script=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(x=>x.includes('function openGymStore('));if(!script)throw Error('Script principal ausente');new Function(script);check('Sintaxis completa',true);
  // Adaptador de IndexedDB simulado: las transacciones se serializan y los abortos no alteran el almacén.
  function fakeDB(){
   let records=new Map(),tail=Promise.resolve(),fail=false;

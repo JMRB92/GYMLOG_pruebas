@@ -32,3 +32,6 @@ a,.media-links a{color:var(--gl-link)}:focus-visible{outline:2px solid var(--gl-
 .gl-muscle-figures{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:380px;margin:12px auto;text-align:center}.gl-muscle-figures svg{width:100%;max-height:250px}.gl-muscle-figures [data-muscle-zone]{cursor:pointer}.gl-muscle-figures [data-muscle-zone]:focus{stroke-width:3}
 
 .gl-report{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:13px;background:var(--surface-soft);border-radius:8px;padding:12px}
+
+/* Biblioteca ligera, imagen completa y navegación compacta */
+.gl-library-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:8px}.gl-library-grid .gl-library-card{margin:0;padding:10px;box-shadow:none}.gl-library-card .exercise-thumb-btn{flex:0 0 86px;width:86px;padding:0;min-height:0;background:transparent}.gl-library-card .exercise-cover{width:86px;height:86px;object-fit:contain;background:#fff;border-radius:8px}.gl-library-card .exercise-open{text-align:left;line-height:1.25}.gl-library-pager{display:flex;align-items:center;justify-content:space-between;margin:9px 0;gap:8px}.gl-library-pager span{font-size:13px}.gl-home-summary{margin:-4px 0 12px}.exercise-detail-image,.exercise-inline-image{object-fit:contain;background:#fff}

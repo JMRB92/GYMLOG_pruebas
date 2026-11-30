@@ -441,8 +441,8 @@ function libraryView(){
  const limit=24,pages=Math.max(1,Math.ceil(items.length/limit)),current=Math.min(pages,Math.max(1,window.glLibraryPage||1)),visible=items.slice((current-1)*limit,current*limit);
  const pager=()=>`<div class="gl-library-pager"><button class="ghost" data-action="lib-prev" ${current===1?'disabled':''}>Anterior</button><span>${current} / ${pages}</span><button class="ghost" data-action="lib-next" ${current===pages?'disabled':''}>Siguiente</button></div>`;
  return `<div class="title">Biblioteca de ejercicios</div>
- <div class="card"><p class="small muted">Ilustraciones de la biblioteca anterior y esquemas propios. Los recursos externos requieren conexión.</p>
- <div class="fieldgrid"><div><label>Buscar ejercicio</label><input id="libSearch" placeholder="Nombre o músculo" value="${esc(q)}"></div>
+ <div class="card"><p class="small muted">LYFTA es la referencia preferente. Las imágenes heredadas se mantienen provisionalmente.</p>
+ <p class="small"><a href="https://www.lyfta.app/es/exercises" target="_blank" rel="noopener noreferrer">Abrir biblioteca LYFTA</a></p><div class="fieldgrid"><div><label>Buscar ejercicio</label><input id="libSearch" placeholder="Nombre o músculo" value="${esc(q)}"></div>
  <div><label>Grupo muscular</label><select id="libGroup"><option>Todos</option>${[...new Set(source.map(e=>e.group))].sort((a,b)=>a.localeCompare(b,'es')).map(g=>`<option ${g===group?'selected':''}>${esc(g)}</option>`).join('')}</select></div></div>
  <div class="actions"><button data-action="new-exercise">＋ Crear ejercicio personal</button>
  </div></div>
@@ -512,7 +512,7 @@ function openExerciseDetail(ex){
    <div class="exercise-detail-label">Imagen del ejercicio</div>
    ${image?`<img class="exercise-detail-image" src="${esc(image)}" alt="Ilustración: ${esc(originalName)}" id="exerciseDetailImage" loading="eager" decoding="async" referrerpolicy="no-referrer">`:'<div class="exercise-detail-placeholder">Sin imagen asignada</div>'}
    ${imageEnd?`<div class="exercise-detail-label">Otra posición del movimiento</div><img class="exercise-detail-image" src="${esc(imageEnd)}" alt="Otra posición: ${esc(originalName)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'">`:''}
-   ${visual.demo?`<p><a href="${esc(visual.demo)}" target="_blank" rel="noopener noreferrer">Ver demostración del ejercicio</a></p>`:''}
+   ${visual.demo?`<p><a href="${esc(visual.demo)}" target="_blank" rel="noopener noreferrer">${visual.lyfta?"Ver ficha en LYFTA":"Ver demostración del ejercicio"}</a></p>`:''}
    ${visual.source?`<p class="small muted">Fuente: ${esc(visual.source)}</p>`:''}
    ${ref.primary?.length?`<div class="exercise-detail-label">Músculos principales</div><p>${esc(ref.primary.join(", "))}</p>`:''}${ref.secondary?.length?`<div class="exercise-detail-label">Músculos secundarios</div><p>${esc(ref.secondary.join(", "))}</p>`:''}${ref.pattern?`<p class="small muted">${esc(ref.pattern)} · ${esc(ref.equipment)}</p>`:''}${ref.instructions?`<div class="exercise-detail-label">Ejecución</div><p class="small">${esc(ref.instructions)}</p>`:'<p class="small muted">Ficha técnica pendiente de revisión.</p>'}
    ${ref.commonErrors?.length?`<div class="exercise-detail-label">Errores frecuentes</div><ul>${ref.commonErrors.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${ref.alternatives?.length?`<div class="exercise-detail-label">Alternativas (no equivalencias de carga)</div><p>${ref.alternatives.map(id=>db.library.find(x=>x.id===id)?.name).filter(Boolean).map(esc).join(' · ')}</p>`:''}

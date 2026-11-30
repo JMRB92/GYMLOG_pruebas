@@ -18,9 +18,9 @@
       "Press de banca con barra"
     ],
     "status": "Ficha técnica inicial",
-    "image": "assets/exercises/gl-press-barra.svg",
-    "source": "Redacción e ilustración originales GYM LOG",
-    "mediaStatus": "Esquema original GYM LOG Alfa 12; no es una demostración fotográfica",
+    "image": "",
+    "source": "Redacción GYM LOG",
+    "mediaStatus": "Sin imagen propia; consultar referencia externa",
     "legacyIds": [
       "excel-1"
     ],
@@ -244,9 +244,9 @@
       "Press de banca en máquina sentado"
     ],
     "status": "Ficha técnica inicial",
-    "image": "assets/exercises/press-plano-maquina.svg",
+    "image": "",
     "source": "Ilustración original GYM LOG (declarada en el catálogo anterior)",
-    "mediaStatus": "Revisión visual pendiente",
+    "mediaStatus": "Sin imagen propia; consultar referencia externa",
     "legacyIds": [
       "excel-9"
     ]
@@ -322,9 +322,9 @@
       "Flexiones"
     ],
     "status": "Ficha técnica inicial",
-    "image": "assets/exercises/gl-flexiones.svg",
-    "source": "Redacción e ilustración originales GYM LOG",
-    "mediaStatus": "Esquema original GYM LOG Alfa 12; no es una demostración fotográfica",
+    "image": "",
+    "source": "Redacción GYM LOG",
+    "mediaStatus": "Sin imagen propia; consultar referencia externa",
     "legacyIds": [
       "excel-12"
     ],
@@ -401,9 +401,9 @@
       "Extensión de tríceps en polea con cuerda"
     ],
     "status": "Ficha técnica inicial",
-    "image": "assets/exercises/triceps-polea-cuerda.svg",
+    "image": "",
     "source": "Ilustración original GYM LOG (declarada en el catálogo anterior)",
-    "mediaStatus": "Revisión visual pendiente",
+    "mediaStatus": "Sin imagen propia; consultar referencia externa",
     "legacyIds": [
       "excel-15"
     ]
@@ -753,9 +753,9 @@
       "Jalón con agarre ancho"
     ],
     "status": "Ficha técnica inicial",
-    "image": "assets/exercises/jalon-bilateral.svg",
+    "image": "",
     "source": "Ilustración original GYM LOG (declarada en el catálogo anterior)",
-    "mediaStatus": "Revisión visual pendiente",
+    "mediaStatus": "Sin imagen propia; consultar referencia externa",
     "legacyIds": [
       "excel-29"
     ]
@@ -1354,9 +1354,9 @@
       "Curl con barra"
     ],
     "status": "Ficha técnica inicial",
-    "image": "assets/exercises/gl-curl-barra.svg",
+    "image": "",
     "source": "Ilustración esquemática original GYM LOG Alfa 5",
-    "mediaStatus": "Original; revisión visual pendiente",
+    "mediaStatus": "Sin imagen propia; consultar referencia externa",
     "legacyIds": [
       "excel-51"
     ],
@@ -1440,9 +1440,9 @@
       "Curl con barra EZ"
     ],
     "status": "Ficha técnica inicial",
-    "image": "assets/exercises/curl-barra-z.svg",
+    "image": "",
     "source": "Ilustración original GYM LOG (declarada en el catálogo anterior)",
-    "mediaStatus": "Revisión visual pendiente",
+    "mediaStatus": "Sin imagen propia; consultar referencia externa",
     "legacyIds": [
       "excel-54"
     ]
@@ -1814,9 +1814,9 @@
       "Plancha"
     ],
     "status": "Ficha técnica inicial",
-    "image": "assets/exercises/gl-plancha-frontal.svg",
+    "image": "",
     "source": "Ilustración esquemática original GYM LOG Alfa 7",
-    "mediaStatus": "Original; revisión visual pendiente",
+    "mediaStatus": "Sin imagen propia; consultar referencia externa",
     "legacyIds": [
       "excel-69"
     ]
@@ -1963,9 +1963,9 @@
       "Elevación lateral con mancuernas"
     ],
     "status": "Ficha técnica inicial",
-    "image": "assets/exercises/gl-elevacion-lateral.svg",
+    "image": "",
     "source": "Ilustración esquemática original GYM LOG Alfa 5",
-    "mediaStatus": "Original; revisión visual pendiente",
+    "mediaStatus": "Sin imagen propia; consultar referencia externa",
     "legacyIds": [
       "excel-75"
     ],
@@ -2800,9 +2800,9 @@
       "Sentadillas con propio peso"
     ],
     "status": "Ficha técnica inicial",
-    "image": "assets/exercises/gl-sentadilla-libre.svg",
-    "source": "Redacción e ilustración originales GYM LOG",
-    "mediaStatus": "Esquema original GYM LOG Alfa 12; no es una demostración fotográfica",
+    "image": "",
+    "source": "Redacción GYM LOG",
+    "mediaStatus": "Sin imagen propia; consultar referencia externa",
     "legacyIds": [
       "excel-107"
     ],
@@ -2991,9 +2991,9 @@
       "Sentadilla isométrica apoyado sobre la pared"
     ],
     "status": "Ficha técnica inicial",
-    "image": "assets/exercises/gl-sentadilla-pared.svg",
+    "image": "",
     "source": "Ilustración esquemática original GYM LOG Alfa 7",
-    "mediaStatus": "Original; revisión visual pendiente",
+    "mediaStatus": "Sin imagen propia; consultar referencia externa",
     "legacyIds": [
       "excel-114"
     ]
@@ -3119,9 +3119,9 @@
       "Puente con propio peso"
     ],
     "status": "Ficha técnica inicial",
-    "image": "assets/exercises/gl-puente-gluteos.svg",
-    "source": "Redacción e ilustración originales GYM LOG",
-    "mediaStatus": "Esquema original GYM LOG Alfa 12; no es una demostración fotográfica",
+    "image": "",
+    "source": "Redacción GYM LOG",
+    "mediaStatus": "Sin imagen propia; consultar referencia externa",
     "legacyIds": [
       "excel-119"
     ],
@@ -3749,9 +3749,9 @@
       "Press inclinado en máquina"
     ],
     "status": "Ficha técnica inicial",
-    "image": "assets/exercises/press-inclinado-maquina.svg",
+    "image": "",
     "source": "Ilustración original GYM LOG (declarada en el catálogo anterior)",
-    "mediaStatus": "Revisión visual pendiente",
+    "mediaStatus": "Sin imagen propia; consultar referencia externa",
     "legacyIds": [
       "excel-144"
     ]
@@ -3775,9 +3775,9 @@
       "Press declinado en máquina"
     ],
     "status": "Ficha técnica inicial",
-    "image": "assets/exercises/press-declinado-maquina.svg",
+    "image": "",
     "source": "Ilustración original GYM LOG (declarada en el catálogo anterior)",
-    "mediaStatus": "Revisión visual pendiente",
+    "mediaStatus": "Sin imagen propia; consultar referencia externa",
     "legacyIds": [
       "excel-145"
     ]
@@ -4717,9 +4717,9 @@
       "Elevaciones laterales en máquina"
     ],
     "status": "Ficha técnica inicial",
-    "image": "assets/exercises/elevaciones-laterales-maquina.svg",
+    "image": "",
     "source": "Ilustración original GYM LOG (declarada en el catálogo anterior)",
-    "mediaStatus": "Revisión visual pendiente",
+    "mediaStatus": "Sin imagen propia; consultar referencia externa",
     "legacyIds": [
       "excel-181"
     ]

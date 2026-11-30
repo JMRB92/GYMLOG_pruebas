@@ -4,7 +4,7 @@ test('Catálogo válido y 235 identificadores antiguos conservados',()=>{C.valid
 test('95 posiciones oficiales siguen resolviendo su referencia',()=>{const slots=r.slice(0,3).flatMap(x=>x.days.flatMap(d=>d.exercises));assert.equal(slots.length,95);for(const s of slots)assert.equal(C.match(s,lib)?.id,s.referenceExerciseId)});
 test('Alias antiguo y búsqueda inglesa',()=>{assert.equal(C.match({name:'Press de banca con barra'},lib).id,'excel-1');assert.ok(C.search(lib[0],'barbell bench press'))});
 test('No fusiona variantes o coincidencias ambiguas',()=>{assert.equal(C.match({name:'ambiguo'},[{isExcel:true,id:'a',name:'ambiguo'},{isExcel:true,id:'b',name:'ambiguo'}]),null);assert.notEqual(C.match({referenceExerciseId:'excel-1'},lib).id,C.match({referenceExerciseId:'excel-6'},lib).id)});
-test('Quince ilustraciones propias declaradas y sin URLs externas',()=>{assert.equal(m.filter(x=>C.media(x)).length,15);assert.equal(C.media({id:'excel-1',image:'https://example.com/image.png'}),'');assert.ok(lib.every(x=>!x.referenceVideoUrl&&!x.pageUrl));});
+test('Ilustraciones propias retiradas y catálogo sin URLs externas almacenadas',()=>{assert.equal(m.filter(x=>C.media(x)).length,0);assert.equal(C.media({id:'excel-1',image:'https://example.com/image.png'}),'');assert.ok(lib.every(x=>!x.referenceVideoUrl&&!x.pageUrl));});
 test('Rechaza identificadores duplicados y catálogo vacío',()=>{assert.throws(()=>C.validate([m[0],m[0]]));assert.throws(()=>C.validate([]))});
 test('353 fichas técnicas iniciales originales',()=>assert.equal(m.filter(x=>x.instructions&&x.english&&x.pattern).length,353));
 
@@ -16,3 +16,5 @@ test('Las nuevas variantes poseen ID estable y descripción original',()=>{asser
 
 test('Los 218 ejercicios de las doce plantillas resuelven referencias',()=>{const slots=r.flatMap(x=>x.days.flatMap(d=>d.exercises));assert.equal(slots.length,218);for(const s of slots)assert.equal(C.match(s,lib)?.id,s.referenceExerciseId)});test('Doce fichas ampliadas con alternativas vigentes sin igualar carga',()=>{const rows=m.filter(x=>x.commonErrors?.length&&x.alternatives?.length);assert.equal(rows.length,12);for(const x of rows)assert.ok(x.alternatives.every(id=>m.some(y=>y.id===id&&!y.legacyOnly)))});
 test('Recuperación visual exacta de biblioteca anterior',()=>{assert.match(C.visual(lib[0]).image,/^https:\/\//);assert.match(C.visual(lib[0]).demo,/^https:\/\//);assert.equal(C.visual({id:'excel-1',name:'Ejercicio distinto',imageUrl:'https://example.com/a.png'}).image,'');assert.ok(lib.filter(x=>!x.legacyOnly&&C.visual(x).image).length>=200)});
+
+test('LYFTA es referencia preferente y no se usan esquemas propios',()=>{assert.match(C.visual(lib[0]).demo,/^https:\/\/www\.lyfta\.app\//);assert.equal(C.media(lib[0]),'');assert.ok(m.every(x=>!String(x.image||'').endsWith('.svg')))});

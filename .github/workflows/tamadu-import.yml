@@ -1,0 +1,36 @@
+name: Importar datos oficiales Tamadu
+on:
+  push:
+    paths: ['.github/workflows/tamadu-import.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar fuentes oficiales y comprobar esquema
+        run: |
+          mkdir -p data/tamadu
+          for f in exercises.json desc/es.json ex_images.json muscle_maps.json; do
+            dest=${f//\//-}
+            curl --fail --location --retry 3 --max-time 60 "https://tamadu.app/$f" -o "data/tamadu/$dest"
+          done
+          python - <<'PY'
+          import json, pathlib
+          for p in pathlib.Path('data/tamadu').glob('*.json'):
+              d=json.loads(p.read_text())
+              print(p, type(d).__name__, len(d))
+              if isinstance(d,dict):
+                  for k,v in list(d.items())[:12]:
+                      print(k,type(v).__name__,str(v)[:550])
+              else: print(str(d[:2])[:1500])
+          PY
+      - name: Guardar fuentes originales
+        run: |
+          printf '%s\n' 'Datos: Tamadu (https://tamadu.app/es/usar-los-datos-de-ejercicios/) y wger (https://wger.de/), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Archivos originales sin modificar.' > data/tamadu/README.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/tamadu
+          if ! git diff --cached --quiet; then git commit -m 'Importar fuentes oficiales Tamadu CC BY-SA 4.0'; git push; fi

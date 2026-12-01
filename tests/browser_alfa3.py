@@ -102,7 +102,8 @@ with sync_playwright() as p:
     expected_ids={'tamadu-'+str(x['id']) for x in source}
     actual_ids={x['id'] for x in state(page)['library']}
     assert expected_ids <= actual_ids, sorted(expected_ids-actual_ids)
-    assert 'test-ex' in actual_ids or state(page)['sessions'][0]['exercises'][0]['exerciseId']=='test-ex'
+    assert 'test-ex' in actual_ids
+    assert state(page)['sessions'][0]['exercises'][0]['exerciseId']=='test-ex'
     page.locator('[data-action="lib-next"]').first.click()
     expect(page.locator('.gl-library-pager').first).to_contain_text('2 /')
     page.locator('#libSearch').fill('zzzz-no-existe')

@@ -5,7 +5,11 @@ from playwright.sync_api import sync_playwright, expect
 BASE=os.environ.get("GYMLOG_TEST_URL","http://127.0.0.1:8765/")
 FIXTURE={"version":1,"library":[{"id":"test-ex","name":"Press de prueba","group":"Pecho","isCustom":True}],"routines":[{"id":"test-r","name":"Rutina de prueba","isTemplate":False,"active":True,"days":[{"id":"d1","name":"Día de prueba","exercises":[]}]}],"sessions":[{"id":"test-s","status":"completed","completedAt":"2026-10-15T17:30:00.000Z","routineNameSnapshot":"Rutina de prueba","dayNameSnapshot":"Día de prueba","exercises":[{"id":"test-e","exerciseId":"test-ex","exerciseNameSnapshot":"Press de prueba","sets":[{"weight":60,"reps":12,"completed":True}]}]}],"activeSession":None,"settings":{"unit":"kg","backupReminder":{"mode":"never","until":0}}}
 def ready(page):
-    page.wait_for_selector('#nav [data-page="home"]',timeout=30000)
+    try:
+        page.wait_for_selector('#nav [data-page="home"]',timeout=30000)
+    except Exception:
+        print("ARRANQUE:",page.locator('#main').inner_text()[:2500],flush=True)
+        raise
     if page.locator('#privacyAccept').count(): page.locator('#privacyAccept').click()
 def state(page):
     return page.evaluate("""() => new Promise((resolve,reject)=>{

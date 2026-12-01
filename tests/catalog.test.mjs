@@ -1,20 +1,4 @@
 import {readFileSync} from 'node:fs';import {test} from 'node:test';import assert from 'node:assert/strict';await import('../js/catalog.js');
-const C=globalThis.GymCatalog,read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8')),m=read('data/exercises-master.json'),old=read('data/exercises-fallback.json'),r=read('data/routines.json'),lib=m.map(C.toApp);
-test('Catálogo válido y 235 identificadores antiguos conservados',()=>{C.validate(m);assert.equal(m.length,353);assert.equal(m.filter(x=>!x.legacyOnly).length,350);assert.ok(old.every(x=>m.some(y=>y.id===x.id)))});
-test('95 posiciones oficiales siguen resolviendo su referencia',()=>{const slots=r.slice(0,3).flatMap(x=>x.days.flatMap(d=>d.exercises));assert.equal(slots.length,95);for(const s of slots)assert.equal(C.match(s,lib)?.id,s.referenceExerciseId)});
-test('Alias antiguo y búsqueda inglesa',()=>{assert.equal(C.match({name:'Press de banca con barra'},lib).id,'excel-1');assert.ok(C.search(lib[0],'barbell bench press'))});
-test('No fusiona variantes o coincidencias ambiguas',()=>{assert.equal(C.match({name:'ambiguo'},[{isExcel:true,id:'a',name:'ambiguo'},{isExcel:true,id:'b',name:'ambiguo'}]),null);assert.notEqual(C.match({referenceExerciseId:'excel-1'},lib).id,C.match({referenceExerciseId:'excel-6'},lib).id)});
-test('Ilustraciones propias retiradas y catálogo sin URLs externas almacenadas',()=>{assert.equal(m.filter(x=>C.media(x)).length,0);assert.equal(C.media({id:'excel-1',image:'https://example.com/image.png'}),'');assert.ok(lib.every(x=>!x.referenceVideoUrl&&!x.pageUrl));});
-test('Rechaza identificadores duplicados y catálogo vacío',()=>{assert.throws(()=>C.validate([m[0],m[0]]));assert.throws(()=>C.validate([]))});
-test('353 fichas técnicas iniciales originales',()=>assert.equal(m.filter(x=>x.instructions&&x.english&&x.pattern).length,353));
-
-test('Los tres archivos mantienen su ID y no aparecen en la selección',()=>{for(const [a,b] of [['excel-59','excel-194'],['excel-129','excel-225'],['excel-160','excel-172']]){assert.equal(C.canonicalId(a,lib),b);assert.equal(C.match({referenceExerciseId:a},lib).id,a);assert.ok(lib.find(x=>x.id===a).legacyOnly)}});
-test('Las 95 posiciones oficiales tienen ficha técnica inicial',()=>{for(const s of r.flatMap(x=>x.days.flatMap(d=>d.exercises)))assert.ok(C.match(s,lib)?.instructions)});
-test('Alias archivado encuentra ficha vigente sin cambiar la identidad del historial',()=>assert.equal(C.match({name:'Curl de cable en polea baja a una mano'},lib).id,'excel-194'));
-
-test('Las nuevas variantes poseen ID estable y descripción original',()=>{assert.equal(m.filter(x=>x.id.startsWith('gl-')).length,118);assert.ok(m.filter(x=>x.id.startsWith('gl-')).every(x=>x.instructions&&x.english))});
-
-test('Los 218 ejercicios de las doce plantillas resuelven referencias',()=>{const slots=r.flatMap(x=>x.days.flatMap(d=>d.exercises));assert.equal(slots.length,218);for(const s of slots)assert.equal(C.match(s,lib)?.id,s.referenceExerciseId)});test('Doce fichas ampliadas con alternativas vigentes sin igualar carga',()=>{const rows=m.filter(x=>x.commonErrors?.length&&x.alternatives?.length);assert.equal(rows.length,12);for(const x of rows)assert.ok(x.alternatives.every(id=>m.some(y=>y.id===id&&!y.legacyOnly)))});
-test('Recuperación visual exacta de biblioteca anterior',()=>{assert.match(C.visual(lib[0]).image,/^https:\/\//);assert.match(C.visual(lib[0]).demo,/^https:\/\//);assert.equal(C.visual({id:'excel-1',name:'Ejercicio distinto',imageUrl:'https://example.com/a.png'}).image,'');assert.ok(lib.filter(x=>!x.legacyOnly&&C.visual(x).image).length>=200)});
-
-test('LYFTA es referencia preferente y no se usan esquemas propios',()=>{assert.match(C.visual(lib[0]).demo,/^https:\/\/www\.lyfta\.app\//);assert.equal(C.media(lib[0]),'');assert.ok(m.every(x=>!String(x.image||'').endsWith('.svg')))});
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8'), C=globalThis.GymCatalog, html=read('index.html'), rows=JSON.parse(html.match(/id="embeddedCatalog">([\s\S]*?)<\/script>/)[1]), source=JSON.parse(read('data/tamadu/exercises.json')).exercises, images=JSON.parse(read('data/tamadu/ex_images.json'));
+test('Catálogo exclusivo de Tamadu con imágenes originales',()=>{C.validate(rows);assert.deepEqual(rows.map(x=>x.tamaduId),source.filter(x=>x.n?.es&&images[x.id]?.start).map(x=>x.id));for(const r of rows){assert.equal(r.id,'tamadu-'+r.tamaduId);assert.equal(C.visual(r).image,'https://tamadu.app/'+images[r.tamaduId].start);assert.ok(r.name);}});
+test('No recuperar catálogos antiguos',()=>{assert.ok(!html.includes("fetch('data/exercises-master.json')"));assert.ok(!html.includes("fetch('data/exercises-fallback.json')"));assert.ok(!read('sw.js').includes('exercises-fallback.json'));});

@@ -149,7 +149,7 @@ with sync_playwright() as p:
     ctx=browser.new_context(service_workers="block")
     fresh=json.loads(json.dumps(FIXTURE))
     fresh["activeSession"]={"id":"alfa7","routineId":"test-r","routineNameSnapshot":"Alfa 7","dayId":"d1","dayNameSnapshot":"Día de prueba","status":"active","startedAt":"2026-10-15T17:00:00.000Z","exercises":[]}
-    for i,exercise in enumerate(["excel-1","excel-54","excel-75","excel-69","gl-cardio-001","gl-mob-001"]):
+    for i,exercise in enumerate(["tamadu-75","excel-54","excel-75","excel-69","gl-cardio-001","gl-mob-001"]):
         fresh["activeSession"]["exercises"].append({"id":"a7-"+str(i),"exerciseId":exercise,"name":exercise,"exerciseNameSnapshot":exercise,"sets":[{"id":"s-"+str(i),"weight":60 if i<4 else "","reps":35 if i<4 else "","duration":600 if i>=4 else "","distance":2 if i==4 else "","completed":False}],"targetRir":2,"targetRpe":8,"rest":120,"metric":"cardio" if i==4 else "duration" if i==5 else "reps"})
     ctx.add_init_script("if(localStorage.getItem('gymlog_pruebas_db')===null)localStorage.setItem('gymlog_pruebas_db',"+json.dumps(json.dumps(fresh))+");")
     p7=ctx.new_page();p7.on("dialog",lambda d:d.accept());p7.goto(BASE);ready(p7);p7.locator('#quickResume').click()
@@ -186,7 +186,7 @@ with sync_playwright() as p:
     p7.locator('#nav [data-page="progress"]').click()
     p7.locator('[data-prog-tab="strength"]').first.click()
     p7.locator('[data-go="progress-detail"]').click()
-    p7.locator('[data-progress-ex="excel-1|"]').click()
+    p7.locator('[data-progress-ex="tamadu-75|"]').click()
     expect(p7.locator('#progressChart')).to_contain_text('35')
     assert p7.locator('#progressChart svg circle').evaluate_all("(nodes)=>nodes.every(n=>Number(n.getAttribute('cy'))>=18 && Number(n.getAttribute('cy'))<=218)")
     p7.locator('#nav [data-page="progress"]').click()

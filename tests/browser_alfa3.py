@@ -74,35 +74,26 @@ with sync_playwright() as p:
     page.locator('#floatingTimerClose').click()
     expect(page.locator('#floatingTimer')).to_be_hidden()
     page.locator('#nav [data-page="library"]').click()
-    expect(page.locator('.gl-lyfta-link')).to_have_attribute('href','https://www.lyfta.app/es/exercises')
-    assert page.locator('.gl-muscle-choice svg').count()==0
-    page.locator('[data-lib-muscle="Pectorales"]').click()
-    expect(page.locator('#libGroup')).to_have_value('Pectorales')
-    page.locator('[data-lib-muscle="Todos"]').click()
-    expect(page.locator('.gl-library-card')).to_have_count(24)
-    assert len([x for x in state(page)['library'] if x.get('isExcel') and not x.get('legacyOnly')])==350
+    page.wait_for_selector('.tamadu-body [data-muscle="4"]',timeout=20000)
+    page.locator('.tamadu-body [data-muscle="4"]').first.click()
+    expect(page.locator('#libMuscle')).to_have_value('4')
+    page.locator('[data-action="lib-reset"]').first.click()
+    page.locator('#libEquipmentMenu summary').click()
+    expect(page.locator('#libEquipmentMenu')).to_have_attribute('open','')
+    page.locator('[data-lib-equipment="Barra"]').click()
+    assert page.locator('.gl-library-card').count()>0
+    page.locator('[data-action="lib-reset"]').first.click()
+    assert len(state(page)['library'])==253
+    assert all(x['id'].startswith('tamadu-') for x in state(page)['library'])
     page.locator('[data-action="lib-next"]').first.click()
     expect(page.locator('.gl-library-pager').first).to_contain_text('2 /')
     page.locator('#libSearch').fill('zzzz-no-existe')
-    page.locator('[data-action="lib-reset"]').click()
-    assert 0<page.locator('.gl-library-card').count()<=24
-    page.locator('#libSearch').fill('barbell bench press')
-    expect(page.locator('.exercise-cover').first).to_have_attribute('referrerpolicy','no-referrer')
-    expect(page.locator('[data-exercise-id="excel-1"]').first).to_be_visible()
-    page.locator('[data-exercise-id="excel-1"]').first.click()
+    page.locator('[data-action="lib-reset"]').first.click()
+    page.locator('#libSearch').fill('Press de banca')
+    page.locator('[data-exercise-id="tamadu-73"]').first.click()
     expect(page.locator('#exerciseDetailBackdrop')).to_contain_text('Músculos principales')
     page.locator('#exerciseDetailClose').click()
-    page.locator('#libSearch').fill('dumbbell lateral raise')
-    expect(page.locator('[data-exercise-id="excel-75"]').first).to_be_visible()
-    page.locator('[data-exercise-id="excel-75"]').first.click()
-    expect(page.locator('#exerciseDetailBackdrop a[href^="https://www.lyfta.app/"]')).to_be_visible()
-    page.wait_for_function("document.querySelector('#exerciseDetailImage')?.naturalWidth > 0")
-    page.locator('#exerciseDetailClose').click()
-    page.locator('#libSearch').fill('curl de cable en polea baja a una mano')
-    expect(page.locator('[data-exercise-id="excel-194"]').first).to_be_visible()
-    assert page.locator('[data-exercise-id="excel-59"]').count()==0
-    assert any(x['id']=='excel-59' and x.get('legacyOnly') for x in state(page)['library'])
-    assert len([x for x in state(page)['library'] if x.get('isExcel') and not x.get('legacyOnly')])==350
+    assert all(e['exerciseId'].startswith('tamadu-') for r in state(page)['routines'] if r.get('isTemplate') for d in r['days'] for e in d['exercises'])
     assert not errors,errors
     ctx.close()
     # Registro avanzado: migrar sesión activa, registrar dropset y conservar datos tras recargar.
@@ -234,9 +225,9 @@ with sync_playwright() as p:
     p9.locator('[data-action="suggest-progression"]').click()
     expect(p9.locator('#progResult')).to_contain_text('62.5')
     p9.locator('#genMinutes').fill('30')
-    p9.locator('#genExclude').select_option('excel-1')
+    p9.locator('#genExclude').select_option('tamadu-73')
     p9.locator('[data-action="generate-routine"]').click();settled(p9)
-    assert all(x['exerciseId']!='excel-1' for d in next(r for r in state(p9)['routines'] if r['name']=='Rutina generada')['days'] for x in d['exercises'])
+    assert all(x['exerciseId']!='tamadu-73' for d in next(r for r in state(p9)['routines'] if r['name']=='Rutina generada')['days'] for x in d['exercises'])
     assert len(next(r for r in state(p9)['routines'] if r['name']=='Rutina generada')['days'])==4
     p9.locator('#nav [data-page="more"]').click()
     p9.locator('[data-go="calculators"]').click()
@@ -536,7 +527,7 @@ with sync_playwright() as p:
     assert state(p13)['activeSession']['startedAt'] is None
     p13.locator('[data-action="add-session-ex"]').click()
     p13.locator('#pickSearch').fill('Press de banca')
-    p13.locator('[data-pick="excel-1"]').click();settled(p13)
+    p13.locator('[data-pick="tamadu-73"]').click();settled(p13)
     p13.locator('[data-set-field="weight"]').first.fill('50');p13.locator('[data-set-field="weight"]').first.press('Tab');settled(p13)
     p13.locator('[data-set-field="reps"]').first.fill('8');p13.locator('[data-set-field="reps"]').first.press('Tab');settled(p13)
     p13.locator('[data-action="toggle-set"]').first.click();settled(p13)
@@ -623,17 +614,17 @@ with sync_playwright() as p:
     p17.locator('[data-action="session-replace-ex"]').first.click()
     p17.locator('#replacePermanent').check()
     p17.locator('#replaceSearch').fill('Press de banca')
-    p17.locator('[data-replace-id="excel-1"]').click();settled(p17)
+    p17.locator('[data-replace-id="tamadu-73"]').click();settled(p17)
     data17=state(p17)
     assert data17['sessions']==historical
-    assert next(r for r in data17['routines'] if r['id']=='test-r')['days'][0]['exercises'][0]['exerciseId']=='excel-1'
+    assert next(r for r in data17['routines'] if r['id']=='test-r')['days'][0]['exercises'][0]['exerciseId']=='tamadu-73'
     assert data17['activeSession']['exercises'][0]['rest']==90
     assert data17['activeSession']['exercises'][0]['techniquePlan']['blocks']==[{'reps':3,'pause':20},{'reps':2,'pause':15}]
     assert not data17['activeSession']['exercises'][0]['sets'][0].get('completed')
     assert not data17['activeSession']['exercises'][0]['sets'][0].get('type')
     p17.reload();ready(p17)
     assert state(p17)['sessions']==historical
-    assert state(p17)['activeSession']['exercises'][0]['exerciseId']=='excel-1'
+    assert state(p17)['activeSession']['exercises'][0]['exerciseId']=='tamadu-73'
     p17.locator('#quickResume').click()
     p17.locator('[data-action="edit-set-tech"]').first.click()
     p17.locator('#applyTechPlan').click()

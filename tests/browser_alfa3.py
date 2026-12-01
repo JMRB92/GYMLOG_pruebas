@@ -184,10 +184,13 @@ with sync_playwright() as p:
     saved=[s for s in state(p7)['sessions'] if s['id']=='alfa7'][0]
     assert saved['exercises'][4]['sets'][0]['distance']==2 and saved['exercises'][5]['sets'][0]['duration']==600
     p7.locator('#nav [data-page="progress"]').click()
+    p7.locator('[data-prog-tab="strength"]').first.click()
     p7.locator('[data-go="progress-detail"]').click()
     p7.locator('[data-progress-ex="excel-1|"]').click()
     expect(p7.locator('#progressChart')).to_contain_text('35')
     assert p7.locator('#progressChart svg circle').evaluate_all("(nodes)=>nodes.every(n=>Number(n.getAttribute('cy'))>=18 && Number(n.getAttribute('cy'))<=218)")
+    p7.locator('#nav [data-page="progress"]').click()
+    p7.locator('[data-prog-tab="muscles"]').first.click()
     p7.locator('[data-go="muscle"]').click()
     expect(p7.locator('#main')).to_contain_text('Mapa muscular')
     p7.locator('#muscleZone').select_option('pecho')
@@ -214,6 +217,7 @@ with sync_playwright() as p:
         assert p8.locator('#main svg').count()==1
     expect(p8.locator('#main')).to_contain_text('720 kg × rep')
     p8.locator('#nav [data-page="progress"]').click()
+    p8.locator('[data-prog-tab="records"]').first.click()
     p8.locator('[data-go="records"]').click()
     expect(p8.locator('#main')).to_contain_text('Mayor carga: 60 × 12')
     p8.locator('[data-action="view-session"][data-id="test-s"]').click()
@@ -270,6 +274,7 @@ with sync_playwright() as p:
     p9.locator('[data-action="plan-pick"]').nth(15).click()
     assert p9.locator('#planDate').input_value()==p9.locator('[data-action="plan-pick"]').nth(15).get_attribute('data-date')
     p9.locator('#nav [data-page="progress"]').click()
+    p9.locator('[data-prog-tab="records"]').first.click()
     p9.locator('[data-go="records"]').click()
     p9.locator('[data-action="view-session"][data-id="test-s"]').click()
     with p9.expect_download() as downloaded:
@@ -533,6 +538,10 @@ with sync_playwright() as p:
     off=offline_ctx.new_page();off.goto(BASE);ready(off)
     off.evaluate("navigator.serviceWorker.ready")
     off.wait_for_function("navigator.serviceWorker.controller !== null",timeout=30000)
+    manifest=off.evaluate("async()=>await (await fetch(document.querySelector('link[rel=manifest]').href)).json()")
+    assert manifest["display"]=="standalone" and manifest["start_url"]=="./"
+    for icon in manifest["icons"]:
+        assert off.evaluate("async url=>{const img=new Image();img.src=url;await img.decode();return img.naturalWidth+'x'+img.naturalHeight}",icon["src"])==icon["sizes"]
     offline_ctx.set_offline(True)
     off.reload();ready(off)
     off.locator('#nav [data-page="more"]').click();off.locator('[data-go="academy"]').click()

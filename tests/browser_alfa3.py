@@ -4,6 +4,9 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 BASE=os.environ.get("GYMLOG_TEST_URL","http://127.0.0.1:8765/")
 FIXTURE={"version":1,"library":[{"id":"test-ex","name":"Press de prueba","group":"Pecho","isCustom":True}],"routines":[{"id":"test-r","name":"Rutina de prueba","isTemplate":False,"active":True,"days":[{"id":"d1","name":"Día de prueba","exercises":[]}]}],"sessions":[{"id":"test-s","status":"completed","completedAt":"2026-10-15T17:30:00.000Z","routineNameSnapshot":"Rutina de prueba","dayNameSnapshot":"Día de prueba","exercises":[{"id":"test-e","exerciseId":"test-ex","exerciseNameSnapshot":"Press de prueba","sets":[{"weight":60,"reps":12,"completed":True}]}]}],"activeSession":None,"settings":{"unit":"kg","backupReminder":{"mode":"never","until":0}}}
+def open_disclosures(page, locator):
+    locator.evaluate("""el=>{for(let p=el.parentElement;p;p=p.parentElement){if(p.tagName==='DETAILS'&&!p.open)p.open=true}}""")
+
 def ready(page):
     try:
         page.wait_for_selector('#nav [data-page="home"]',timeout=30000)
@@ -87,6 +90,7 @@ with sync_playwright() as p:
     page.locator('.tamadu-body [data-muscle="4"] polygon').first.click()
     expect(page.locator('#libMuscle')).to_have_value('4')
     page.locator('[data-action="lib-reset"]').first.click()
+    open_disclosures(page, page.locator('#libEquipmentMenu summary'))
     page.locator('#libEquipmentMenu summary').click()
     expect(page.locator('#libEquipmentMenu')).to_have_attribute('open','')
     page.locator('[data-lib-equipment="Barra"]').click()
@@ -111,8 +115,10 @@ with sync_playwright() as p:
     advanced["activeSession"]={"id":"advanced","routineId":"test-r","routineNameSnapshot":"Prueba avanzada","dayId":"d1","dayNameSnapshot":"Día de prueba","status":"active","startedAt":"2026-10-15T17:00:00.000Z","exercises":[{"id":"adv-a","exerciseId":"excel-1","name":"Press","exerciseNameSnapshot":"Press","sets":[{"id":"as1","weight":60,"reps":10,"completed":False}],"rest":120,"metric":"reps"},{"id":"adv-b","exerciseId":"excel-54","name":"Curl","exerciseNameSnapshot":"Curl","sets":[{"id":"bs1","weight":20,"reps":12,"completed":False}],"rest":120,"metric":"reps"}]}
     ctx.add_init_script("if(localStorage.getItem('gymlog_pruebas_db')===null)localStorage.setItem('gymlog_pruebas_db',"+json.dumps(json.dumps(advanced))+");")
     p2=ctx.new_page();p2.on("dialog",lambda d:d.accept());p2.goto(BASE);ready(p2);p2.locator('#quickResume').click()
+    open_disclosures(p2, p2.locator('[data-action="group-superset"][data-ex="adv-a"]').first)
     p2.locator('[data-action="group-superset"][data-ex="adv-a"]').first.click();settled(p2)
     assert state(p2)['activeSession']['exercises'][0]['supersetId']==state(p2)['activeSession']['exercises'][1]['supersetId']
+    open_disclosures(p2, p2.locator('[data-action="edit-set-tech"][data-ex="adv-a"]'))
     p2.locator('[data-action="edit-set-tech"][data-ex="adv-a"]').click()
     p2.locator('#setTechType').select_option('drop');p2.locator('#setTechRir').fill('1');p2.locator('#setTechRpe').fill('9')
     p2.locator('.drop-weight').fill('40');p2.locator('.drop-reps').fill('8');p2.locator('#setTechSave').click();settled(p2)
@@ -138,12 +144,14 @@ with sync_playwright() as p:
     ctx.add_init_script("if(localStorage.getItem('gymlog_pruebas_db')===null)localStorage.setItem('gymlog_pruebas_db',"+json.dumps(json.dumps(fresh))+");")
     p7=ctx.new_page();p7.on("dialog",lambda d:d.accept());p7.goto(BASE);ready(p7);p7.locator('#quickResume').click()
     expect(p7.locator('[data-session-exercise="a7-0"]')).to_contain_text('RIR objetivo 2')
+    open_disclosures(p7, p7.locator('[data-action="group-superset"][data-ex="a7-0"][data-count="4"]'))
     p7.locator('[data-action="group-superset"][data-ex="a7-0"][data-count="4"]').click();settled(p7)
     assert len(set(e['supersetId'] for e in state(p7)['activeSession']['exercises'][:4]))==1
     p7.locator('[data-action="toggle-set"][data-ex="a7-1"]').click();settled(p7)
     assert not state(p7)['activeSession']['exercises'][1]['sets'][0]['completed']
     for i,typ in enumerate(['restpause','cluster','negative','unilateral']):
         ex="a7-"+str(i)
+        open_disclosures(p7, p7.locator('[data-action="edit-set-tech"][data-ex="'+ex+'"]'))
         p7.locator('[data-action="edit-set-tech"][data-ex="'+ex+'"]').click()
         p7.locator('#setTechType').select_option(typ)
         if i<2: p7.locator('#techBlocks').fill('3:20,2:20')
@@ -429,6 +437,7 @@ with sync_playwright() as p:
     trainer.locator('[data-action="pro-apply"]').click()
     trainer.locator('#nav [data-page="more"]').click();trainer.locator('[data-go="coach"]').click()
     trainer.locator('#nav [data-page="routines"]').click()
+    open_disclosures(trainer, trainer.locator('[data-action="routine-edit"][data-id="test-r"]'))
     trainer.locator('[data-action="routine-edit"][data-id="test-r"]').click()
     trainer.locator('[data-edit-ex]').first.click()
     trainer.locator('#routineExRir').fill('0');trainer.locator('#routineExRpe').fill('10')
@@ -465,6 +474,7 @@ with sync_playwright() as p:
     assert not state(athlete)['activeSession']['exercises'][0]['sets'][0]['completed']
     athlete.locator('[data-set-field="weight"]').fill('60');athlete.locator('[data-set-field="weight"]').press('Tab');settled(athlete)
     athlete.locator('[data-set-field="reps"]').fill('10');athlete.locator('[data-set-field="reps"]').press('Tab');settled(athlete)
+    open_disclosures(athlete, athlete.locator('[data-action="edit-set-tech"]'))
     athlete.locator('[data-action="edit-set-tech"]').click()
     athlete.locator('#setTechRir').fill('2');athlete.locator('#setTechRpe').fill('8');athlete.locator('#setTechSave').click();settled(athlete)
     athlete.locator('[data-action="toggle-set"]').click();settled(athlete)
@@ -610,6 +620,7 @@ with sync_playwright() as p:
     p17=ctx.new_page();p17.on("dialog",lambda d:d.accept());p17.goto(BASE);ready(p17)
     historical=state(p17)['sessions']
     p17.locator('#nav [data-page="routines"]').click()
+    open_disclosures(p17, p17.locator('[data-action="routine-edit"][data-id="test-r"]'))
     p17.locator('[data-action="routine-edit"][data-id="test-r"]').click()
     p17.locator('[data-edit-ex]').first.click()
     p17.locator('#routineExTechnique').select_option('cluster')
@@ -620,6 +631,7 @@ with sync_playwright() as p:
     p17.locator('[data-action="start-day"][data-routine="test-r"]').click()
     p17.locator('#adClose').click();settled(p17)
     expect(p17.locator('#main')).to_contain_text('Técnica prevista: Cluster')
+    open_disclosures(p17, p17.locator('[data-action="session-replace-ex"]').first)
     p17.locator('[data-action="session-replace-ex"]').first.click()
     p17.locator('#replacePermanent').check()
     p17.locator('#replaceSearch').fill('Press de banca')
@@ -635,6 +647,7 @@ with sync_playwright() as p:
     assert state(p17)['sessions']==historical
     assert state(p17)['activeSession']['exercises'][0]['exerciseId']=='tamadu-73'
     p17.locator('#quickResume').click()
+    open_disclosures(p17, p17.locator('[data-action="edit-set-tech"]').first)
     p17.locator('[data-action="edit-set-tech"]').first.click()
     p17.locator('#applyTechPlan').click()
     expect(p17.locator('#setTechType')).to_have_value('cluster')
@@ -643,6 +656,7 @@ with sync_playwright() as p:
     assert not state(p17)['activeSession']['exercises'][0]['sets'][0].get('type')
     f=p17.locator('[data-set-field="reps"]').first
     f.fill('8');f.press('Tab');settled(p17)
+    open_disclosures(p17, p17.locator('[data-action="edit-set-tech"]').first)
     p17.locator('[data-action="edit-set-tech"]').first.click()
     p17.locator('#applyTechPlan').click()
     p17.locator('#setTechSave').click();settled(p17)
@@ -657,6 +671,7 @@ with sync_playwright() as p:
     ctx.add_init_script("if(localStorage.getItem('gymlog_pruebas_db')===null)localStorage.setItem('gymlog_pruebas_db',"+json.dumps(json.dumps(sample))+");")
     p20=ctx.new_page();p20.on("dialog",lambda d:d.accept());p20.goto(BASE);ready(p20)
     p20.locator('#nav [data-page="routines"]').click()
+    open_disclosures(p20, p20.locator('[data-action="routine-edit"][data-id="test-r"]'))
     p20.locator('[data-action="routine-edit"][data-id="test-r"]').click()
     p20.locator('[data-plan-group="0"][data-count="3"]').click()
     expect(p20.locator('[data-unplan-group]')).to_have_count(3)

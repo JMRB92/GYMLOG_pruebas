@@ -13,7 +13,7 @@
  timer:'<circle cx="12" cy="13" r="8"/><path d="M10 2h4M12 9v5l3 2"/>'
  };
  const icon=name=>'<svg class="gl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.more)+'</svg>';
- const navigation=[['home','Inicio','home'],['routines','Entrenar','workout'],['library','Biblioteca','library'],['progress','Progreso','progress'],['more','Más','more']];
+ const navigation=[['home','Inicio','home'],['routines','Entrenar','workout'],['library','Ejercicios','library'],['progress','Progreso','progress'],['more','Más','more']];
  function navMarkup(){return navigation.map(([page,label,i])=>'<button type="button" data-page="'+page+'">'+icon(i)+'<span>'+label+'</span></button>').join('')}
  function activePage(page){return ['workout','timer','planner','generator'].includes(page)?'routines':['history','muscle','stats','records','body','goals'].includes(page)?'progress':['settings','calculators','sport-calcs','academy','exchange','coach'].includes(page)?'more':page}
  function theme(value){return ['light','dark','auto'].includes(value)?value:'auto'}
@@ -27,7 +27,7 @@
  function dashboard(data,escape,at=new Date()){
   const v=weeklySummary(data.sessions,at);
   const days=['L','M','X','J','V','S','D'].map((d,i)=>'<div class="gl-day"><span>'+d+'</span><span class="gl-day-dot '+(v.days[i]?'is-done':'')+'" aria-label="'+v.days[i]+' entrenamientos">'+(v.days[i]?v.days[i]:'–')+'</span></div>').join('');
-  return '<div class="title">Tu entrenamiento</div><div class="small muted gl-home-summary">Esta semana: '+v.count+' entrenamientos · '+v.sets+' series · <button class="ghost" data-go="history">Historial</button></div>';
+  return '<div class="title">Tu entrenamiento</div><section class="card gl-week-panel"><div class="row between"><b>Esta semana</b><button class="ghost" data-go="history">Historial</button></div><div class="gl-stats"><div><strong>'+v.count+'</strong><span>Entrenamientos</span></div><div><strong>'+v.sets+'</strong><span>Series completadas</span></div></div><div class="gl-week-days">'+days+'</div></section>';
  }
  function moreMarkup(){return '<div class="title">Más herramientas</div><div class="gl-shortcuts">'+[['calculators','Calculadoras','calculator'],['history','Historial','calendar'],['timer','Temporizador','timer'],['body','Evolución corporal','progress'],['goals','Objetivos y logros','progress'],['academy','GYM LOG Academy','library'],['coach','GYM LOG Coach','workout'],['exchange','Importar y exportar','settings'],['settings','Ajustes y recuperación','settings']].map(([page,label,i])=>'<button class="gl-shortcut" data-go="'+page+'">'+icon(i)+'<span>'+label+'</span></button>').join('')+'</div><div class="card"><p class="muted small">Tus datos se guardan en este dispositivo.</p><button class="secondary" data-action="share-link">Compartir GYM LOG</button></div>'}
  root.GymUI=Object.freeze({icon,navigation,navMarkup,activePage,theme,weeklySummary,dashboard,moreMarkup});

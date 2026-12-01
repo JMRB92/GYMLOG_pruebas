@@ -92,7 +92,7 @@ with sync_playwright() as p:
     page.locator('[data-lib-equipment="Barra"]').click()
     assert page.locator('.gl-library-card').count()>0
     page.locator('[data-action="lib-reset"]').first.click()
-    assert len(state(page)['library'])==253
+    assert len(state(page)['library'])==269
     assert all(x['id'].startswith('tamadu-') for x in state(page)['library'])
     page.locator('[data-action="lib-next"]').first.click()
     expect(page.locator('.gl-library-pager').first).to_contain_text('2 /')

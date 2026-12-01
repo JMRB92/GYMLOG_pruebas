@@ -1047,35 +1047,35 @@
         "exercises": [
           {
             "id": "5osnbcopmw4twqx1",
-            "exerciseId": "tamadu-9008",
-            "name": "Aducción tumbado de lado",
+            "exerciseId": "tamadu-12",
+            "name": "Aductores",
             "variant": "",
             "sets": 3,
             "reps": "10–15",
             "rest": 120,
             "notes": "",
             "metric": "reps",
-            "catalogName": "Aducción tumbado de lado",
-            "referenceExerciseId": "tamadu-9008",
+            "catalogName": "Aductores",
+            "referenceExerciseId": "tamadu-12",
             "referenceVideoUrl": "",
-            "equipment": "Peso corporal",
-            "migrationNote": "Antes: Aductor (cierre). Revisar variante y material antes de entrenar; no trasladar automáticamente la carga."
+            "equipment": "Máquina",
+            "migrationNote": ""
           },
           {
             "id": "bvqihxmhmw4twqx1",
-            "exerciseId": "tamadu-615",
-            "name": "Sentadilla",
+            "exerciseId": "tamadu-369",
+            "name": "Extensión de cuádriceps",
             "variant": "",
             "sets": 4,
             "reps": "10–15",
             "rest": 120,
             "notes": "",
             "metric": "reps",
-            "catalogName": "Sentadilla",
-            "referenceExerciseId": "tamadu-615",
+            "catalogName": "Extensión de cuádriceps",
+            "referenceExerciseId": "tamadu-369",
             "referenceVideoUrl": "",
-            "equipment": "Barra",
-            "migrationNote": "Antes: Extensión de cuádriceps. Revisar variante y material antes de entrenar; no trasladar automáticamente la carga."
+            "equipment": "Máquina",
+            "migrationNote": ""
           },
           {
             "id": "or8tpu6umw4twqx1",
@@ -1091,7 +1091,7 @@
             "referenceExerciseId": "tamadu-206",
             "referenceVideoUrl": "",
             "equipment": "Mancuernas",
-            "migrationNote": "Antes: Zancadas. Revisar variante y material antes de entrenar; no trasladar automáticamente la carga."
+            "migrationNote": ""
           },
           {
             "id": "7tpcjgd4mw4twqx1",
@@ -1107,7 +1107,7 @@
             "referenceExerciseId": "tamadu-371",
             "referenceVideoUrl": "",
             "equipment": "Máquina",
-            "migrationNote": "Antes: Prensa. Revisar variante y material antes de entrenar; no trasladar automáticamente la carga."
+            "migrationNote": ""
           },
           {
             "id": "afm0ehn7mw4twqx1",
@@ -1123,23 +1123,23 @@
             "referenceExerciseId": "tamadu-622",
             "referenceVideoUrl": "",
             "equipment": "Peso corporal",
-            "migrationNote": "Antes: Gemelos. Revisar variante y material antes de entrenar; no trasladar automáticamente la carga."
+            "migrationNote": "Sustitución aprobada. Revisar la carga inicial."
           },
           {
             "id": "vqhnqduhmw4twqx1",
-            "exerciseId": "tamadu-615",
-            "name": "Sentadilla",
+            "exerciseId": "tamadu-1414",
+            "name": "Sentadilla hack",
             "variant": "",
             "sets": 3,
             "reps": "8–12",
             "rest": 120,
             "notes": "",
             "metric": "reps",
-            "catalogName": "Sentadilla",
-            "referenceExerciseId": "tamadu-615",
+            "catalogName": "Sentadilla hack",
+            "referenceExerciseId": "tamadu-1414",
             "referenceVideoUrl": "",
-            "equipment": "Barra",
-            "migrationNote": "Antes: Hack squat. Revisar variante y material antes de entrenar; no trasladar automáticamente la carga."
+            "equipment": "Máquina",
+            "migrationNote": ""
           }
         ]
       },
@@ -1149,7 +1149,7 @@
         "exercises": [
           {
             "id": "b0cm0etjmw4twqx1",
-            "exerciseId": "tamadu-537",
+            "exerciseId": "tamadu-539",
             "name": "Press de banca inclinado",
             "variant": "",
             "sets": 4,
@@ -1158,30 +1158,30 @@
             "notes": "",
             "metric": "reps",
             "catalogName": "Press de banca inclinado",
-            "referenceExerciseId": "tamadu-537",
+            "referenceExerciseId": "tamadu-539",
             "referenceVideoUrl": "",
-            "equipment": "Mancuernas / Banco inclinado",
-            "migrationNote": "Antes: Press inclinado. Revisar variante y material antes de entrenar; no trasladar automáticamente la carga."
+            "equipment": "Máquina",
+            "migrationNote": ""
           },
           {
             "id": "wkxajpvgmw4twqx1",
-            "exerciseId": "tamadu-73",
-            "name": "Press de banca",
+            "exerciseId": "tamadu-129",
+            "name": "Press de pecho",
             "variant": "",
             "sets": 3,
             "reps": "6–10",
             "rest": 120,
             "notes": "",
             "metric": "reps",
-            "catalogName": "Press de banca",
-            "referenceExerciseId": "tamadu-73",
+            "catalogName": "Press de pecho",
+            "referenceExerciseId": "tamadu-129",
             "referenceVideoUrl": "",
-            "equipment": "Barra / Banco",
-            "migrationNote": "Antes: Press banca plano. Revisar variante y material antes de entrenar; no trasladar automáticamente la carga."
+            "equipment": "Máquina",
+            "migrationNote": ""
           },
           {
             "id": "ejquj9y6mw4twqx1",
-            "exerciseId": "tamadu-238",
+            "exerciseId": "tamadu-135",
             "name": "Aperturas",
             "variant": "",
             "sets": 3,
@@ -1190,29 +1190,30 @@
             "notes": "",
             "metric": "reps",
             "catalogName": "Aperturas",
-            "referenceExerciseId": "tamadu-238",
+            "referenceExerciseId": "tamadu-135",
             "referenceVideoUrl": "",
-            "equipment": "Banco / Mancuernas"
+            "equipment": "Máquina",
+            "migrationNote": ""
           },
           {
             "id": "g67nfdf3mw4twqx1",
-            "exerciseId": "tamadu-238",
-            "name": "Aperturas",
+            "exerciseId": "tamadu-1660",
+            "name": "Press de pecho, hacia arriba",
             "variant": "",
             "sets": 3,
             "reps": "8–12",
             "rest": 120,
             "notes": "",
             "metric": "reps",
-            "catalogName": "Aperturas",
-            "referenceExerciseId": "tamadu-238",
+            "catalogName": "Press de pecho, hacia arriba",
+            "referenceExerciseId": "tamadu-1660",
             "referenceVideoUrl": "",
-            "equipment": "Banco / Mancuernas",
-            "migrationNote": "Antes: Press pecho polea baja. Revisar variante y material antes de entrenar; no trasladar automáticamente la carga."
+            "equipment": "Polea",
+            "migrationNote": ""
           },
           {
             "id": "hedco67xmw4twqx1",
-            "exerciseId": "tamadu-348",
+            "exerciseId": "tamadu-1744",
             "name": "Elevación lateral",
             "variant": "",
             "sets": 4,
@@ -1221,10 +1222,10 @@
             "notes": "",
             "metric": "reps",
             "catalogName": "Elevación lateral",
-            "referenceExerciseId": "tamadu-348",
+            "referenceExerciseId": "tamadu-1744",
             "referenceVideoUrl": "",
-            "equipment": "Mancuernas",
-            "migrationNote": "Antes: Elevaciones laterales. Revisar variante y material antes de entrenar; no trasladar automáticamente la carga."
+            "equipment": "Máquina",
+            "migrationNote": ""
           },
           {
             "id": "yors5w0bmw4twqx1",
@@ -1240,23 +1241,23 @@
             "referenceExerciseId": "tamadu-805",
             "referenceVideoUrl": "",
             "equipment": "Polea",
-            "migrationNote": "Antes: Tríceps en polea. Revisar variante y material antes de entrenar; no trasladar automáticamente la carga."
+            "migrationNote": ""
           },
           {
             "id": "n9ccll98mw4twqx1",
-            "exerciseId": "tamadu-50",
-            "name": "Extensión de tríceps sobre la cabeza",
+            "exerciseId": "tamadu-1513",
+            "name": "Extensión de tríceps sobre la cabeza, cuerda",
             "variant": "",
             "sets": 3,
             "reps": "10–15",
             "rest": 120,
             "notes": "",
             "metric": "reps",
-            "catalogName": "Extensión de tríceps sobre la cabeza",
-            "referenceExerciseId": "tamadu-50",
+            "catalogName": "Extensión de tríceps sobre la cabeza, cuerda",
+            "referenceExerciseId": "tamadu-1513",
             "referenceVideoUrl": "",
-            "equipment": "Barra",
-            "migrationNote": "Antes: Extensión de tríceps sobre cabeza. Revisar variante y material antes de entrenar; no trasladar automáticamente la carga."
+            "equipment": "Polea",
+            "migrationNote": ""
           }
         ]
       },
@@ -1266,18 +1267,19 @@
         "exercises": [
           {
             "id": "p6h335m5mw4twqx1",
-            "exerciseId": "tamadu-355",
-            "name": "Jalón al pecho",
+            "exerciseId": "tamadu-723",
+            "name": "Jalón al pecho, agarre abierto",
             "variant": "",
             "sets": 4,
             "reps": "6–10",
             "rest": 120,
             "notes": "",
             "metric": "reps",
-            "catalogName": "Jalón al pecho",
-            "referenceExerciseId": "tamadu-355",
+            "catalogName": "Jalón al pecho, agarre abierto",
+            "referenceExerciseId": "tamadu-723",
             "referenceVideoUrl": "",
-            "equipment": "Polea"
+            "equipment": "Polea",
+            "migrationNote": ""
           },
           {
             "id": "8uxw5zk0mw4twqx1",
@@ -1293,39 +1295,39 @@
             "referenceExerciseId": "tamadu-1117",
             "referenceVideoUrl": "",
             "equipment": "Polea",
-            "migrationNote": "Antes: Remo polea baja. Revisar variante y material antes de entrenar; no trasladar automáticamente la carga."
+            "migrationNote": ""
           },
           {
             "id": "rmj6e5rimw4twqx1",
-            "exerciseId": "tamadu-81",
-            "name": "Remo, a un brazo",
+            "exerciseId": "tamadu-1621",
+            "name": "Remo, sentado a un brazo",
             "variant": "",
             "sets": 3,
             "reps": "8–12",
             "rest": 120,
             "notes": "",
             "metric": "reps",
-            "catalogName": "Remo, a un brazo",
-            "referenceExerciseId": "tamadu-81",
+            "catalogName": "Remo, sentado a un brazo",
+            "referenceExerciseId": "tamadu-1621",
             "referenceVideoUrl": "",
-            "equipment": "Banco / Mancuernas",
-            "migrationNote": "Antes: Remo bajo unilateral. Revisar variante y material antes de entrenar; no trasladar automáticamente la carga."
+            "equipment": "Polea",
+            "migrationNote": "Sustitución aprobada. Revisar la carga inicial."
           },
           {
             "id": "tzie6rmnmw4twqx1",
-            "exerciseId": "tamadu-161",
-            "name": "Pullover",
+            "exerciseId": "tamadu-629",
+            "name": "Jalón con brazos rectos, cuerda",
             "variant": "",
             "sets": 3,
             "reps": "10–15",
             "rest": 120,
             "notes": "",
             "metric": "reps",
-            "catalogName": "Pullover",
-            "referenceExerciseId": "tamadu-161",
+            "catalogName": "Jalón con brazos rectos, cuerda",
+            "referenceExerciseId": "tamadu-629",
             "referenceVideoUrl": "",
-            "equipment": "Mancuernas",
-            "migrationNote": "Antes: Pullover cuerda. Revisar variante y material antes de entrenar; no trasladar automáticamente la carga."
+            "equipment": "Polea",
+            "migrationNote": ""
           },
           {
             "id": "yvzchiosmw4twqx1",
@@ -1340,23 +1342,24 @@
             "catalogName": "Face pull",
             "referenceExerciseId": "tamadu-222",
             "referenceVideoUrl": "",
-            "equipment": "Polea"
+            "equipment": "Polea",
+            "migrationNote": ""
           },
           {
             "id": "ijbx6ywrmw4twqx1",
-            "exerciseId": "tamadu-487",
-            "name": "Aperturas inversas, inclinadas",
+            "exerciseId": "tamadu-139",
+            "name": "Aperturas inversas",
             "variant": "",
             "sets": 2,
             "reps": "12–20",
             "rest": 120,
             "notes": "",
             "metric": "reps",
-            "catalogName": "Aperturas inversas, inclinadas",
-            "referenceExerciseId": "tamadu-487",
+            "catalogName": "Aperturas inversas",
+            "referenceExerciseId": "tamadu-139",
             "referenceVideoUrl": "",
-            "equipment": "Mancuernas",
-            "migrationNote": "Antes: Reverse fly. Revisar variante y material antes de entrenar; no trasladar automáticamente la carga."
+            "equipment": "Máquina",
+            "migrationNote": ""
           },
           {
             "id": "usgizprtmw4twqx1",
@@ -1372,7 +1375,7 @@
             "referenceExerciseId": "tamadu-92",
             "referenceVideoUrl": "",
             "equipment": "Mancuernas",
-            "migrationNote": "Antes: Curl bíceps. Revisar variante y material antes de entrenar; no trasladar automáticamente la carga."
+            "migrationNote": ""
           },
           {
             "id": "g80e3jm5mw4twqx1",
@@ -1388,7 +1391,7 @@
             "referenceExerciseId": "tamadu-204",
             "referenceVideoUrl": "",
             "equipment": "Mancuernas",
-            "migrationNote": "Antes: Curl bíceps inclinado. Revisar variante y material antes de entrenar; no trasladar automáticamente la carga."
+            "migrationNote": ""
           }
         ]
       },
@@ -1398,34 +1401,35 @@
         "exercises": [
           {
             "id": "auwk3kx6mw4twqx1",
-            "exerciseId": "tamadu-1096",
-            "name": "Abducción de pie",
+            "exerciseId": "tamadu-1748",
+            "name": "Abducción de cadera",
             "variant": "",
             "sets": 3,
             "reps": "12–20",
             "rest": 120,
             "notes": "",
             "metric": "reps",
-            "catalogName": "Abducción de pie",
-            "referenceExerciseId": "tamadu-1096",
+            "catalogName": "Abducción de cadera",
+            "referenceExerciseId": "tamadu-1748",
             "referenceVideoUrl": "",
-            "equipment": "Peso corporal",
-            "migrationNote": "Antes: Abductor (abre). Revisar variante y material antes de entrenar; no trasladar automáticamente la carga."
+            "equipment": "Máquina",
+            "migrationNote": ""
           },
           {
             "id": "jw0r4gaxmw4twqx1",
-            "exerciseId": "tamadu-294",
-            "name": "Hip thrust",
+            "exerciseId": "tamadu-1528",
+            "name": "Glute drive",
             "variant": "",
             "sets": 4,
             "reps": "8–12",
             "rest": 120,
             "notes": "",
             "metric": "reps",
-            "catalogName": "Hip thrust",
-            "referenceExerciseId": "tamadu-294",
+            "catalogName": "Glute drive",
+            "referenceExerciseId": "tamadu-1528",
             "referenceVideoUrl": "",
-            "equipment": "Barra / Banco"
+            "equipment": "Máquina",
+            "migrationNote": ""
           },
           {
             "id": "ahp679x4mw4twqx1",
@@ -1441,7 +1445,7 @@
             "referenceExerciseId": "tamadu-366",
             "referenceVideoUrl": "",
             "equipment": "Máquina",
-            "migrationNote": "Antes: Femoral sentado. Revisar variante y material antes de entrenar; no trasladar automáticamente la carga."
+            "migrationNote": ""
           },
           {
             "id": "xy411dnvmw4twqx1",
@@ -1456,23 +1460,24 @@
             "catalogName": "Peso muerto rumano",
             "referenceExerciseId": "tamadu-507",
             "referenceVideoUrl": "",
-            "equipment": "Barra"
+            "equipment": "Barra",
+            "migrationNote": ""
           },
           {
             "id": "u7s3iw9tmw4twqx1",
-            "exerciseId": "tamadu-910",
-            "name": "Curl nórdico",
+            "exerciseId": "tamadu-365",
+            "name": "Curl femoral, tumbado",
             "variant": "",
             "sets": 3,
             "reps": "10–15",
             "rest": 120,
             "notes": "",
             "metric": "reps",
-            "catalogName": "Curl nórdico",
-            "referenceExerciseId": "tamadu-910",
+            "catalogName": "Curl femoral, tumbado",
+            "referenceExerciseId": "tamadu-365",
             "referenceVideoUrl": "",
-            "equipment": "Peso corporal",
-            "migrationNote": "Antes: Femoral tumbado. Revisar variante y material antes de entrenar; no trasladar automáticamente la carga."
+            "equipment": "Máquina",
+            "migrationNote": ""
           },
           {
             "id": "61nzdngzmw4twqx1",
@@ -1488,23 +1493,23 @@
             "referenceExerciseId": "tamadu-301",
             "referenceVideoUrl": "",
             "equipment": "Máquina",
-            "migrationNote": "Antes: Lumbares con lastre. Revisar variante y material antes de entrenar; no trasladar automáticamente la carga."
+            "migrationNote": ""
           },
           {
             "id": "jbk37i9omw4twqx1",
-            "exerciseId": "tamadu-297",
-            "name": "Hollow hold",
+            "exerciseId": "tamadu-1573",
+            "name": "Rueda abdominal",
             "variant": "",
             "sets": 3,
             "reps": "8–15",
             "rest": 120,
             "notes": "",
             "metric": "reps",
-            "catalogName": "Hollow hold",
-            "referenceExerciseId": "tamadu-297",
+            "catalogName": "Rueda abdominal",
+            "referenceExerciseId": "tamadu-1573",
             "referenceVideoUrl": "",
-            "equipment": "Peso corporal",
-            "migrationNote": "Antes: Abdominales con rueda. Revisar variante y material antes de entrenar; no trasladar automáticamente la carga."
+            "equipment": "Otro material",
+            "migrationNote": ""
           },
           {
             "id": "ym8xqrhhmw4twqx1",
@@ -1520,7 +1525,7 @@
             "referenceExerciseId": "tamadu-1194",
             "referenceVideoUrl": "",
             "equipment": "Polea",
-            "migrationNote": "Antes: Pallof press. Revisar variante y material antes de entrenar; no trasladar automáticamente la carga."
+            "migrationNote": ""
           }
         ]
       },
@@ -1530,7 +1535,7 @@
         "exercises": [
           {
             "id": "euzb1ungmw4twqx1",
-            "exerciseId": "tamadu-537",
+            "exerciseId": "tamadu-539",
             "name": "Press de banca inclinado",
             "variant": "",
             "sets": 3,
@@ -1539,14 +1544,14 @@
             "notes": "",
             "metric": "reps",
             "catalogName": "Press de banca inclinado",
-            "referenceExerciseId": "tamadu-537",
+            "referenceExerciseId": "tamadu-539",
             "referenceVideoUrl": "",
-            "equipment": "Mancuernas / Banco inclinado",
-            "migrationNote": "Antes: Press inclinado. Revisar variante y material antes de entrenar; no trasladar automáticamente la carga."
+            "equipment": "Máquina",
+            "migrationNote": ""
           },
           {
             "id": "l49p4xuxmw4twqx1",
-            "exerciseId": "tamadu-238",
+            "exerciseId": "tamadu-135",
             "name": "Aperturas",
             "variant": "",
             "sets": 3,
@@ -1555,39 +1560,42 @@
             "notes": "",
             "metric": "reps",
             "catalogName": "Aperturas",
-            "referenceExerciseId": "tamadu-238",
+            "referenceExerciseId": "tamadu-135",
             "referenceVideoUrl": "",
-            "equipment": "Banco / Mancuernas"
+            "equipment": "Máquina",
+            "migrationNote": ""
           },
           {
             "id": "w52e4ywsmw4twqx1",
-            "exerciseId": "tamadu-355",
-            "name": "Jalón al pecho",
+            "exerciseId": "tamadu-723",
+            "name": "Jalón al pecho, agarre abierto",
             "variant": "Agarre bilateral",
             "sets": 3,
             "reps": "8–12",
             "rest": 120,
             "notes": "",
             "metric": "reps",
-            "catalogName": "Jalón al pecho",
-            "referenceExerciseId": "tamadu-355",
+            "catalogName": "Jalón al pecho, agarre abierto",
+            "referenceExerciseId": "tamadu-723",
             "referenceVideoUrl": "",
-            "equipment": "Polea"
+            "equipment": "Polea",
+            "migrationNote": ""
           },
           {
             "id": "4mjtwznfmw4twqx1",
-            "exerciseId": "tamadu-310",
-            "name": "Remo con apoyo de pecho",
+            "exerciseId": "tamadu-1725",
+            "name": "Remo, sentado",
             "variant": "",
             "sets": 3,
             "reps": "8–12",
             "rest": 120,
             "notes": "",
             "metric": "reps",
-            "catalogName": "Remo con apoyo de pecho",
-            "referenceExerciseId": "tamadu-310",
+            "catalogName": "Remo, sentado",
+            "referenceExerciseId": "tamadu-1725",
             "referenceVideoUrl": "",
-            "equipment": "Mancuernas / Banco inclinado"
+            "equipment": "Máquina",
+            "migrationNote": "Sustitución aprobada. Revisar la carga inicial."
           },
           {
             "id": "40s9t10emw4twqx1",
@@ -1602,11 +1610,12 @@
             "catalogName": "Face pull",
             "referenceExerciseId": "tamadu-222",
             "referenceVideoUrl": "",
-            "equipment": "Polea"
+            "equipment": "Polea",
+            "migrationNote": ""
           },
           {
             "id": "liepwjk7mw4twqx1",
-            "exerciseId": "tamadu-348",
+            "exerciseId": "tamadu-1744",
             "name": "Elevación lateral",
             "variant": "",
             "sets": 3,
@@ -1615,14 +1624,14 @@
             "notes": "",
             "metric": "reps",
             "catalogName": "Elevación lateral",
-            "referenceExerciseId": "tamadu-348",
+            "referenceExerciseId": "tamadu-1744",
             "referenceVideoUrl": "",
-            "equipment": "Mancuernas",
-            "migrationNote": "Antes: Elevaciones laterales. Revisar variante y material antes de entrenar; no trasladar automáticamente la carga."
+            "equipment": "Máquina",
+            "migrationNote": ""
           },
           {
             "id": "76euh6dnmw4twqx1",
-            "exerciseId": "tamadu-91",
+            "exerciseId": "tamadu-94",
             "name": "Curl de bíceps",
             "variant": "",
             "sets": 3,
@@ -1631,11 +1640,11 @@
             "notes": "",
             "metric": "reps",
             "catalogName": "Curl de bíceps",
-            "referenceExerciseId": "tamadu-91",
+            "referenceExerciseId": "tamadu-94",
             "catalogStatus": "pending",
             "referenceVideoUrl": "",
-            "equipment": "Barra",
-            "migrationNote": "Antes: Curl de bíceps con barra Z. Revisar variante y material antes de entrenar; no trasladar automáticamente la carga."
+            "equipment": "Barra Z",
+            "migrationNote": ""
           },
           {
             "id": "gymlog114-slot-saaf23izmw4twqx1-5-8",
@@ -1652,7 +1661,7 @@
             "catalogStatus": "pending",
             "referenceVideoUrl": "",
             "equipment": "Polea",
-            "migrationNote": "Antes: Extensión de tríceps en polea con cuerda. Revisar variante y material antes de entrenar; no trasladar automáticamente la carga."
+            "migrationNote": ""
           }
         ]
       }

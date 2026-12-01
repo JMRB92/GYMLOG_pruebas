@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node tests/storage-safety.mjs && node --test tests/ui.test.mjs tests/catalog.test.mjs tests/tamadu-regression.test.mjs tests/training.test.mjs tests/muscle.test.mjs tests/stats.test.mjs tests/planning.test.mjs tests/calculators.test.mjs tests/personal.test.mjs tests/exchange.test.mjs tests/coach.test.mjs tests/privacy.test.mjs
+      - run: node tests/storage-safety.mjs && node --test tests/ui.test.mjs tests/demo-r9.test.mjs tests/catalog.test.mjs tests/tamadu-regression.test.mjs tests/training.test.mjs tests/muscle.test.mjs tests/stats.test.mjs tests/planning.test.mjs tests/calculators.test.mjs tests/personal.test.mjs tests/exchange.test.mjs tests/coach.test.mjs tests/privacy.test.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -23,4 +23,5 @@ jobs:
       - run: |
           python -m http.server 8765 > /tmp/gymlog-http.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          python tests/browser_demo_r9.py
           python tests/browser_alfa3.py

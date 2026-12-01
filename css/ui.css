@@ -59,3 +59,6 @@ main{padding:18px 16px}.title{font-weight:780;letter-spacing:-.65px;font-size:cl
 
 /* R9: Inicio directo y demostración temporal aislada. */
 .gl-demo-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;margin:0 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-soft);color:var(--ink);font-size:12px}.gl-demo-banner a{flex-shrink:0;font-weight:650}.gl-demo-link{display:block;text-align:center;padding:12px;font-size:12px;color:var(--gl-link)}
+
+/* R10: acciones frecuentes siempre visibles. */
+.exercise[data-session-exercise] .gl-direct-ex-tools,.exercise[data-session-exercise] .gl-direct-set-tools{display:flex;flex-wrap:nowrap;gap:5px;width:100%;margin:8px 0!important;align-items:stretch}.gl-direct-ex-tools button,.gl-direct-set-tools button{flex:1 1 0;min-width:0;padding:7px 3px;font-size:12px;line-height:1.2;white-space:nowrap;min-height:44px}.gl-direct-ex-tools button[data-action="session-mode"]{font-size:10px}.gl-direct-set-tools button[data-action="remove-session-ex"]{color:#d25a5a}.gl-direct-set-tools button[data-action="add-set"]{color:var(--gl-link)}@media(max-width:350px){.gl-direct-ex-tools button{font-size:10px;padding:5px 1px}.gl-direct-set-tools button{font-size:11px}}

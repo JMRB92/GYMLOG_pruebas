@@ -79,7 +79,12 @@ with sync_playwright() as p:
     expect(page.locator('#floatingTimer')).to_be_hidden()
     page.locator('#nav [data-page="library"]').click()
     page.wait_for_selector('.tamadu-body [data-muscle="4"]',timeout=20000)
-    page.locator('.tamadu-body [data-muscle="4"]').first.click()
+    figures=page.locator('.tamadu-figure svg')
+    assert figures.count()==2
+    front,back=figures.nth(0).bounding_box(),figures.nth(1).bounding_box()
+    assert front['height']<=161 and back['height']<=161
+    assert abs(front['y']-back['y'])<5 and back['x']>front['x']
+    page.locator('.tamadu-body [data-muscle="4"] polygon').first.click()
     expect(page.locator('#libMuscle')).to_have_value('4')
     page.locator('[data-action="lib-reset"]').first.click()
     page.locator('#libEquipmentMenu summary').click()

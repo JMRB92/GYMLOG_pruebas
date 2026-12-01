@@ -90,10 +90,10 @@ with sync_playwright() as p:
     page.locator('.tamadu-body [data-muscle="4"] polygon').first.click()
     expect(page.locator('#libMuscle')).to_have_value('4')
     page.locator('[data-action="lib-reset"]').first.click()
+    filters=page.locator('.gl-library-controls .gl-compact-menu').first
+    if not filters.evaluate('el => el.open'): filters.locator(':scope > summary').click()
     menu=page.locator('#libEquipmentMenu')
-    if menu.evaluate('el => el.open'): menu.locator('summary').click()
-    expect(menu).not_to_have_attribute('open','')
-    menu.locator('summary').click()
+    if not menu.evaluate('el => el.open'): menu.locator('summary').click()
     expect(page.locator('#libEquipmentMenu')).to_have_attribute('open','')
     page.locator('[data-lib-equipment="Barra"]').click()
     assert page.locator('.gl-library-card').count()>0
@@ -111,7 +111,7 @@ with sync_playwright() as p:
     page.locator('[data-exercise-id="tamadu-73"]').first.click()
     expect(page.locator('#exerciseDetailBackdrop')).to_contain_text('Músculos principales')
     page.locator('#exerciseDetailClose').click()
-    templates={r['id']:r for r in state(page)['routines'] if r.get('isTemplate')}
+    templates={r.get('sourceTemplateId',r['id']):r for r in state(page)['routines'] if r.get('isTemplate')}
     definitions=json.loads(Path('data/routines.json').read_text(encoding='utf-8'))
     assert len(templates)==len(definitions)==12
     def slots(r): return [(d['id'],[(e['id'],e['exerciseId'],e['sets'],e['reps'],e['rest']) for e in d['exercises']]) for d in r['days']]

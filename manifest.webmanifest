@@ -1,13 +1,13 @@
 {
   "name": "GYM LOG 2.0 — Pruebas",
   "short_name": "GYM Pruebas",
-  "version": "2.0-alfa28",
+  "version": "2.0-r14",
   "description": "Registra tus rutinas, entrenamientos y progreso.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#080808",
-  "theme_color": "#ffcc00",
+  "background_color": "#111216",
+  "theme_color": "#d9b85e",
   "icons": [
     {
       "src": "icon-192.png",

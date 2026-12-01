@@ -90,14 +90,19 @@ with sync_playwright() as p:
     page.locator('.tamadu-body [data-muscle="4"] polygon').first.click()
     expect(page.locator('#libMuscle')).to_have_value('4')
     page.locator('[data-action="lib-reset"]').first.click()
-    open_disclosures(page, page.locator('#libEquipmentMenu summary'))
-    page.locator('#libEquipmentMenu summary').click()
+    menu=page.locator('#libEquipmentMenu')
+    if menu.evaluate('el => el.open'): menu.locator('summary').click()
+    expect(menu).not_to_have_attribute('open','')
+    menu.locator('summary').click()
     expect(page.locator('#libEquipmentMenu')).to_have_attribute('open','')
     page.locator('[data-lib-equipment="Barra"]').click()
     assert page.locator('.gl-library-card').count()>0
     page.locator('[data-action="lib-reset"]').first.click()
-    assert len(state(page)['library'])==269
-    assert all(x['id'].startswith('tamadu-') for x in state(page)['library'])
+    source=json.loads(Path('data/tamadu/exercises.json').read_text(encoding='utf-8'))['exercises']
+    expected_ids={'tamadu-'+str(x['id']) for x in source}
+    actual_ids={x['id'] for x in state(page)['library']}
+    assert expected_ids <= actual_ids, sorted(expected_ids-actual_ids)
+    assert 'test-ex' in actual_ids or state(page)['sessions'][0]['exercises'][0]['exerciseId']=='test-ex'
     page.locator('[data-action="lib-next"]').first.click()
     expect(page.locator('.gl-library-pager').first).to_contain_text('2 /')
     page.locator('#libSearch').fill('zzzz-no-existe')
@@ -106,7 +111,11 @@ with sync_playwright() as p:
     page.locator('[data-exercise-id="tamadu-73"]').first.click()
     expect(page.locator('#exerciseDetailBackdrop')).to_contain_text('Músculos principales')
     page.locator('#exerciseDetailClose').click()
-    assert all(e['exerciseId'].startswith('tamadu-') for r in state(page)['routines'] if r.get('isTemplate') for d in r['days'] for e in d['exercises'])
+    templates={r['id']:r for r in state(page)['routines'] if r.get('isTemplate')}
+    definitions=json.loads(Path('data/routines.json').read_text(encoding='utf-8'))
+    assert len(templates)==len(definitions)==12
+    def slots(r): return [(d['id'],[(e['id'],e['exerciseId'],e['sets'],e['reps'],e['rest']) for e in d['exercises']]) for d in r['days']]
+    for r in definitions: assert slots(templates[r['id']])==slots(r), r['name']
     assert not errors,errors
     ctx.close()
     # Registro avanzado: migrar sesión activa, registrar dropset y conservar datos tras recargar.

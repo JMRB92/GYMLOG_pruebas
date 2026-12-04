@@ -80,3 +80,6 @@ main{padding:18px 16px}.title{font-weight:780;letter-spacing:-.65px;font-size:cl
 .gl-sticky-exercise .gl-sticky-exercise-name{background:transparent;color:var(--ink);border:0;padding:0;text-align:left;font-weight:800;white-space:normal;min-height:0;line-height:1.3}
 .gl-workout-sticky .exercise-title{display:none}
 .gl-workout-sticky input[data-set-field]{scroll-margin-top:calc(var(--gl-sticky-top,80px) + 85px)}
+
+/* RC2 mobile usability */
+#nutSummary progress{display:block;width:100%;margin:12px 0;accent-color:#d4af37} #nutEntries h3{margin:18px 0 8px} #nutEntries p{display:flex;flex-wrap:wrap;align-items:center;gap:8px} #nutForm details{margin:12px 0} #nutForm details label{display:block;margin:8px 0} #glFoodSearch{width:100%} #main details>summary{cursor:pointer;padding:12px 0} @media(max-width:600px){#main button:not(.calendar-day){min-height:44px} #main input:not([type=checkbox]):not([type=radio]),#main select{min-height:44px;font-size:16px} #main .actions{gap:8px;flex-wrap:wrap} #nutForm button[type=submit]{width:100%} #main .gl-library-controls .fieldgrid{grid-template-columns:1fr} #main .gl-exercise-card{scroll-margin-top:100px} .gl-floating-timer button{min-height:44px}}

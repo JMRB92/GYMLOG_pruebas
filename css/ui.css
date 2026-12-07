@@ -83,3 +83,14 @@ main{padding:18px 16px}.title{font-weight:780;letter-spacing:-.65px;font-size:cl
 
 /* RC2 mobile usability */
 #nutSummary progress{display:block;width:100%;margin:12px 0;accent-color:#d4af37} #nutEntries h3{margin:18px 0 8px} #nutEntries p{display:flex;flex-wrap:wrap;align-items:center;gap:8px} #nutForm details{margin:12px 0} #nutForm details label{display:block;margin:8px 0} #glFoodSearch{width:100%} #main details>summary{cursor:pointer;padding:12px 0} @media(max-width:600px){#main button:not(.calendar-day){min-height:44px} #main input:not([type=checkbox]):not([type=radio]),#main select{min-height:44px;font-size:16px} #main .actions{gap:8px;flex-wrap:wrap} #nutForm button[type=submit]{width:100%} #main .gl-library-controls .fieldgrid{grid-template-columns:1fr} #main .gl-exercise-card{scroll-margin-top:100px} .gl-floating-timer button{min-height:44px}}
+
+.gl-nut-chart-row {
+  display: grid;
+  grid-template-columns: 3em minmax(0, 1fr) minmax(7em, auto);
+  align-items: center;
+  gap: .5rem;
+  margin-block: .35rem;
+}
+.gl-nut-chart-row progress { width: 100%; }
+.gl-next-workout { border-color: var(--accent, #d9b85e); }
+.gl-workout-heading { margin-top: .5rem; }

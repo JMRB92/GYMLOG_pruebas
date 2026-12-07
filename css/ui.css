@@ -94,3 +94,16 @@ main{padding:18px 16px}.title{font-weight:780;letter-spacing:-.65px;font-size:cl
 .gl-nut-chart-row progress { width: 100%; }
 .gl-next-workout { border-color: var(--accent, #d9b85e); }
 .gl-workout-heading { margin-top: .5rem; }
+.calendar-day.planned { outline: 2px solid #65a3e4; outline-offset: -2px; }
+.gl-plan-dot { background: #65a3e4; }
+.gl-photo-comparison { width: 100%; height: clamp(140px, 45vw, 260px); object-fit: contain; }
+.gl-plan-agenda-row { flex-wrap: wrap; margin-block: .75rem; }
+.gl-plan-agenda-row > div { flex: 1 1 100%; overflow-wrap: anywhere; }
+[data-action="plan-pick"] { min-width: 0; padding-inline: 0; }
+.gl-floating-timer button { min-height: 42px; }
+.gl-floating-timer #floatingTimerLabel { line-height: 1.15; }
+@media (max-width: 360px) {
+  .top .brand-logo { width: 30px; height: 30px; }
+  .top .brand { font-size: 15px; }
+  .top-actions { flex-wrap: wrap; justify-content: flex-end; }
+}

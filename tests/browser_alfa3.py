@@ -718,6 +718,7 @@ with sync_playwright() as p:
         f=p20.locator('[data-set-field="reps"][data-ex="'+eid+'"]').first
         f.fill('8');f.press('Tab');settled(p20)
     f=p20.locator('[data-set-field="assistance"][data-ex="g0"]').first
+    open_disclosures(p20, f)
     f.fill('10');f.press('Tab');settled(p20)
     p20.locator('[data-action="toggle-set"][data-ex="g1"]').first.click();settled(p20)
     assert not state(p20)['activeSession']['exercises'][1]['sets'][0]['completed']

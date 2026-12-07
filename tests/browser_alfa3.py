@@ -756,7 +756,7 @@ with sync_playwright() as p:
     second=ctx.new_page();second.on("dialog",lambda d:d.accept());second.goto(BASE);ready(second)
     assert state(second)["activeSession"]["id"]=="test-active"
     first.locator('header [data-go="more"]').click();first.locator('#main [data-go="settings"]').click()
-    first.locator('#themeSelect').select_option("dark");open_disclosures(first,first.locator('[data-action="save-settings"]'));first.locator('[data-action="save-settings"]').click();settled(first)
+    open_disclosures(first,first.locator('#themeSelect'));first.locator('#themeSelect').select_option("dark");first.locator('[data-action="save-settings"]').click();settled(first)
     expect(first.locator('#saveProblemBanner')).to_be_visible()
     assert state(second)["settings"].get("theme")!="dark"
     with first.expect_download() as downloaded:

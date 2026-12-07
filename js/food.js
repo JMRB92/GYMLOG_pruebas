@@ -4,7 +4,10 @@ const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 const nutrients=['kcal','p','c','f'];
 const validNutrient=value=>value===null||typeof value==='number'&&Number.isFinite(value)&&value>=0;
 const valid=f=>f&&typeof f.name==='string'&&f.name.trim()&&nutrients.every(k=>validNutrient(f[k]));
-// USDA FoodData Central, SR Legacy. Números NDB y valores por 100 g comestibles.
+// USDA National Nutrient Database for Standard Reference, Release 28.
+// Tablas food_des, nut_data (208, 203, 205, 204) y weight, cotejadas en:
+// https://github.com/Adyg/usdanl-sr28-postgresql/blob/0cc4723d766acb5e815f3519be5cbd9dc9d04964/usda_sr28.sql
+const usCupInMl=236.5882365;
 const staples=[
  ['Manzana cruda con piel','09003',52,.26,13.81,.17,{unidad:182}],
  ['Plátano crudo','09040',89,1.09,22.84,.33,{unidad:118}],
@@ -12,13 +15,13 @@ const staples=[
  ['Huevo entero crudo','01123',143,12.56,.72,9.51,{unidad:50}],
  ['Arroz blanco cocido','20045',130,2.69,28.17,.28,{ración:158}],
  ['Pechuga de pollo asada sin piel','05064',165,31.02,0,3.57,{}],
- ['Avena seca','20038',389,16.89,66.27,6.9,{ración:40}],
- ['Leche entera','01077',61,3.15,4.8,3.25,{ml:244/240,ración:244}],
+ ['Avena seca','20038',389,16.89,66.27,6.9,{ración:39}],
+ ['Leche entera','01077',61,3.15,4.8,3.25,{ml:244/usCupInMl,ración:244}],
  ['Aceite de oliva','04053',884,0,0,100,{ración:13.5}],
- ['Almendra cruda','12061',579,21.15,21.55,49.93,{ración:28.35}],
+ ['Almendra cruda','12061',579,21.15,21.55,49.93,{ración:28.4}],
  ['Tomate rojo crudo','11529',18,.88,3.89,.2,{unidad:123}],
  ['Lentejas cocidas sin sal','16070',116,9.02,20.13,.38,{ración:198}],
-].map(([name,ndb,kcal,p,c,f,measures])=>({name,kcal,p,c,f,measures,source:'USDA FoodData Central, SR Legacy · NDB '+ndb}));
+].map(([name,ndb,kcal,p,c,f,measures])=>({name,kcal,p,c,f,measures,source:'USDA FoodData Central, SR Legacy (SR28) · NDB '+ndb}));
 function grams(food,quantity,unit='g'){
  const factor=unit==='g'?1:food?.measures?.[unit];
  return Number.isFinite(quantity)&&quantity>0&&Number.isFinite(factor)&&factor>0?quantity*factor:null;
@@ -45,7 +48,10 @@ function setUnits(food){
  form.foodSource=entry=>food?.name===entry.name&&nutrients.every(key=>food[key]===entry[key])?food.source:null;
 }
 setUnits(null);
-form.addEventListener('reset',()=>{selected=null;setUnits(null);preview.textContent=''});
+let qtyEdited=false;
+qty.addEventListener('input',()=>{qtyEdited=true});
+unit.addEventListener('change',()=>{if(!qtyEdited&&(unit.value==='unidad'||unit.value==='ración'))qty.value=1;updatePreview()});
+form.addEventListener('reset',()=>{selected=null;qtyEdited=false;setUnits(null);preview.textContent=''});
 const preview=document.createElement('p');preview.setAttribute('aria-live','polite');form.append(preview);function updatePreview(){const f={name:document.getElementById('nutName').value};for(const [id,k] of [['Kcal','kcal'],['P','p'],['C','c'],['F','f']]){const v=document.getElementById('nut'+id).value;f[k]=v===''?null:Number(v)}const p=portion(f,form.foodGrams());const fmt=value=>value===null?'—':value.toFixed(1);preview.textContent=p?'Cantidad: '+fmt(p.kcal)+' kcal · P '+fmt(p.p)+' g · C '+fmt(p.c)+' g · G '+fmt(p.f)+' g':''}form.addEventListener('input',updatePreview);form.addEventListener('food-manual',()=>{selected=null;setUnits(null);updatePreview()});const q=panel.querySelector('input'),status=panel.querySelector('p'),results=panel.querySelector('div'),video=panel.querySelector('video'),stopButton=panel.querySelector('#glFoodStop');const visibilityController=new AbortController();const favoritesKey=key+'_favorites';let favorites=[];try{favorites=JSON.parse(localStorage.getItem(favoritesKey)||'[]');if(!Array.isArray(favorites))favorites=[]}catch{}const fav=document.createElement('button');fav.type='button';fav.textContent='Guardar favorito';panel.append(fav);fav.onclick=()=>{if(!selected)return;const next=[selected,...favorites.filter(x=>normalize(x.name)!==normalize(selected.name))];try{localStorage.setItem(favoritesKey,JSON.stringify(next));favorites=next;refresh()}catch{status.textContent='No se pudo guardar favorito'}};let stream=null,token=0,request=0,selected=null;function stop(){token++;stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;video.hidden=true;stopButton.hidden=true}function fill(f){form.dispatchEvent(new Event('food-selected'));selected=f;setUnits(f);document.getElementById('nutName').value=f.name;for(const [id,k] of [['Kcal','kcal'],['P','p'],['C','c'],['F','f']])document.getElementById('nut'+id).value=f[k];if(!document.getElementById('nutQty').value)document.getElementById('nutQty').value=100;details.open=false;updatePreview();status.textContent='Ficha cargada: '+(f.source||'registro local')+'.';
 if(f.source?.startsWith('USDA FoodData Central')){
  const link=document.createElement('a');link.href='https://fdc.nal.usda.gov/';link.target='_blank';link.rel='noopener';link.textContent='Consultar fuente';status.append(' ',link);

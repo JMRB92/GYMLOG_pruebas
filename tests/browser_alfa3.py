@@ -293,7 +293,7 @@ with sync_playwright() as p:
     ctx.add_init_script("if(localStorage.getItem('gymlog_pruebas_db')===null)localStorage.setItem('gymlog_pruebas_db',"+json.dumps(json.dumps(goal_fixture))+");")
     p10=ctx.new_page();accept10=lambda d:d.accept();p10.on("dialog",accept10);p10.goto(BASE);ready(p10)
     p10.locator('header [data-go="more"]').click();p10.locator('[data-go="body"]').click()
-    open_disclosures(p10,p10.locator('#body-weight'));p10.locator('#body-weight').fill('82');p10.locator('#body-waist').fill('90')
+    open_disclosures(p10,p10.locator('#body-weight'));p10.locator('#body-weight').fill('82');open_disclosures(p10,p10.locator('#body-waist'));p10.locator('#body-waist').fill('90')
     p10.locator('[data-action="body-add"]').click();settled(p10)
     assert state(p10)['measurements'][0]['values']=={'weight':82,'waist':90}
     image=p10.evaluate("()=>{const c=document.createElement('canvas');c.width=64;c.height=64;return c.toDataURL('image/png').split(',')[1]}")
@@ -329,7 +329,7 @@ with sync_playwright() as p:
     measure_id=state(p10)['measurements'][0]['id']
     p10.locator('[data-action="body-edit"]').click()
     assert p10.locator('#body-weight').input_value()=='82'
-    open_disclosures(p10,p10.locator('#body-weight'));p10.locator('#body-weight').fill('80');p10.locator('#body-fat').fill('20');p10.locator('#body-shoulders').fill('110')
+    open_disclosures(p10,p10.locator('#body-weight'));p10.locator('#body-weight').fill('80');open_disclosures(p10,p10.locator('#body-fat'));p10.locator('#body-fat').fill('20');p10.locator('#body-shoulders').fill('110')
     p10.locator('[data-action="body-add"]').click();settled(p10)
     assert len(state(p10)['measurements'])==1 and state(p10)['measurements'][0]['id']==measure_id
     assert state(p10)['measurements'][0]['values']['weight']==80
@@ -391,7 +391,7 @@ with sync_playwright() as p:
 
     p10.locator('header [data-go="more"]').click();p10.locator('[data-go="goals"]').click();open_disclosures(p10,p10.locator('#weeklyGoal'));p10.locator('#weeklyGoal').fill('4')
     open_disclosures(p10,p10.locator('[data-action="goal-save"]'));p10.locator('[data-action="goal-save"]').click();settled(p10)
-    p10.locator('#goalExercise').select_option(index=1)
+    open_disclosures(p10,p10.locator('#goalExercise'));p10.locator('#goalExercise').select_option(index=1)
     p10.locator('#goalLoad').fill('50')
     p10.locator('[data-action="performance-goal-save"]').click();settled(p10)
     expect(p10.locator('#main')).to_contain_text('Objetivo alcanzado')
@@ -429,6 +429,7 @@ with sync_playwright() as p:
     trainer.locator('[data-action="pro-apply"]').click()
     assert trainer.evaluate("localStorage.getItem('gymlog_test_pro_active')") == '1'
     trainer.locator('header [data-go="more"]').click();trainer.locator('[data-go="exchange"]').click()
+    open_disclosures(trainer,trainer.locator('#exportScope'))
     for action,suffix in [('export-csv','.csv'),('export-xlsx','.xlsx'),('export-pdf','.pdf')]:
         with trainer.expect_download() as downloaded:
             trainer.locator('[data-action="'+action+'"]').click()
@@ -471,8 +472,8 @@ with sync_playwright() as p:
     routine=next(x for x in state(trainer)['routines'] if x['id']=='test-r')
     assert routine['days'][0]['exercises'][0]['targetRir']==0 and routine['days'][0]['exercises'][0]['targetRpe']==10
     trainer.locator('header [data-go="more"]').click();trainer.locator('[data-go="coach"]').click()
-    trainer.locator('#coachAlias').fill('Atleta A');trainer.locator('[data-action="coach-add-athlete"]').click();settled(trainer)
-    trainer.locator('#coachSourceRoutine').select_option('test-r')
+    open_disclosures(trainer,trainer.locator('#coachAlias'));trainer.locator('#coachAlias').fill('Atleta A');trainer.locator('[data-action="coach-add-athlete"]').click();settled(trainer)
+    open_disclosures(trainer,trainer.locator('#coachSourceRoutine'));trainer.locator('#coachSourceRoutine').select_option('test-r')
     trainer.evaluate("Object.defineProperty(navigator,'canShare',{value:()=>false,configurable:true})")
     with trainer.expect_download() as assigned:
         trainer.locator('[data-action="coach-assign"]').click()
@@ -510,14 +511,14 @@ with sync_playwright() as p:
     athlete.locator('header [data-go="more"]').click();athlete.locator('[data-go="coach"]').click()
     athlete.evaluate("Object.defineProperty(navigator,'canShare',{value:()=>false,configurable:true})")
     with athlete.expect_download() as downloaded:
-        athlete.locator('[data-action="coach-export-progress"]').click()
+        open_disclosures(athlete,athlete.locator('[data-action="coach-export-progress"]'));athlete.locator('[data-action="coach-export-progress"]').click()
     progress=json.loads(Path(downloaded.value.path()).read_text())
     assert len(progress['sessions'])==1 and progress['sessions'][0]['exercises'][0]['sets'][0]['weight']==60
     assert 'photos' not in progress and 'measurements' not in progress
     assert progress['sessions'][0]['exercises'][0]['sets'][0]['rir']==2 and progress['sessions'][0]['exercises'][0]['sets'][0]['rpe']==8
     for i in range(2):
         trainer.locator('#coachProgressFile').set_input_files({'name':'progreso.gymprogress','mimeType':'application/json','buffer':json.dumps(progress).encode()})
-        trainer.locator('[data-action="coach-import-progress"]').click()
+        open_disclosures(trainer,trainer.locator('[data-action="coach-import-progress"]'));trainer.locator('[data-action="coach-import-progress"]').click()
         expect(trainer.locator('#main')).to_contain_text('1 sesiones recibidas')
         trainer.wait_for_timeout(250)
         assert len(state(trainer)['coachReports'])==1
@@ -533,7 +534,7 @@ with sync_playwright() as p:
         else: assert 'Series de fuerza' in ''.join(x.extract_text() for x in PdfReader(BytesIO(content)).pages)
     assert len(state(trainer)['sessions'])==2
     trainer.locator('header [data-go="more"]').click();trainer.locator('#main [data-go="settings"]').click()
-    trainer.locator('[data-action="pro-clear"]').click()
+    open_disclosures(trainer,trainer.locator('[data-action="pro-clear"]'));trainer.locator('[data-action="pro-clear"]').click()
     trainer.locator('header [data-go="more"]').click();trainer.locator('[data-go="coach"]').click()
     assert trainer.locator('#coachAlias').count()==0
     assert len(state(trainer)['coachReports'])==1 and len(state(trainer)['athletes'])==1

@@ -1,4 +1,5 @@
 """Regresiones RC 2 en Chromium. Usa GYMLOG_TEST_URL y Chromium instalado."""
+import base64
 import json
 import os
 import re
@@ -8,12 +9,16 @@ from playwright.sync_api import expect, sync_playwright
 BASE = os.environ.get("GYMLOG_TEST_URL", "http://127.0.0.1:8765/")
 
 
+def ready(page):
+    expect(page.locator('#nav [data-page="home"]')).to_be_visible(timeout=20000)
+    if page.evaluate("localStorage.getItem('gymlog_test_privacy_hide') !== '1'"):
+        page.locator('#privacyAccept').click()
+
+
 def start(context):
     page = context.new_page()
     page.goto(BASE, wait_until="domcontentloaded")
-    expect(page.locator('#nav [data-page="home"]')).to_be_visible(timeout=20000)
-    if page.locator('#privacyAccept').count():
-        page.locator('#privacyAccept').click()
+    ready(page)
     return page
 
 
@@ -67,6 +72,7 @@ with sync_playwright() as playwright:
     page.locator('#nav [data-page="nutrition"]').click()
     page.locator('#glFoodSearch').fill('Manzana')
     page.get_by_role('button', name='Manzana cruda con piel · 52 kcal/100 g').click()
+    page.get_by_role('button', name='Guardar favorito', exact=True).click()
     page.locator('#nutUnit').select_option('unidad')
     page.locator('#nutQty').fill('1')
     page.get_by_role('button', name='Registrar alimento').click()
@@ -95,14 +101,35 @@ with sync_playwright() as playwright:
     combo.click()
     assert len(read_local(page, key)) == 4
 
+    profile = page.locator('#main > details').filter(has_text='Mi perfil y objetivo nutricional')
+    profile.locator('summary').click()
+    for field, value in {'weight':'82','height':'179','age':'42'}.items():
+        profile.locator(f'[name="{field}"]').fill(value)
+    profile.get_by_role("button", name="Guardar perfil y calcular objetivo").click()
+    page.locator('header [data-go="more"]').click()
+    page.locator('#main [data-go="body"]').click()
+    page.locator('#body-weight').fill('82')
+    page.locator('[data-action="body-add"]').click()
+    expect(page.locator('#main')).to_contain_text('Peso (kg): 82')
+    image = page.evaluate("document.createElement('canvas').toDataURL('image/png').split(',')[1]")
+    page.locator('#photoFile').set_input_files({
+        "name":"avance.png", "mimeType":"image/png", "buffer":base64.b64decode(image),
+    })
+    page.locator('[data-action="photo-add"]').click()
+    expect(page.locator('[data-action="photo-delete"]')).to_have_count(1)
+
     settings(page)
     backup = page.locator('[data-action="backup"]')
     backup.locator('xpath=ancestor::details[1]/summary').click()
+    page.once('dialog',lambda dialog:dialog.accept())
     with page.expect_download() as downloaded:
         backup.click()
     with open(downloaded.value.path(), encoding='utf-8') as file:
         data = json.load(file)
     assert len(data['nutrition']['entries']) == 4
+    assert len(data['photos']) == len(data['measurements']) == 1
+    assert data['nutrition']['profile']['weight'] == '82'
+    assert data['nutrition']['favorites'][0]['name'] == 'Manzana cruda con piel'
     assert data['sessions'][0]['exercises'][0]['sets'][0]['weight'] == 60
     assert any(r['id'] == 'personal' for r in data['routines'])
 
@@ -126,14 +153,27 @@ with sync_playwright() as playwright:
     upload(restore, data)
     expect(restore.locator('#nav [data-page="home"]')).to_have_attribute('aria-current', 'page')
     assert len(read_local(restore, key)) == 4
+    restore.locator('header [data-go="more"]').click()
+    restore.locator('#main [data-go="body"]').click()
+    expect(restore.locator('[data-action="photo-delete"]')).to_have_count(1)
+    expect(restore.locator('#main')).to_contain_text('Peso (kg): 82')
+    settings(restore)
+    restore.remove_listener('dialog', accept)
+    def replace(dialog):
+        if dialog.message.startswith('¿Fusionar'):
+            dialog.dismiss()
+        else:
+            dialog.accept()
+    restore.on('dialog', replace)
+    upload(restore, data)
+    expect(restore.locator('#nav [data-page="home"]')).to_have_attribute('aria-current', 'page')
+    assert read_local(restore, key) == data['nutrition']['entries']
 
     page.evaluate("navigator.serviceWorker.ready")
     page.wait_for_function("!!navigator.serviceWorker.controller")
     ctx.set_offline(True)
     page.reload(wait_until='domcontentloaded')
-    expect(page.locator('#nav [data-page="home"]')).to_be_visible()
-    if page.locator('#privacyAccept').count():
-        page.locator('#privacyAccept').click()
+    ready(page)
     page.locator('#nav [data-page="nutrition"]').click()
     page.locator('#glFoodSearch').fill('Lentejas')
     expect(page.get_by_role('button', name='Lentejas cocidas sin sal · 116 kcal/100 g')).to_be_visible()
@@ -171,9 +211,8 @@ with sync_playwright() as playwright:
     expect(resumed.locator('.sethead')).to_contain_text('Peso (lb)')
     expect(resumed.locator('.gl-sticky-exercise')).to_have_css('position','sticky')
     resumed.reload()
-    if resumed.locator('#privacyAccept').count():
-        resumed.locator('#privacyAccept').click()
+    ready(resumed)
     resumed.locator('#quickResume').click()
     expect(resumed.get_by_label('Peso serie 1')).to_have_value('135')
-    print('RC2 Chromium: móvil de 320 px, diario, cantidades, omisiones, combinaciones, copia, restauración y PWA offline OK')
+    print('RC2 Chromium: móvil de 320 px, diario, cantidades, omisiones, combinaciones, copia con fotos, restauración, sesión interrumpida y PWA offline OK')
     browser.close()

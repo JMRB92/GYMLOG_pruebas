@@ -2,6 +2,8 @@ name: Validación GYM LOG 2.0
 on:
   push:
     branches: ['main']
+  pull_request:
+    branches: ['main']
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,7 +22,47 @@ jobs:
           python-version: '3.12'
       - run: pip install playwright pypdf openpyxl
       - run: python -m playwright install --with-deps chromium
-      - run: |
+      - name: Ejecutar las dos suites de Chromium
+        run: |
           python -m http.server 8765 > /tmp/gymlog-http.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
-          python tests/browser_alfa3.py
+          curl -fsS http://127.0.0.1:8765/ >/dev/null
+          for suite in tests/browser_alfa3.py tests/browser_rc2.py; do
+            output="$(mktemp)"
+            if python -u "$suite" > "$output" 2>&1; then
+              cat "$output"
+            else
+              cat "$output"
+              diagnostic="$(tail -40 "$output" | cut -c1-250)"
+              diagnostic="${diagnostic//'%'/'%25'}"
+              diagnostic="${diagnostic//$'\n'/'%0A'}"
+              printf '::error title=%s::%s\n' "$suite" "$diagnostic"
+              exit 1
+            fi
+          done
+  pages:
+    name: Comprobar el despliegue de pruebas
+    if: github.event_name == 'push' && github.repository == 'JMRB92/GYMLOG_pruebas'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comparar la versión publicada con el commit
+        env:
+          GYMLOG_PAGES_URL: https://jmrb92.github.io/GYMLOG_pruebas/
+        run: |
+          downloaded="$(mktemp -d)"
+          for attempt in $(seq 1 36); do
+            if curl -fsS --max-time 8 -o "$downloaded/index.html" "${GYMLOG_PAGES_URL}?revision=${GITHUB_SHA}" &&
+               cmp -s index.html "$downloaded/index.html" &&
+               curl -fsS --max-time 8 -o "$downloaded/manifest.webmanifest" "${GYMLOG_PAGES_URL}manifest.webmanifest?revision=${GITHUB_SHA}" &&
+               cmp -s manifest.webmanifest "$downloaded/manifest.webmanifest" &&
+               curl -fsS --max-time 8 -o "$downloaded/sw.js" "${GYMLOG_PAGES_URL}sw.js?revision=${GITHUB_SHA}" &&
+               cmp -s sw.js "$downloaded/sw.js"; then
+              echo "GitHub Pages sirve el HTML, el manifiesto y el service worker del commit ${GITHUB_SHA}."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "GitHub Pages todavía no sirve todos los archivos del commit ${GITHUB_SHA}."
+          exit 1

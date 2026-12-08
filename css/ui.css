@@ -83,3 +83,35 @@ main{padding:18px 16px}.title{font-weight:780;letter-spacing:-.65px;font-size:cl
 
 /* RC2 mobile usability */
 #nutSummary progress{display:block;width:100%;margin:12px 0;accent-color:#d4af37} #nutEntries h3{margin:18px 0 8px} #nutEntries p{display:flex;flex-wrap:wrap;align-items:center;gap:8px} #nutForm details{margin:12px 0} #nutForm details label{display:block;margin:8px 0} #glFoodSearch{width:100%} #main details>summary{cursor:pointer;padding:12px 0} @media(max-width:600px){#main button:not(.calendar-day){min-height:44px} #main input:not([type=checkbox]):not([type=radio]),#main select{min-height:44px;font-size:16px} #main .actions{gap:8px;flex-wrap:wrap} #nutForm button[type=submit]{width:100%} #main .gl-library-controls .fieldgrid{grid-template-columns:1fr} #main .gl-exercise-card{scroll-margin-top:100px} .gl-floating-timer button{min-height:44px}}
+
+.gl-nut-chart-row {
+  display: grid;
+  grid-template-columns: 3em minmax(0, 1fr) minmax(7em, auto);
+  align-items: center;
+  gap: .5rem;
+  margin-block: .35rem;
+}
+.gl-nut-chart-row progress { width: 100%; }
+.gl-next-workout { border-color: var(--accent, #d9b85e); }
+.gl-workout-heading { margin-top: .5rem; }
+.calendar-day.planned { outline: 2px solid #65a3e4; outline-offset: -2px; }
+.gl-plan-dot { background: #65a3e4; }
+.gl-photo-comparison { width: 100%; height: clamp(140px, 45vw, 260px); object-fit: contain; }
+.gl-plan-agenda-row { flex-wrap: wrap; margin-block: .75rem; }
+.gl-plan-agenda-row > div { flex: 1 1 100%; overflow-wrap: anywhere; }
+[data-action="plan-pick"] { min-width: 0; padding-inline: 0; }
+.gl-floating-timer button { min-height: 42px; }
+.gl-floating-timer #floatingTimerLabel { line-height: 1.15; }
+@media (max-width: 360px) {
+  .top .brand-logo { width: 30px; height: 30px; }
+  .top .brand { font-size: 15px; }
+  .top-actions { flex-wrap: wrap; justify-content: flex-end; }
+}
+@media (max-width: 600px) {
+  .app { width: 100%; overflow-x: clip; }
+  .section-head { flex-wrap: wrap; }
+  .section-head .subtitle { flex: 1 1 10rem; }
+  .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+  .gl-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gl-week-panel .row { flex-wrap: wrap; }
+}

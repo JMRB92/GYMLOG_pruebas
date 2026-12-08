@@ -22,11 +22,24 @@ jobs:
           python-version: '3.12'
       - run: pip install playwright pypdf openpyxl
       - run: python -m playwright install --with-deps chromium
-      - run: |
+      - name: Ejecutar las dos suites de Chromium
+        run: |
           python -m http.server 8765 > /tmp/gymlog-http.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
-          python tests/browser_alfa3.py
-          python tests/browser_rc2.py
+          curl -fsS http://127.0.0.1:8765/ >/dev/null
+          for suite in tests/browser_alfa3.py tests/browser_rc2.py; do
+            output="$(mktemp)"
+            if python -u "$suite" > "$output" 2>&1; then
+              cat "$output"
+            else
+              cat "$output"
+              diagnostic="$(tail -40 "$output" | cut -c1-250)"
+              diagnostic="${diagnostic//'%'/'%25'}"
+              diagnostic="${diagnostic//$'\n'/'%0A'}"
+              printf '::error title=%s::%s\n' "$suite" "$diagnostic"
+              exit 1
+            fi
+          done
   pages:
     name: Comprobar el despliegue de pruebas
     if: github.event_name == 'push' && github.repository == 'JMRB92/GYMLOG_pruebas'

@@ -107,3 +107,11 @@ main{padding:18px 16px}.title{font-weight:780;letter-spacing:-.65px;font-size:cl
   .top .brand { font-size: 15px; }
   .top-actions { flex-wrap: wrap; justify-content: flex-end; }
 }
+@media (max-width: 600px) {
+  .app { width: 100%; overflow-x: clip; }
+  .section-head { flex-wrap: wrap; }
+  .section-head .subtitle { flex: 1 1 10rem; }
+  .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+  .gl-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gl-week-panel .row { flex-wrap: wrap; }
+}

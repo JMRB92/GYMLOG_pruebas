@@ -69,6 +69,7 @@ with sync_playwright() as playwright:
     assert page.evaluate('document.documentElement.scrollWidth <= visualViewport.width+1')
     page.locator('#nav [data-page="home"]').click()
     expect(page.locator(f'[data-calendar-date="{selected_date}"]')).to_have_class(re.compile(r'\bplanned\b'))
+    assert page.evaluate('document.documentElement.scrollWidth <= visualViewport.width+1')
     page.locator('#nav [data-page="nutrition"]').click()
     page.locator('#nutDate').fill('2026-10-15')
     page.locator('#glFoodSearch').fill('Manzana')

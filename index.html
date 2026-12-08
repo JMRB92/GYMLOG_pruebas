@@ -387,7 +387,6 @@ function applyNutritionRestore(changes){
  }catch(error){undo();throw error}
 }
 function compactPresentation(main){
- if(page==='home'){const cal=main.querySelector('#calendarScroll')?.closest('.card');if(cal)main.prepend(cal)}
  if(['settings','nutrition','goals'].includes(page))rc2Profile(main);
 
  if(page==='body'){const fields=main.querySelector('.fieldgrid');if(fields){const labels=[...fields.querySelectorAll('label')];const extra=labels.filter(l=>!l.querySelector('#body-weight'));if(extra.length<labels.length){const d=document.createElement('details');d.innerHTML='<summary>Otras medidas (opcional)</summary>';extra.forEach(l=>d.append(l));fields.after(d)}}}

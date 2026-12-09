@@ -306,7 +306,7 @@ function renderNutritionCharts(entries,date){
   });
  }
 }
-function go(p){page=p;render();window.scrollTo(0,0)}
+function go(p){page=p==='nutrition'?'water':p;render();window.scrollTo(0,0)}
 // Presentación exclusivamente: mueve controles existentes, sin cambiar sus acciones ni datos.
 const glExpandedMenus=new Set();
 function readGymProfile(){

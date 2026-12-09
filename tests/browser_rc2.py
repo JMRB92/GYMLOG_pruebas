@@ -3,7 +3,6 @@ import base64
 import json
 import os
 import re
-import shutil
 from playwright.sync_api import expect, sync_playwright
 
 BASE = os.environ.get("GYMLOG_TEST_URL", "http://127.0.0.1:8765/")
@@ -39,7 +38,7 @@ def upload(page, data):
 
 
 with sync_playwright() as playwright:
-    browser = playwright.chromium.launch(headless=True, executable_path=shutil.which("chromium"))
+    browser = playwright.chromium.launch(headless=True, executable_path=os.environ.get("GYMLOG_CHROMIUM_PATH"))
     ctx = browser.new_context(viewport={"width": 320, "height": 720}, is_mobile=True,
                               has_touch=True, accept_downloads=True)
     ctx.add_init_script("""
@@ -58,7 +57,7 @@ with sync_playwright() as playwright:
     page = start(ctx)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
-    expect(page).to_have_title('GYM LOG 3.0 RC 2 PRUEBAS')
+    expect(page).to_have_title('GYM LOG 3.0 RC 3 PRUEBAS')
     expect(page.get_by_text('Siguiente entrenamiento', exact=True)).to_be_visible()
     future = page.locator('.calendar-day.future').first
     selected_date = future.get_attribute('data-calendar-date')
@@ -79,8 +78,12 @@ with sync_playwright() as playwright:
     page.locator('#nav [data-page="water"]').click()
     expect(page.locator('#nutForm')).to_have_count(0)
     expect(page.locator('[data-water-total]')).to_be_visible()
+    page.get_by_role('button', name='200 ml Vaso pequeño').click()
+    expect(page.locator('[data-water-total]')).to_have_text('0,2 L hoy')
+    page.locator('[data-water-undo]').click()
+    expect(page.locator('[data-water-total]')).to_have_text('0 L hoy')
     assert read_local(page,key)==historical
-    page.locator('header [data-go="more"]').click()
+    page.locator('#nav [data-page="progress"]').click()
     page.locator('#main [data-go="body"]').click()
     page.locator('#body-weight').fill('82')
     page.locator('[data-action="body-add"]').click()
@@ -124,7 +127,7 @@ with sync_playwright() as playwright:
     upload(restore, data)
     expect(restore.locator('#nav [data-page="home"]')).to_have_attribute('aria-current', 'page')
     assert len(read_local(restore, key)) == 4
-    restore.locator('header [data-go="more"]').click()
+    restore.locator('#nav [data-page="progress"]').click()
     restore.locator('#main [data-go="body"]').click()
     expect(restore.locator('[data-action="photo-delete"]')).to_have_count(1)
     expect(restore.locator('#main')).to_contain_text('Peso (kg): 82')
@@ -137,6 +140,10 @@ with sync_playwright() as playwright:
             dialog.accept()
     restore.on('dialog', replace)
     upload(restore, data)
+    expect(restore.locator('#nav [data-page="home"]')).to_have_attribute('aria-current', 'page')
+    assert read_local(restore, key) == data['nutrition']['entries']
+    settings(restore)
+    upload(restore, {**data, 'nutrition': {**data['nutrition'], 'entries': None}})
     expect(restore.locator('#nav [data-page="home"]')).to_have_attribute('aria-current', 'page')
     assert read_local(restore, key) == data['nutrition']['entries']
 
@@ -181,9 +188,32 @@ with sync_playwright() as playwright:
     expect(resumed.get_by_label('Repeticiones serie 1')).to_have_attribute('inputmode','numeric')
     expect(resumed.locator('.sethead')).to_contain_text('Peso (lb)')
     expect(resumed.locator('.gl-sticky-exercise')).to_have_css('position','sticky')
+    resumed.locator('.gl-sticky-exercise-name').click()
+    resumed.get_by_text('Vincular con ejercicio del catálogo', exact=True).click()
+    resumed.locator('#linkExerciseSearch').fill('press')
+    reference = resumed.locator('#linkExerciseResults button').first
+    reference_name = reference.inner_text()
+    reference.click()
+    expect(resumed.locator('#exerciseDetailBackdrop')).to_contain_text('Vinculado a: ' + reference_name)
     resumed.reload()
     ready(resumed)
     resumed.locator('#quickResume').click()
     expect(resumed.get_by_label('Peso serie 1')).to_have_value('135')
-    print('RC2 Chromium: móvil de 320 px, diario, cantidades, omisiones, combinaciones, copia con fotos, restauración, sesión interrumpida y PWA offline OK')
+    resumed.locator('.gl-sticky-exercise-name').click()
+    resumed.get_by_text('Cambiar vinculación', exact=True).click()
+    expect(resumed.locator('#exerciseDetailBackdrop')).to_contain_text('Vinculado a: ' + reference_name)
+    exercise_id = resumed.evaluate("""() => new Promise(resolve => {
+        const open = indexedDB.open('gymlog-v3-test-db', 1);
+        open.onsuccess = () => {
+            const db = open.result;
+            const tx = db.transaction('records', 'readonly');
+            const read = tx.objectStore('records').get('current');
+            tx.oncomplete = () => {
+                db.close();
+                resolve(JSON.parse(read.result.raw).activeSession.exercises[0].exerciseId);
+            };
+        };
+    })""")
+    assert exercise_id == 'press'
+    print('RC3 Chromium: móvil de 320 px, historial nutricional, vinculación persistente, copia con fotos, restauración, sesión interrumpida y PWA offline OK')
     browser.close()

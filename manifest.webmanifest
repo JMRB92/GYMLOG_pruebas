@@ -1,7 +1,7 @@
 {
-  "name": "GYM LOG 3.0 RC 2 PRUEBAS",
+  "name": "GYM LOG 3.0 RC 3 PRUEBAS",
   "short_name": "GYM LOG TEST",
-  "version": "3.0 RC 2",
+  "version": "3.0 RC 3",
   "description": "Registra tus rutinas, entrenamientos y progreso.",
   "start_url": "./",
   "scope": "./",

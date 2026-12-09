@@ -32,7 +32,7 @@ with sync_playwright() as p:
     assert json.loads(page.evaluate("localStorage.getItem('gymlog_pruebas_db')"))["sessions"][0]["id"]=="test-s"
     expect(page.locator('#nav button')).to_have_count(6)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
-    for destination in ["routines","library","progress","nutrition","home"]:
+    for destination in ["routines","library","progress","water","more","home"]:
         page.locator('#nav [data-page="'+destination+'"]').click()
         expect(page.locator('#nav [data-page="'+destination+'"]')).to_have_attribute("aria-current","page")
     page.locator('header [data-go="more"]').click();page.locator('[data-go="calculators"]').click()

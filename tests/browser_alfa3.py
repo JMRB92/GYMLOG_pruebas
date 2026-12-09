@@ -200,7 +200,7 @@ with sync_playwright() as p:
     assert saved['exercises'][4]['sets'][0]['distance']==2 and saved['exercises'][5]['sets'][0]['duration']==600
     p7.locator('#nav [data-page="progress"]').click()
     p7.locator('[data-prog-tab="strength"]').first.click()
-    p7.locator('[data-go="progress-detail"]').click()
+    open_disclosures(p7,p7.locator('[data-go="progress-detail"]'));p7.locator('[data-go="progress-detail"]').click()
     p7.locator('[data-progress-ex="tamadu-75|"]').click()
     expect(p7.locator('#progressChart')).to_contain_text('35')
     assert p7.locator('#progressChart svg circle').evaluate_all("(nodes)=>nodes.every(n=>Number(n.getAttribute('cy'))>=18 && Number(n.getAttribute('cy'))<=218)")
@@ -224,7 +224,7 @@ with sync_playwright() as p:
     ctx.add_init_script("if(localStorage.getItem('gymlog_pruebas_db')===null)localStorage.setItem('gymlog_pruebas_db',"+json.dumps(json.dumps(data8))+");")
     p8=ctx.new_page();p8.on("dialog",lambda d:d.accept());p8.goto(BASE);ready(p8)
     p8.locator('#nav [data-page="progress"]').click()
-    p8.locator('[data-go="stats"]').click()
+    open_disclosures(p8,p8.locator('[data-go="stats"]'));p8.locator('[data-go="stats"]').click()
     p8.locator('#statsDays').select_option('365')
     expect(p8.locator('#main')).to_contain_text('Comparación con el periodo anterior')
     for metric in ['volumeKg','volumeLb','sessions','assistedSets','cardioSeconds','mobilitySeconds','work']:
@@ -233,7 +233,7 @@ with sync_playwright() as p:
     expect(p8.locator('#main')).to_contain_text('720 kg × rep')
     p8.locator('#nav [data-page="progress"]').click()
     p8.locator('[data-prog-tab="records"]').first.click()
-    p8.locator('[data-go="records"]').click()
+    open_disclosures(p8,p8.locator('[data-go="records"]'));p8.locator('[data-go="records"]').click()
     expect(p8.locator('#main')).to_contain_text('Mayor carga: 60 × 12')
     p8.locator('[data-action="view-session"][data-id="test-s"]').click()
     expect(p8.locator('.gl-report')).to_contain_text('720 kg')
@@ -289,7 +289,7 @@ with sync_playwright() as p:
     assert p9.locator('#planDate').input_value()==p9.locator('[data-action="plan-pick"]').nth(15).get_attribute('data-date')
     p9.locator('#nav [data-page="progress"]').click()
     p9.locator('[data-prog-tab="records"]').first.click()
-    p9.locator('[data-go="records"]').click()
+    open_disclosures(p9,p9.locator('[data-go="records"]'));p9.locator('[data-go="records"]').click()
     p9.locator('[data-action="view-session"][data-id="test-s"]').click()
     with p9.expect_download() as downloaded:
         p9.locator('[data-action="share-image"]').click()

@@ -70,7 +70,7 @@ with sync_playwright() as playwright:
     page.locator('#nav [data-page="home"]').click()
     expect(page.locator(f'[data-calendar-date="{selected_date}"]')).to_have_class(re.compile(r'\bplanned\b'))
     assert page.evaluate('document.documentElement.scrollWidth <= visualViewport.width+1')
-    page.locator('#nav [data-page="nutrition"]').click()
+    page.locator('#nav [data-page="more"]').click();page.locator('[data-go="nutrition"]').click()
     page.locator('#nutDate').fill('2026-10-15')
     page.locator('#glFoodSearch').fill('Manzana')
     page.get_by_role('button', name='Manzana cruda con piel · 52 kcal/100 g').click()
@@ -182,7 +182,7 @@ with sync_playwright() as playwright:
     ctx.set_offline(True)
     page.reload(wait_until='domcontentloaded')
     ready(page)
-    page.locator('#nav [data-page="nutrition"]').click()
+    page.locator('#nav [data-page="more"]').click();page.locator('[data-go="nutrition"]').click()
     page.locator('#glFoodSearch').fill('Lentejas')
     expect(page.get_by_role('button', name='Lentejas cocidas sin sal · 116 kcal/100 g')).to_be_visible()
     assert not errors, errors

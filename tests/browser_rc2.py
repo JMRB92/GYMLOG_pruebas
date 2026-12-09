@@ -23,7 +23,8 @@ def start(context):
 
 
 def settings(page):
-    page.locator('header [data-go="settings"]').click()
+    page.locator('#nav [data-page="more"]').click()
+    page.locator('[data-go="exchange"]').click()
 
 
 def read_local(page, key):
@@ -70,50 +71,15 @@ with sync_playwright() as playwright:
     page.locator('#nav [data-page="home"]').click()
     expect(page.locator(f'[data-calendar-date="{selected_date}"]')).to_have_class(re.compile(r'\bplanned\b'))
     assert page.evaluate('document.documentElement.scrollWidth <= visualViewport.width+1')
-    page.locator('#nav [data-page="more"]').click();page.locator('[data-go="nutrition"]').click()
-    page.locator('#nutDate').fill('2026-10-15')
-    page.locator('#glFoodSearch').fill('Manzana')
-    page.get_by_role('button', name='Manzana cruda con piel · 52 kcal/100 g').click()
-    page.get_by_role('button', name='Guardar favorito', exact=True).click()
-    page.locator('#nutUnit').select_option('unidad')
-    page.locator('#nutQty').fill('1')
-    page.get_by_role('button', name='Registrar alimento').click()
     key = 'gymlog_test_nutrition_v3_alpha'
-    assert read_local(page, key)[0]['qty'] == 182
-
-    page.locator('#nutName').fill('Sin etiqueta')
-    page.locator('#nutQty').fill('120')
-    page.locator('#nutKcal').fill('0')
-    page.get_by_role('button', name='Registrar alimento').click()
-    rows = read_local(page, key)
-    assert rows[-1]['kcal'] == 0 and rows[-1]['p'] is None
-    expect(page.locator('#nutSummary')).to_contain_text('Totales parciales')
-    page.get_by_text('Evolución nutricional', exact=True).click()
-    expect(page.locator('#nutCharts progress')).to_have_count(28)
-    page.locator('#nutDrink').click()
-    expect(page.locator('#nutWater')).to_contain_text('250 ml')
-    assert page.evaluate('document.documentElement.scrollWidth <= visualViewport.width+1')
-
-    page.once('dialog', lambda dialog: dialog.accept('Desayuno RC2'))
-    page.get_by_role('button', name='Guardar combinación', exact=True).click()
-    page.locator('#nutDate').fill('2026-12-15')
-    page.get_by_text('Repetir una comida', exact=True).click()
-    page.locator('#nutRepeatDate').fill('2026-10-15')
-    page.locator('#nutRepeat').click()
-    expect(page.locator('#nutRepeatStatus')).to_have_text('2 alimentos añadidos.')
-    page.locator('#nutRepeat').click()
-    expect(page.locator('#nutRepeatStatus')).to_have_text('La comida ya está registrada.')
-    page.get_by_text('Combinaciones guardadas', exact=True).click()
-    combo = page.get_by_role('button', name='Desayuno RC2 · Desayuno', exact=True)
-    combo.click()
-    combo.click()
-    assert len(read_local(page, key)) == 4
-
-    profile = page.locator('#main > details').filter(has_text='Mi perfil y objetivo nutricional')
-    profile.locator('summary').click()
-    for field, value in {'weight':'82','height':'179','age':'42'}.items():
-        profile.locator(f'[name="{field}"]').fill(value)
-    profile.get_by_role("button", name="Guardar perfil y calcular objetivo").click()
+    historical = [{'id':str(i),'date':'2026-10-15','name':'Manzana','meal':'Desayuno','qty':182,'kcal':95,'p':0.5,'c':25,'f':0.3} for i in range(4)]
+    page.evaluate("(rows)=>localStorage.setItem('gymlog_test_nutrition_v3_alpha',JSON.stringify(rows))",historical)
+    page.locator('#nav [data-page="more"]').click()
+    expect(page.locator('[data-go="nutrition"]')).to_have_count(0)
+    page.locator('#nav [data-page="water"]').click()
+    expect(page.locator('#nutForm')).to_have_count(0)
+    expect(page.locator('[data-water-total]')).to_be_visible()
+    assert read_local(page,key)==historical
     page.locator('header [data-go="more"]').click()
     page.locator('#main [data-go="body"]').click()
     page.locator('#body-weight').fill('82')
@@ -128,7 +94,6 @@ with sync_playwright() as playwright:
 
     settings(page)
     backup = page.locator('[data-action="backup"]')
-    backup.locator('xpath=ancestor::details[1]/summary').click()
     page.once('dialog',lambda dialog:dialog.accept())
     with page.expect_download() as downloaded:
         backup.click()
@@ -136,8 +101,6 @@ with sync_playwright() as playwright:
         data = json.load(file)
     assert len(data['nutrition']['entries']) == 4
     assert len(data['photos']) == len(data['measurements']) == 1
-    assert data['nutrition']['profile']['weight'] == '82'
-    assert data['nutrition']['favorites'][0]['name'] == 'Manzana cruda con piel'
     assert data['sessions'][0]['exercises'][0]['sets'][0]['weight'] == 60
     assert any(r['id'] == 'personal' for r in data['routines'])
 
@@ -182,9 +145,9 @@ with sync_playwright() as playwright:
     ctx.set_offline(True)
     page.reload(wait_until='domcontentloaded')
     ready(page)
-    page.locator('#nav [data-page="more"]').click();page.locator('[data-go="nutrition"]').click()
-    page.locator('#glFoodSearch').fill('Lentejas')
-    expect(page.get_by_role('button', name='Lentejas cocidas sin sal · 116 kcal/100 g')).to_be_visible()
+    page.locator('#nav [data-page="water"]').click()
+    expect(page.locator('[data-water-total]')).to_be_visible()
+    assert read_local(page,key)==historical
     assert not errors, errors
     legacy = browser.new_context(viewport={"width": 390, "height": 844},
                                  service_workers="block")

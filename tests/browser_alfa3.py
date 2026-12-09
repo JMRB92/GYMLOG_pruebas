@@ -68,7 +68,7 @@ with sync_playwright() as p:
     open_disclosures(page,page.locator('#themeSelect'));page.locator('#themeSelect').select_option("dark");page.locator('[data-action="save-settings"]').click();settled(page)
     expect(page.locator('html')).to_have_attribute("data-theme","dark")
     page.reload();ready(page);expect(page.locator('html')).to_have_attribute("data-theme","dark")
-    page.locator('#nav [data-page="home"]').click();page.locator('[data-go="history"]').click()
+    page.locator('#nav [data-page="home"]').click();page.get_by_role('button',name='Historial',exact=True).click()
     page.locator('[data-action="delete-session"][data-id="test-s"]').click();settled(page)
     assert not state(page)["sessions"]
     page.locator('header [data-go="more"]').click();page.locator('#main [data-go="settings"]').click()
@@ -640,7 +640,7 @@ with sync_playwright() as p:
     assert any(x['id']=='test-s' for x in state(recovered)['sessions'])
     # Conflicto real de revisión durante edición histórica.
     stale=recovery_ctx.new_page();stale.on("dialog",lambda d:d.accept());stale.goto(BASE);ready(stale)
-    stale.locator('#nav [data-page="home"]').click();stale.locator('[data-go="history"]').click()
+    stale.locator('#nav [data-page="home"]').click();stale.get_by_role('button',name='Historial',exact=True).click()
     stale.locator('[data-action="view-session"][data-id="'+saved['id']+'"]').click()
     stale.locator('[data-action="edit-history-set"]').first.click()
     stale.locator('#hist-reps').fill('77')

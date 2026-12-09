@@ -124,14 +124,25 @@ with sync_playwright() as p:
     page.locator('#exerciseDetailClose').click()
     templates={r.get('sourceTemplateId',r['id']):r for r in state(page)['routines'] if r.get('isTemplate')}
     definitions=json.loads(Path('data/routines.json').read_text(encoding='utf-8'))
-    assert len(templates)==len(definitions)==3
-    assert {r['name']: (len(r['days']),bool(r.get('proOnly'))) for r in definitions} == {
+    assert len(templates)==len(definitions)==14
+    assert {r['name']: (len(r['days']),bool(r.get('proOnly'))) for r in definitions if r.get('proOnly') or r['name'].startswith('Synergym')} == {
         'GYM LOG — Hipertrofia 5 días': (5, True),
         'Synergym — Fuerza inicial 3 días': (3, False),
         'Synergym — Full body 3 días': (3, False),
     }
     def slots(r): return [(d['id'],[(e['id'],e['exerciseId'],e['sets'],e['reps'],e['rest']) for e in d['exercises']]) for d in r['days']]
     for r in definitions: assert slots(templates[r['id']])==slots(r), r['name']
+    page.locator('#nav [data-page="routines"]').click()
+    for definition in definitions:
+        routine_id = definition['id']
+        start = page.locator(f'[data-action="choose-start"][data-id="{routine_id}"]')
+        if definition.get('proOnly'):
+            expect(start).to_have_count(0)
+        else:
+            expect(start).to_be_visible()
+            expect(page.locator(f'[data-action="routine-edit"][data-id="{routine_id}"]')).to_be_disabled()
+        expect(page.locator(f'[data-action="delete-routine"][data-id="{routine_id}"]')).to_have_count(0)
+    expect(page.locator('[data-action="routine-edit"][data-id="test-r"]')).to_be_enabled()
     assert not errors,errors
     ctx.close()
     # Registro avanzado: migrar sesión activa, registrar dropset y conservar datos tras recargar.

@@ -37,9 +37,15 @@ function seed(){
   settings:{unit:'kg',autoTimer:true,compound:120,isolation:120,backupReminder:{mode:'ask',until:0}},
   lastRoutine:null,lastDay:null};
 }
-const TEMPLATE_NAMES=['Plan de entrenamiento — 5 días','TABLA DE ENTRENAMIENTO','GYM LOG — Hipertrofia 5 días','Synergym — Fuerza inicial 3 días','Synergym — Full body 3 días'];
+const TEMPLATE_NAMES=[
+ 'Plan de entrenamiento — 5 días','TABLA DE ENTRENAMIENTO','GYM LOG — Hipertrofia 5 días',
+ 'GYM LOG — Cuerpo completo 2 días','GYM LOG — Cuerpo completo 3 días','GYM LOG — Torso-pierna 4 días',
+ 'GYM LOG — Empuje, tirón y pierna 3 días','GYM LOG — Casa con mancuernas 3 días','GYM LOG — Calistenia 3 días',
+ 'GYM LOG — Suspensión TRX 3 días','GYM LOG — Fuerza básica 3 días','GYM LOG — Sesiones breves 3 días',
+ 'Synergym — Fuerza inicial 3 días','Synergym — Full body 3 días'
+];
 const OBSOLETE_TEMPLATE_NAMES=new Set(['Full Body de 2 días','Push Pull Legs de 3 días','Hipertrofia de 5 días','Rutina híbrida — 5 días','Rutina híbrida de 5 días']);
-const ALLOWED_TEMPLATE_NAMES=new Set(["GYM LOG — Hipertrofia 5 días","Synergym — Fuerza inicial 3 días","Synergym — Full body 3 días"]);
+const ALLOWED_TEMPLATE_NAMES=new Set(TEMPLATE_NAMES);
 const visibleRoutine=r=>!r.isTemplate||ALLOWED_TEMPLATE_NAMES.has(r.name);
 function removeObsoleteTemplates(){
  // No tocar rutinas personales ni entrenamientos del historial.
@@ -589,7 +595,7 @@ function proPasswordSignature(v){let h=2166136261;for(let i=0;i<String(v).length
 async function syncExternalTemplates(){
  try{
   let defs=Array.isArray(window.__GYMLOG_ROUTINES__)?window.__GYMLOG_ROUTINES__:null;
-  if(!defs){const res=await fetch('data/routines.json',{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);defs=await res.json()}
+  if(!defs){const res=await fetch('data/routines.json?v=rc3',{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);defs=await res.json()}
   if(!Array.isArray(defs))throw Error('El archivo de rutinas no es una lista.');
   const before=JSON.stringify(db.routines);
   for(const src of defs){

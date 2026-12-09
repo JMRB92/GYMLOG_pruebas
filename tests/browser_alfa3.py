@@ -664,6 +664,18 @@ with sync_playwright() as p:
     open_disclosures(p17, p17.locator('[data-action="routine-edit"][data-id="test-r"]'))
     p17.locator('[data-action="routine-edit"][data-id="test-r"]').click()
     p17.locator('[data-edit-ex]').first.click()
+    for kind, field, value in [('drop','planReductions','20,15'),('restpause','planBlocks','3:20,2:15'),('negative','planEccentric','4'),('unilateral','planSide','left'),('cluster','planBlocks','3:20,2:15')]:
+        p17.locator('#routineExTechnique').select_option(kind)
+        for candidate in ['planReductions','planBlocks','planEccentric','planSide']:
+            control = p17.locator('#'+candidate)
+            if candidate == field:
+                expect(control).to_be_visible()
+                if candidate == 'planSide':
+                    control.select_option(value)
+                else:
+                    control.fill(value)
+            else:
+                expect(control).to_be_hidden()
     p17.locator('#routineExTechnique').select_option('cluster')
     p17.locator('#planBlocks').fill('3:20,2:15')
     p17.locator('#routineExSave').click();p17.locator('#saveRoutine').click();settled(p17)

@@ -53,6 +53,16 @@ with sync_playwright() as p:
     expect(page.locator('#calcResult')).to_contain_text('percentiles')
     page.locator('#calcAge').fill('40');page.locator('#calcUnit').select_option('imperial')
     expect(page.locator('.calc-number')).to_have_text('20,0')
+    expect(page.locator('#calculatorPicker option')).to_have_count(20)
+    for index in range(17):
+        page.locator('#calculatorPicker').select_option('sport:'+str(index))
+        card = page.locator('#main details.card:visible').filter(has=page.locator('[data-action="sport-calc"]'))
+        expect(card).to_have_count(1)
+        card.locator('[data-action="sport-calc"]').click()
+        expect(card.locator('[role="status"]')).not_to_be_empty()
+    page.locator('#calculatorPicker').select_option('base:imc')
+    expect(page.locator('.calc-number')).to_have_text('20,0')
+
 
     page.locator('header [data-go="more"]').click();page.locator('#main [data-go="settings"]').click()
     open_disclosures(page,page.locator('#themeSelect'));page.locator('#themeSelect').select_option("dark");page.locator('[data-action="save-settings"]').click();settled(page)

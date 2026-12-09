@@ -206,7 +206,7 @@ with sync_playwright() as p:
     assert p7.locator('#progressChart svg circle').evaluate_all("(nodes)=>nodes.every(n=>Number(n.getAttribute('cy'))>=18 && Number(n.getAttribute('cy'))<=218)")
     p7.locator('#nav [data-page="progress"]').click()
     p7.locator('[data-prog-tab="muscles"]').first.click()
-    p7.locator('[data-go="muscle"]').click()
+    p7.get_by_role('button',name='Ver mapa muscular',exact=True).click()
     expect(p7.locator('#main')).to_contain_text('Mapa muscular')
     p7.locator('#muscleZone').select_option('pecho')
     expect(p7.locator('#main')).to_contain_text('Directas: 1')

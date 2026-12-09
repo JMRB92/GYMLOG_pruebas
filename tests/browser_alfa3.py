@@ -30,7 +30,7 @@ with sync_playwright() as p:
     page.goto(BASE);ready(page)
     assert state(page)["sessions"][0]["exercises"][0]["sets"][0]["weight"]==60
     assert json.loads(page.evaluate("localStorage.getItem('gymlog_pruebas_db')"))["sessions"][0]["id"]=="test-s"
-    expect(page.locator('#nav button')).to_have_count(5)
+    expect(page.locator('#nav button')).to_have_count(6)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
     for destination in ["routines","library","progress","nutrition","home"]:
         page.locator('#nav [data-page="'+destination+'"]').click()

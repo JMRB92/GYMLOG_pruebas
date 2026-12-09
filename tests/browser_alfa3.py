@@ -279,7 +279,7 @@ with sync_playwright() as p:
     p9.locator('header [data-go="more"]').click()
     p9.locator('[data-go="calculators"]').click()
     assert p9.locator('[data-action="sport-calc"]').count()==17
-    open_disclosures(p9,p9.locator('[data-action="sport-calc"][data-id="1rm"]'));p9.locator('[data-action="sport-calc"][data-id="1rm"]').click()
+    p9.locator('#calculatorPicker').select_option('sport:0');p9.locator('[data-action="sport-calc"][data-id="1rm"]').click()
     expect(p9.locator('#sc-result-1rm')).to_contain_text('76 kg')
     p9.locator('#nav [data-page="home"]').click()
     p9.locator('[data-go="planner"]').click()

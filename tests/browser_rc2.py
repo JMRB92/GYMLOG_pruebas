@@ -190,7 +190,7 @@ with sync_playwright() as playwright:
     expect(resumed.locator('.gl-sticky-exercise')).to_have_css('position','sticky')
     resumed.locator('.gl-sticky-exercise-name').click()
     resumed.get_by_text('Vincular con ejercicio del catálogo', exact=True).click()
-    resumed.get_by_label('Grupo muscular', exact=True).select_option('Pecho')
+    resumed.get_by_label('Grupo muscular', exact=True).select_option('Pectorales')
     expect(resumed.locator('#linkExerciseResults button').first).to_be_visible()
     resumed.get_by_label('Buscar ejercicio', exact=True).fill('press de banca')
     reference = resumed.locator('#linkExerciseResults button').first

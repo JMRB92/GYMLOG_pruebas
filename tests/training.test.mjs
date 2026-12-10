@@ -33,9 +33,21 @@ test('Alfa 16: sustitución permanente conserva planificación e identidad sin m
 
 test('Alfa 17: planificación no equivale a técnica ejecutada y restringe métricas',()=>{assert.equal(T.plannedTechnique('cluster','reps'),'cluster');assert.throws(()=>T.plannedTechnique('cluster','cardio'));assert.equal(T.activityMode('Natación','cardio'),'Natación');assert.equal(T.activityMode('Equilibrio','duration'),'Equilibrio');assert.throws(()=>T.activityMode('Natación','duration'));assert.equal(T.activityMode('','reps'),'')});
 
-test('Alfa 18: editar metadatos conserva las series, identidad y fecha retrospectiva',()=>{const s={id:'a',status:'completed',retrospectiveAt:'2026-01-01',exercises:[{id:'e',sets:[{weight:60}]}]};const n=T.editSessionMetadata(s,{name:'Otro',day:'Día',date:'2026-01-02T12:00'},new Date('2026-02-01'));assert.equal(n.id,s.id);assert.deepEqual(n.exercises,s.exercises);assert.equal(n.retrospectiveAt,n.completedAt);assert.equal(s.retrospectiveAt,'2026-01-01');assert.throws(()=>T.editSessionMetadata({...s,startedAt:'2026-01-03'},{name:'Otro',date:'2026-01-02T12:00'},new Date('2026-02-01')))});
+test('Alfa 18: editar metadatos conserva las series, identidad y fecha retrospectiva',()=>{const s={id:'a',status:'completed',retrospectiveAt:'2026-01-01',exercises:[{id:'e',sets:[{weight:60}]}]};const n=T.editSessionMetadata(s,{name:'Otro',day:'Día',date:'2026-01-02T12:00'},new Date('2026-02-01'));assert.equal(n.id,s.id);assert.deepEqual(n.exercises,s.exercises);assert.equal(n.retrospectiveAt,n.completedAt);assert.equal(s.retrospectiveAt,'2026-01-01')});
 test('Alfa 18: planificar grupos 2–6 sin mutar ni mezclar métricas o series',()=>{const a=Array.from({length:6},(_,i)=>({id:String(i),sets:3,metric:'reps'}));for(let n=2;n<=6;n++){const x=T.planGroup(a,0,n,'g');assert.equal(x.filter(e=>e.supersetId==='g').length,n);assert.ok(T.unplanGroup(x,'g').every(e=>!e.supersetId))}assert.ok(a.every(e=>!e.supersetId));assert.throws(()=>T.planGroup([{...a[0],sets:2},a[1]],0,2,'g'));assert.throws(()=>T.planGroup([{...a[0],metric:'cardio'},a[1]],0,2,'g'));assert.throws(()=>T.techniqueNote('a'.repeat(241)))});
 
 test('Alfa 19: parámetros estructurados previstos e independientes de ejecución',()=>{assert.deepEqual(T.techniquePlan('drop',{reductions:'20,30'}),{reductions:[20,30]});assert.deepEqual(T.techniquePlan('cluster',{blocks:'3:20,2:15'}),{blocks:[{reps:3,pause:20},{reps:2,pause:15}]});assert.deepEqual(T.techniquePlan('negative',{eccentric:'4'}),{eccentric:4});assert.deepEqual(T.techniquePlan('unilateral',{side:'both'}),{side:'both'});assert.throws(()=>T.techniquePlan('cluster',{blocks:'3:0'}));assert.throws(()=>T.techniquePlan('drop',{reductions:'100'}));assert.equal(T.assistance('15'),15);assert.throws(()=>T.assistance('-1'))});
 
 test('Alfa 20: asistencia independiente, copia y edición histórica',()=>{const s={id:'s',completed:true,weight:0,reps:8,assistance:15.5};const a={status:'completed',exercises:[{id:'e',sets:[s]}]};assert.equal(T.completionError(s,'reps'),'');assert.ok(T.completionError({...s,assistance:-1},'reps'));assert.equal(T.copyValues({completed:false},s).assistance,15.5);assert.equal(T.editHistorical(a,'e','s',{assistance:'12.5'}).exercises[0].sets[0].assistance,12.5);assert.equal(s.assistance,15.5)});
+
+test('Permite corregir la fecha a un día anterior al inicio guardado',()=>{
+ const session={id:'a',status:'completed',startedAt:'2026-01-03T11:00:00Z',completedAt:'2026-01-03T12:00:00Z',exercises:[{id:'e',sets:[{weight:60}]}]};
+ const input={name:'Entrenamiento',day:'Pierna',date:'2026-01-02T18:00'};
+ const next=T.editSessionMetadata(session,input,new Date('2026-02-01'));
+ assert.equal(next.completedAt,new Date(input.date).toISOString());
+ assert.equal(Date.parse(next.completedAt)-Date.parse(next.startedAt),3600000);
+ assert.equal(next.id,session.id);
+ assert.deepEqual(next.exercises,session.exercises);
+ assert.equal(session.startedAt,'2026-01-03T11:00:00Z');
+ assert.throws(()=>T.editSessionMetadata(session,{...input,date:'2026-03-01T18:00'},new Date('2026-02-01')));
+});

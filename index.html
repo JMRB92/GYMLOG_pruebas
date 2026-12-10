@@ -775,7 +775,7 @@ function openExerciseDetail(ex){
  overlay.style.zIndex='2100';
  overlay.innerHTML=`<section class="exercise-modal exercise-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="exDetailTitle">
    <div class="row between"><div style="min-width:0"><h2 class="exercise-modal-title" id="exDetailTitle">${esc(originalName)}</h2><div class="muted small">${esc(group)}${ref.english?' · '+esc(ref.english):''}</div></div><button type="button" class="ghost" id="exerciseDetailClose" aria-label="Cerrar ficha">✕</button></div>
-    ${canLink?`<details class="card"><summary>${linked?'Cambiar vinculación':'Vincular con ejercicio del catálogo'}</summary>${linked?'<p>Vinculado a: '+esc(linked.name)+'</p><button type="button" id="unlinkExercise">Desvincular</button>':''}<p class="small">Solo cambia la ficha. Tu historial y tus marcas se mantienen separados.</p><input id="linkExerciseSearch" placeholder="Buscar ejercicio del catálogo"><div id="linkExerciseResults"></div></details>`:''}
+    ${canLink?`<details class="card"><summary>${linked?'Cambiar vinculación':'Vincular con ejercicio del catálogo'}</summary>${linked?'<p>Vinculado a: '+esc(linked.name)+'</p><button type="button" id="unlinkExercise">Desvincular</button>':''}<p class="small">Solo cambia la ficha. Tu historial y tus marcas se mantienen separados.</p><label for="linkExerciseSearch">Buscar ejercicio</label><input id="linkExerciseSearch" type="search" placeholder="Nombre o material"><label for="linkExerciseGroup">Grupo muscular</label><select id="linkExerciseGroup"><option value="">Todos los grupos</option></select><p class="small muted" id="linkExerciseStatus" role="status"></p><div id="linkExerciseResults" class="gl-link-exercises"></div><button type="button" class="ghost hidden" id="linkExerciseMore">Ver más ejercicios</button></details>`:''}
    <div class="exercise-detail-label">Posición inicial</div>
    ${image?`<img class="exercise-detail-image" src="${esc(image)}" alt="Ilustración: ${esc(originalName)}" id="exerciseDetailImage" loading="eager" decoding="async" referrerpolicy="no-referrer">`:'<div class="exercise-detail-placeholder">Sin imagen asignada</div>'}
    ${imageEnd?`<div class="exercise-detail-label">Posición final</div><img class="exercise-detail-image" src="${esc(imageEnd)}" alt="Otra posición: ${esc(originalName)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'">`:''}
@@ -788,12 +788,53 @@ function openExerciseDetail(ex){
   </section>`;
  document.getElementById('exerciseDetailBackdrop')?.remove();document.body.appendChild(overlay);
  const previousFocus=document.activeElement;const close=()=>{document.removeEventListener('keydown',keyclose);overlay.remove();if(previousFocus?.isConnected)previousFocus.focus()};
- const keyclose=e=>{if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='Tab'){const items=[...overlay.querySelectorAll('button:not([disabled]),a[href],summary,input:not([disabled])')].filter(n=>n.getClientRects().length);const first=items[0],last=items.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus()}}};document.addEventListener('keydown',keyclose);
+ const keyclose=e=>{if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='Tab'){const items=[...overlay.querySelectorAll('button:not([disabled]),a[href],summary,input:not([disabled]),select:not([disabled])')].filter(n=>n.getClientRects().length);const first=items[0],last=items.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus()}}};document.addEventListener('keydown',keyclose);
  overlay.querySelector('#exerciseDetailClose').onclick=close;
  overlay.querySelector('#exerciseDetailDone').onclick=close;
  const search=overlay.querySelector('#linkExerciseSearch'),results=overlay.querySelector('#linkExerciseResults');
  async function setLink(id){const old=db.settings.exerciseLinks;const next={...(old||{})};const key=customLinkKey(ex);if(id)Object.defineProperty(next,key,{value:id,enumerable:true,configurable:true,writable:true});else delete next[key];db.settings.exerciseLinks=next;if(!await save()){db.settings.exerciseLinks=old;return}close();render();openExerciseDetail(ex)}
- if(search&&results){const refresh=()=>{const q=search.value.trim().toLocaleLowerCase('es');results.replaceChildren();if(q.length<2)return;for(const item of db.library.filter(x=>x.isExcel&&String(x.name).toLocaleLowerCase('es').includes(q)).slice(0,30)){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=item.name;b.onclick=()=>setLink(item.id);results.appendChild(b)}};search.oninput=refresh;const unlink=overlay.querySelector('#unlinkExercise');if(unlink)unlink.onclick=()=>setLink(null)}
+ if(search&&results){
+  const group=overlay.querySelector('#linkExerciseGroup'),status=overlay.querySelector('#linkExerciseStatus'),more=overlay.querySelector('#linkExerciseMore');
+  const catalog=db.library.filter(item=>item.isExcel&&!item.legacyOnly);
+  const groups=[...new Set(catalog.map(item=>item.group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
+  groups.forEach(name=>group.add(new Option(name,name)));
+  let matches=[],shown=0;
+  const appendResults=()=>{
+   for(const item of matches.slice(shown,shown+24)){
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='secondary gl-link-exercise';
+    const img=document.createElement('img');
+    img.loading='lazy';
+    img.alt='';
+    img.src=GymCatalog.visual(item).image||FALLBACK_IMAGE();
+    img.onerror=()=>{img.onerror=null;img.src=FALLBACK_IMAGE()};
+    const copy=document.createElement('span'),name=document.createElement('strong'),equipment=document.createElement('small');
+    name.textContent=item.name;
+    equipment.textContent=equipmentEs(item.equipment);
+    copy.append(name,equipment);
+    button.append(img,copy);
+    button.onclick=()=>setLink(item.id);
+    results.append(button);
+   }
+   shown=results.childElementCount;
+   status.textContent=matches.length?shown+' de '+matches.length+' ejercicios':'No hay ejercicios con esos filtros.';
+   const hadFocus=document.activeElement===more;
+   more.classList.toggle('hidden',shown>=matches.length);
+   if(hadFocus&&shown>=matches.length)results.lastElementChild?.focus();
+  };
+  const refresh=()=>{
+   matches=catalog.filter(item=>(!group.value||item.group===group.value)&&GymCatalog.search(item,search.value));
+   results.replaceChildren();
+   shown=0;
+   appendResults();
+  };
+  search.oninput=group.onchange=refresh;
+  more.onclick=appendResults;
+  const unlink=overlay.querySelector('#unlinkExercise');
+  if(unlink)unlink.onclick=()=>setLink(null);
+  refresh();
+ }
 
  overlay.onclick=e=>{if(e.target===overlay)close()};
  const img=overlay.querySelector('#exerciseDetailImage');if(img)img.onerror=()=>{img.replaceWith(Object.assign(document.createElement('p'),{className:'exercise-detail-placeholder',textContent:'Sin imagen asignada'}))};

@@ -124,3 +124,9 @@ main{padding:18px 16px}.title{font-weight:780;letter-spacing:-.65px;font-size:cl
   .gl-floating-timer strong { font-size: 19px; }
   .gl-floating-timer button { padding-inline: 5px; }
 }
+
+.gl-link-exercises { display: grid; gap: 6px; margin-block: 8px; }
+.gl-link-exercise { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 10px; text-align: left; }
+.gl-link-exercise img { width: 52px; height: 52px; object-fit: contain; background: #fff; border-radius: 6px; }
+.gl-link-exercise strong, .gl-link-exercise small { display: block; overflow-wrap: anywhere; }
+.gl-link-exercise small { color: var(--muted); }

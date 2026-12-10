@@ -113,6 +113,18 @@ with sync_playwright() as p:
     actual_ids={x['id'] for x in state(page)['library']}
     assert expected_ids <= actual_ids, sorted(expected_ids-actual_ids)
     assert 'test-ex' in actual_ids
+    page.locator('#libSearch').fill('Technogym MG46')
+    card=page.locator('.gl-library-card').filter(has_text='Technogym Seated Calf')
+    expect(card).to_have_count(1)
+    card.locator('.exercise-open').click()
+    photo=page.locator('#exerciseDetailImage')
+    expect(photo).to_have_attribute('src','assets/exercises/technogym-mg46.webp')
+    assert photo.evaluate('async img=>{await img.decode();return img.naturalWidth>0}')
+    expect(page.locator('#exerciseDetailBackdrop')).to_contain_text('Máquina / Discos')
+    expect(page.locator('#exerciseDetailBackdrop')).to_contain_text('Errores frecuentes')
+    page.locator('#exerciseDetailClose').click()
+    page.locator('#libSearch').fill('')
+
     assert state(page)['sessions'][0]['exercises'][0]['exerciseId']=='test-ex'
     page.locator('[data-action="lib-next"]').first.click()
     expect(page.locator('.gl-library-pager').first).to_contain_text('2 /')

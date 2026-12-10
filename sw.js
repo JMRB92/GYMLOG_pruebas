@@ -1,4 +1,4 @@
-const CACHE='gymlog-test-v3-rc3-technogym-pilot';
+const CACHE='gymlog-test-v3-rc3-catalog-filters';
 const MEDIA='gymlog-test-tamadu-media-r18';
 const SHELL=['./','./index.html','./css/base.css','./css/ui.css?v=rc3','./js/ui.js','./js/catalog.js?v=technogym-pilot','./js/training.js','./js/muscle.js','./js/stats.js','./js/planning.js','./js/calculators.js','./js/personal.js','./js/exchange.js','./js/coach.js','./js/privacy.js','./js/food.js?v=rc2','./manifest.webmanifest?v=rc3','./favicon.svg','./favicon-32.png','./apple-touch-icon.png','./icon-192.png','./icon-512.png','./icon-512-maskable.png','./gym-log-logo.png','./doblejota-logo.png','./assets-gymlog247-qr.png','./data/routines.json?v=rc3','./data/tamadu/muscle_maps.json','./config/pro-config.json','./assets/exercises/sin-imagen.svg','./assets/exercises/technogym-mg46.webp'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL.map(path=>new Request(path,{cache:'reload'})))).then(()=>self.skipWaiting()))});

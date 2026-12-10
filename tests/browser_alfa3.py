@@ -98,15 +98,18 @@ with sync_playwright() as p:
     assert front['height']<=161 and back['height']<=161
     assert abs(front['y']-back['y'])<5 and back['x']>front['x']
     page.locator('.tamadu-body [data-muscle="4"] polygon').first.click()
-    expect(page.locator('#libMuscle')).to_have_value('4')
+    expect(page.locator('.tamadu-body [data-muscle="4"].chosen').first).to_be_visible()
     page.locator('[data-action="lib-reset"]').first.click()
-    filters=page.locator('.gl-library-controls .gl-compact-menu').first
-    if not filters.evaluate('el => el.open'): filters.locator(':scope > summary').click()
-    menu=page.locator('#libEquipmentMenu')
-    if not menu.evaluate('el => el.open'): menu.locator('summary').click()
-    expect(page.locator('#libEquipmentMenu')).to_have_attribute('open','')
-    page.locator('[data-lib-equipment="Barra"]').click()
+    groups=page.locator('#libGroup option').all_text_contents()
+    assert len(groups)==len(set(groups))
+    page.get_by_label('Material',exact=True).select_option('Barra')
     assert page.locator('.gl-library-card').count()>0
+    page.locator('[data-action="lib-reset"]').first.click()
+    page.get_by_role('button',name='Solo Technogym').click()
+    expect(page.get_by_role('button',name='Solo Technogym')).to_have_attribute('aria-pressed','true')
+    expect(page.locator('.gl-library-card')).to_have_count(1)
+    page.get_by_label('Material',exact=True).select_option('Polea')
+    expect(page.locator('.gl-library-card')).to_have_count(0)
     page.locator('[data-action="lib-reset"]').first.click()
     source=json.loads(Path('data/tamadu/exercises.json').read_text(encoding='utf-8'))['exercises']
     expected_ids={'tamadu-'+str(x['id']) for x in source}

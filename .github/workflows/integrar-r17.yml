@@ -1,0 +1,56 @@
+name: Integrar R17 (temporal)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/integrar-r17.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: integrar-r17
+  cancel-in-progress: false
+jobs:
+  integrate:
+    if: github.repository == 'JMRB92/GYMLOG_pruebas' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Extraer y comprobar paquete
+        run: |
+          python - <<'PY'
+          import zipfile, pathlib, hashlib, stat
+          archive=pathlib.Path('GYMLOG_R17_LISTO_PUBLICACION.zip')
+          assert archive.is_file()
+          assert hashlib.sha256(archive.read_bytes()).hexdigest() == 'f6c0670d72603c4c94e2b7d2214ebd7d2e4b6c2661537b4dde9152a004217b7e', 'ZIP distinto del paquete comprobado'
+          with zipfile.ZipFile(archive) as z:
+              assert z.testzip() is None
+              for m in z.infolist():
+                  p=pathlib.PurePosixPath(m.filename)
+                  assert not p.is_absolute() and '..' not in p.parts and p.parts[0]=='GYMLOG_pruebas-main'
+                  if m.is_dir(): continue
+                  rel=pathlib.Path(*p.parts[1:])
+                  assert not stat.S_ISLNK(m.external_attr >> 16)
+                  if rel.parts[0] in ('.github','.git'): continue
+                  rel.parent.mkdir(parents=True,exist_ok=True)
+                  rel.write_bytes(z.read(m))
+          assert len(list(pathlib.Path('assets/exercises').glob('technogym-*.svg')))==142
+          assert pathlib.Path('assets/exercises/technogym-mg46.webp').is_file()
+          assert 'gymlog-test-v3-rc3-technogym-r17' in pathlib.Path('sw.js').read_text()
+          PY
+      - name: Validar catálogo y regresión
+        run: |
+          node tests/storage-safety.mjs
+          node --test tests/*.test.mjs
+      - name: Integrar solo si todas las pruebas pasan
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm GYMLOG_R17_LISTO_PUBLICACION.zip
+          git add -A
+          git diff --cached --stat
+          git commit -m 'Integrar GYM LOG Technogym R17 en pruebas'
+          git push origin HEAD:main

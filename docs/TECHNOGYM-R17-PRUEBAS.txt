@@ -1,0 +1,24 @@
+GYM LOG Technogym R17 — Pruebas locales
+
+1. Estado funcional conservado
+- 72 ejercicios Technogym activos.
+- Fotografía MG46 conservada sin cambios.
+- Identificadores, filtros, rutinas, historial y funcionamiento offline conservados.
+
+2. Mejora gráfica intensiva
+- 142 archivos SVG revisados en lote.
+- Corrección de solapamientos y recortes de texto.
+- Revisión visual de anatomía, apoyos, agarres y trayectorias.
+- Las cuatro variantes sin evidencia específica Technogym siguen explícitamente distinguidas.
+
+3. Validación técnica
+- 142/142 SVG renderizados correctamente con CairoSVG.
+- Hoja visual incluida: docs/TECHNOGYM-R17-REVISION.png
+
+4. Pruebas del proyecto
+- node tests/storage-safety.mjs -> OK (23 comprobaciones)
+- node --test tests/ui.test.mjs tests/progress-r11.test.mjs tests/catalog.test.mjs tests/tamadu-regression.test.mjs tests/training.test.mjs tests/muscle.test.mjs tests/stats.test.mjs tests/planning.test.mjs tests/calculators.test.mjs tests/personal.test.mjs tests/exchange.test.mjs tests/coach.test.mjs tests/privacy.test.mjs tests/technogym-r14.test.mjs tests/technogym-r15.test.mjs -> 132/132 OK
+
+5. Fotografías reales autorizadas
+- Nueva incorporación física: 0
+- Motivo: el entorno R17 no resuelve las fuentes públicas externas por DNS, por lo que no ha sido posible descargar localmente nuevas fotografías científicas ya evaluadas como reutilizables.

@@ -29,3 +29,9 @@
 - Actualizada la tabla editable de ejercicios, la alternativa JSON y el HTML independiente.
 - Mantenidas tres rutinas oficiales, GYM LOG PRO y los identificadores para proteger los registros existentes.
 - Atribución RepDB requerida para las ilustraciones usadas del catálogo libre: Exercise data by RepDB (repdb.co).
+
+## 3.0 RC 3 V8 — Technogym R15 (copia local)
+- Añadidas las 56 fichas pendientes de R13; 72 Technogym activas contando MG46.
+- 142 esquemas SVG locales: 71 parejas, incluidas alternativas locales para las 15 fichas R14.
+- Se conservan las 15 referencias externas Tamadu con atribución y el historial de IDs.
+- Cuatro variantes sin demostración específica acreditada, identificadas en ficha. Sin cambios en vídeos ni publicación.

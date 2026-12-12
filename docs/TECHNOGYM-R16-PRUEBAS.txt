@@ -1,0 +1,17 @@
+GYM LOG Technogym R16 — Pruebas locales
+
+1. Regeneración de ilustraciones:
+- 142 archivos SVG Technogym regenerados localmente.
+- 71 ejercicios con doble esquema inicial/final.
+- Fotografía MG46 conservada sin cambios.
+
+2. Validación gráfica:
+- 142/142 SVG renderizados correctamente con CairoSVG.
+- Hoja visual de comprobación incluida: docs/TECHNOGYM-R16-REVISION.png
+
+3. Validación automática del proyecto:
+- node tests/storage-safety.mjs -> OK
+- node --test tests/ui.test.mjs tests/progress-r11.test.mjs tests/catalog.test.mjs tests/tamadu-regression.test.mjs tests/training.test.mjs tests/muscle.test.mjs tests/stats.test.mjs tests/planning.test.mjs tests/calculators.test.mjs tests/personal.test.mjs tests/exchange.test.mjs tests/coach.test.mjs tests/privacy.test.mjs tests/technogym-r14.test.mjs tests/technogym-r15.test.mjs -> 132/132 OK
+
+4. Prueba navegador:
+- tests/browser_technogym_r15.py no ejecutable en este entorno por bloqueo local de navegación: net::ERR_BLOCKED_BY_ADMINISTRATOR en http://127.0.0.1:8765/

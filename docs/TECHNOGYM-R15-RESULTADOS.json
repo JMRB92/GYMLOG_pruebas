@@ -1,0 +1,27 @@
+{
+  "base_commit": "6b48c8e31807e93233eaa9a95fd426b815d41431",
+  "source_revision": "R13 + R14",
+  "active_technogym": 72,
+  "new_from_R15": 56,
+  "r13_candidates_integrated": 71,
+  "r13_pending_integration": 0,
+  "r13_specific_evidence_pending": [
+    "technogym-cable-fly-low",
+    "technogym-cable-wrist-curl",
+    "technogym-cable-wrist-extension",
+    "technogym-cable-pull-through"
+  ],
+  "original_schematic_files": 142,
+  "photos_new": 0,
+  "previous_tamadu_links_preserved": 15,
+  "video_changes": 0,
+  "test_status": {
+    "node": 132,
+    "storage": 23,
+    "svg_parse_and_rasterize": 142,
+    "chromium": "blocked at local navigation by net::ERR_BLOCKED_BY_ADMINISTRATOR; no end-to-end UI or live service-worker validation",
+    "media_availability": "142 SVG originals in ZIP; 15 earlier Tamadu external alternatives preserved but not network-verified",
+    "original_routines_and_assets": "SHA-256 identical to R14",
+    "removed_original_files": 0
+  }
+}

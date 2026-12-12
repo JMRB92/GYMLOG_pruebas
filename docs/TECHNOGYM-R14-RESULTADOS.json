@@ -1,0 +1,24 @@
+{
+  "changed": [
+    "docs/MEDIA-LICENSES.md",
+    "index.html",
+    "js/catalog.js",
+    "sw.js"
+  ],
+  "added": [
+    "data/technogym-r14.json",
+    "tests/browser_technogym_r14.py",
+    "tests/technogym-r14.test.mjs"
+  ],
+  "node_tests": 123,
+  "storage_tests": 23,
+  "browser": "ERR_BLOCKED_BY_ADMINISTRATOR",
+  "new_technogym_records": 15,
+  "previous_technogym_records": 1,
+  "r13_pending": 56,
+  "new_local_images": 0,
+  "external_image_urls_verified_against_index": 15,
+  "external_image_loading_verified": false,
+  "videos_changed": 0,
+  "github_modified": false
+}

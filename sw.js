@@ -1,6 +1,6 @@
-const CACHE='gymlog-test-v3-review-libraryfix';
+const CACHE='gymlog-test-v3-review-imagefix';
 const MEDIA='gymlog-test-tamadu-media-r18';
-const SHELL=['./','./index.html','./css/base.css','./css/ui.css?v=v3-navfix','./js/ui.js','./js/catalog.js?v=technogym-final','./js/technogym-final.js?v=review','./js/training.js','./js/muscle.js','./js/stats.js','./js/planning.js','./js/calculators.js','./js/personal.js','./js/exchange.js','./js/coach.js','./js/privacy.js','./js/food.js?v=rc2','./manifest.webmanifest?v=review','./favicon.svg','./favicon-32.png','./apple-touch-icon.png','./icon-192.png','./icon-512.png','./icon-512-maskable.png','./gym-log-logo.png','./doblejota-logo.png','./assets-gymlog247-qr.png','./data/routines.json?v=rc3','./data/tamadu/muscle_maps.json','./config/pro-config.json','./assets/exercises/sin-imagen.svg'];
+const SHELL=['./','./index.html','./css/base.css','./css/ui.css?v=v3-final','./js/ui.js','./js/catalog.js?v=technogym-final','./js/technogym-final.js?v=review','./js/training.js','./js/muscle.js','./js/stats.js','./js/planning.js','./js/calculators.js','./js/personal.js','./js/exchange.js','./js/coach.js','./js/privacy.js','./js/food.js?v=rc2','./manifest.webmanifest?v=review','./favicon.svg','./favicon-32.png','./apple-touch-icon.png','./icon-192.png','./icon-512.png','./icon-512-maskable.png','./gym-log-logo.png','./doblejota-logo.png','./assets-gymlog247-qr.png','./data/routines.json?v=rc3','./data/tamadu/muscle_maps.json','./config/pro-config.json','./assets/exercises/sin-imagen.svg'];
 const TECHNOGYM_IMAGES=[
   "./assets/technogym/0172335624b18055dbc6.webp",
   "./assets/technogym/01ddda611d9d655e6945.webp",

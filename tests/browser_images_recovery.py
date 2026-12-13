@@ -148,7 +148,8 @@ with sync_playwright() as pw:
         p.locator(f'[data-exercise-detail="template"][data-exercise-id="legacy-check-{i}"]').click()
         assert_image(p.locator('#exerciseDetailImage'),expected[model]['detail'],historical+' rutina')
         p.locator('#exerciseDetailClose').click()
-    p.locator('#nav [data-page="history"]').click()
+    p.locator('#nav [data-page="progress"]').click()
+    p.locator('#main [data-go="history"]').click()
     p.locator('[data-action="view-session"][data-id="legacy-finished"]').click()
     for i,(historical,model) in enumerate(equivalents):
         p.locator(f'[data-exercise-detail="history"][data-exercise-id="legacy-check-{i}"]').click()

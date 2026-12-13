@@ -479,7 +479,11 @@ function openCalendarDate(dateKey){const matches=(db.sessions||[]).filter(s=>s.s
 let catalogStatus='';
 function findReference(ex){return null} // La vinculación por parecido de nombre está desactivada.
 const normalizeLabel=x=>String(x||'').trim().toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ');
-let officialCatalogCache;function eligibleExercises(){return officialCatalogCache||(officialCatalogCache=embeddedMaster().map(GymCatalog.toApp).filter(e=>isTechnogym(e)||!!GymCatalog.visual(e).image).sort((a,b)=>Number(!!GymCatalog.visual(b).image)-Number(!!GymCatalog.visual(a).image)||a.name.localeCompare(b.name,'es')))}
+function eligibleExercises(){
+ const merged=new Map(embeddedMaster().map(row=>{const e=GymCatalog.toApp(row);return [e.id,e]}));
+ for(const e of db.library||[])if(e&&e.id&&e.name)merged.set(e.id,{...merged.get(e.id),...e});
+ return [...merged.values()].map(e=>({...e,group:e.group||e.subgroup||'Otros',equipment:e.equipment||'Otro',typeLabel:e.typeLabel||'Fuerza'})).sort((a,b)=>a.name.localeCompare(b.name,'es'));
+}
 const verifiedLegacyReferences=Object.freeze({"excel-223":12,"excel-203":369,"excel-204":1414,"excel-144":1773,"excel-9":129,"excel-3":135,"excel-181":1744,"excel-180":139,"excel-225":1748,"excel-217":1528,"excel-97":365});function matchedCatalogExercise(e){if(/^excel-\d+$/.test(e?.referenceExerciseId||'')){const id=verifiedLegacyReferences[e.referenceExerciseId];return (id&&db.library.find(r=>r.id==='tamadu-'+id))||db.library.find(r=>r.id===e.referenceExerciseId)||null}return GymCatalog.match(e,db.library)}
 function safeMediaUrl(x){const t=String(x||'').trim();// No se cargan medios remotos de fichas heredadas ni de importaciones.
 if(/^assets\/exercises\/[a-z0-9_-]+\.svg$/i.test(t))return window.__GYMLOG_ASSETS__?.[t]||t;if(t.startsWith('data:image/svg+xml;base64,')&&Object.values(window.__GYMLOG_ASSETS__||{}).includes(t))return t;return ''; }
@@ -587,7 +591,7 @@ function catalogFromEmbedded(items){return items.map((r,i)=>({id:r.id||'excel-'+
  referenceVideoUrl:safeMediaUrl(r.video)||fallbackMediaForExercise(r).videoUrl,pageUrl:'',imageReview:r.status||r.review||'',sourceWarning:r.warning||'',
  source:r.source||'',instructions:r.instructions||'',aliases:Array.isArray(r.aliases)?r.aliases:[],notes:r.notes||'',
  variant:'',isExcel:true,isCustom:false}));}
-async function applyCatalog(newExercises,status){const previousLibrary=db.library;const ids=new Set(newExercises.map(e=>e.id));db.library=[...newExercises,...previousLibrary.filter(e=>!ids.has(e.id))];catalogStatus=status+' · '+newExercises.length+' ejercicios';if(JSON.stringify(previousLibrary)===JSON.stringify(db.library))return;if(!await save()){db.library=previousLibrary;throw Error('No se pudo guardar el catálogo')}render();}
+async function applyCatalog(newExercises,status){const previousLibrary=db.library;const ids=new Set(newExercises.map(e=>e.id));db.library=[...newExercises.map(e=>{const prior=previousLibrary.find(p=>p.id===e.id);return prior?{...prior,...e}:e}),...previousLibrary.filter(e=>!ids.has(e.id))];catalogStatus=status+' · '+newExercises.length+' ejercicios';if(JSON.stringify(previousLibrary)===JSON.stringify(db.library))return;if(!await save()){db.library=previousLibrary;throw Error('No se pudo guardar el catálogo')}render();}
 let embeddedCache;function embeddedMaster(){if(embeddedCache)return embeddedCache;try{return embeddedCache=[...JSON.parse(document.getElementById('embeddedCatalog').textContent),...GymCatalog.pilot]}catch(e){return []}}
 async function syncExternalCatalog(){try{await applyCatalog(GymCatalog.validate(embeddedMaster()).map(GymCatalog.toApp),'Tamadu y Technogym')}catch(e){catalogStatus='No se pudo actualizar la biblioteca de ejercicios';console.error(e)}}
 async function importCatalogFile(event){event.target.value='';alert('La biblioteca se actualiza con el catálogo integrado.')}
@@ -824,7 +828,7 @@ function openExerciseDetail(ex){
  async function setLink(id){const old=db.settings.exerciseLinks;const next={...(old||{})};const key=customLinkKey(ex);if(id)Object.defineProperty(next,key,{value:id,enumerable:true,configurable:true,writable:true});else delete next[key];db.settings.exerciseLinks=next;if(!await save()){db.settings.exerciseLinks=old;return}close();render();openExerciseDetail(ex)}
  if(search&&results){
   const group=overlay.querySelector('#linkExerciseGroup'),status=overlay.querySelector('#linkExerciseStatus'),more=overlay.querySelector('#linkExerciseMore');
-  const catalog=db.library.filter(item=>item.isExcel&&!item.legacyOnly);
+  const catalog=eligibleExercises().filter(item=>item.isExcel&&!item.legacyOnly);
   const material=overlay.querySelector('#linkExerciseEquipment'),brand=overlay.querySelector('#linkExerciseTechnogym');
   equipmentOptions(catalog).forEach(name=>material.add(new Option(name,name)));
   const groups=[...new Set(catalog.map(item=>item.group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));

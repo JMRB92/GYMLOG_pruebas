@@ -168,3 +168,9 @@ main{padding:18px 16px}.title{font-weight:780;letter-spacing:-.65px;font-size:cl
   margin-top: 4px;
   overflow-wrap: anywhere;
 }
+
+/* Navegación persistente en móvil, escritorio y PWA. */
+#nav.nav{position:fixed;inset:auto 0 0;z-index:10;box-sizing:border-box;padding:7px max(8px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));border-top:1px solid #393b43;border-bottom:0}
+.app{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+.gl-timer-visible .app{padding-bottom:calc(178px + env(safe-area-inset-bottom))}
+.gl-floating-timer{bottom:calc(86px + env(safe-area-inset-bottom))}

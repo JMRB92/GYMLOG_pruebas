@@ -35,7 +35,7 @@ with sync_playwright() as p:
     for destination in ["routines","library","progress","water","more","home"]:
         page.locator('#nav [data-page="'+destination+'"]').click()
         expect(page.locator('#nav [data-page="'+destination+'"]')).to_have_attribute("aria-current","page")
-    page.locator('header [data-go="more"]').click();page.locator('[data-go="calculators"]').click()
+    page.locator('#nav [data-page="more"]').click();page.locator('[data-go="calculators"]').click()
     expect(page.locator('#main')).to_contain_text("Calculadoras")
     # Calculadoras heredadas y fórmulas en kg y cm.
     page.locator('#calcWeight').fill('80');page.locator('#calcHeight').fill('200');page.locator('#calcAge').fill('40')
@@ -66,17 +66,17 @@ with sync_playwright() as p:
     expect(page.locator('.calc-number')).to_have_text('20,0')
 
 
-    page.locator('header [data-go="more"]').click();page.locator('#main [data-go="settings"]').click()
+    page.locator('#nav [data-page="more"]').click();page.locator('#main [data-go="settings"]').click()
     open_disclosures(page,page.locator('#themeSelect'));page.locator('#themeSelect').select_option("dark");page.locator('[data-action="save-settings"]').click();settled(page)
     expect(page.locator('html')).to_have_attribute("data-theme","dark")
     page.reload();ready(page);expect(page.locator('html')).to_have_attribute("data-theme","dark")
     page.locator('#nav [data-page="home"]').click();page.get_by_role('button',name='Historial',exact=True).click()
     page.locator('[data-action="delete-session"][data-id="test-s"]').click();settled(page)
     assert not state(page)["sessions"]
-    page.locator('header [data-go="more"]').click();page.locator('#main [data-go="exchange"]').click()
+    page.locator('#nav [data-page="more"]').click();page.locator('#main [data-go="exchange"]').click()
     open_disclosures(page,page.locator('[data-action="trash-restore"][data-id="test-s"]'));page.locator('[data-action="trash-restore"][data-id="test-s"]').click();settled(page)
     assert state(page)["sessions"][0]["id"]=="test-s"
-    page.locator('header [data-go="more"]').click();page.locator('[data-go="timer"]').click()
+    page.locator('#nav [data-page="more"]').click();page.locator('[data-go="timer"]').click()
     page.evaluate("""()=>{window.__soundStarts=0;const proto=window.AudioScheduledSourceNode?.prototype;if(proto){const start=proto.start;proto.start=function(...args){window.__soundStarts++;return start.apply(this,args)}}}""")
     page.locator('[data-action="test-rest-sound"]').click()
     page.wait_for_function("window.__soundStarts>=2")
@@ -314,7 +314,7 @@ with sync_playwright() as p:
     p9.locator('[data-action="generate-routine"]').click();settled(p9)
     assert all(x['exerciseId']!='tamadu-73' for d in next(r for r in state(p9)['routines'] if r['name']=='Rutina generada')['days'] for x in d['exercises'])
     assert len(next(r for r in state(p9)['routines'] if r['name']=='Rutina generada')['days'])==4
-    p9.locator('header [data-go="more"]').click()
+    p9.locator('#nav [data-page="more"]').click()
     p9.locator('[data-go="calculators"]').click()
     assert p9.locator('[data-action="sport-calc"]').count()==17
     p9.locator('#calculatorPicker').select_option('sport:0');p9.locator('[data-action="sport-calc"][data-id="1rm"]').click()
@@ -362,14 +362,14 @@ with sync_playwright() as p:
     p10.locator('#photoA').select_option(state(p10)['photos'][0]['id'])
     p10.locator('#photoB').select_option(state(p10)['photos'][1]['id'])
     assert p10.locator('#photoA').input_value()!=p10.locator('#photoB').input_value()
-    p10.locator('header [data-go="more"]').click();p10.locator('#main [data-go="exchange"]').click()
+    p10.locator('#nav [data-page="more"]').click();p10.locator('#main [data-go="exchange"]').click()
     with p10.expect_download() as downloaded:
         open_disclosures(p10,p10.locator('[data-action="backup"]'));p10.locator('[data-action="backup"]').click()
     backup=Path(downloaded.value.path()).read_bytes()
     p10.locator('#nav [data-page="progress"]').click();p10.locator('[data-go="body"]').click()
     p10.locator('[data-action="photo-delete"]').first.click();settled(p10)
     assert len(state(p10)['photos'])==1
-    p10.locator('header [data-go="more"]').click();p10.locator('#main [data-go="exchange"]').click()
+    p10.locator('#nav [data-page="more"]').click();p10.locator('#main [data-go="exchange"]').click()
     p10.locator('#restoreFile').set_input_files({'name':'backup.json','mimeType':'application/json','buffer':backup})
     expect(p10.locator('#main')).to_contain_text('Tu entrenamiento')
     assert len(state(p10)['photos'])==2 and len(state(p10)['measurements'])==1
@@ -391,7 +391,7 @@ with sync_playwright() as p:
     assert state(p10)['settings']['bodyWeightGoal']==78
     expect(p10.locator('#main')).to_contain_text('Diferencia respecto al objetivo: 2 kg')
     # Copia cifrada: lectura real, contraseña errónea y recuperación de foto.
-    p10.locator('header [data-go="more"]').click();p10.locator('#main [data-go="exchange"]').click()
+    p10.locator('#nav [data-page="more"]').click();p10.locator('#main [data-go="exchange"]').click()
     def password_dialog(dialog):
         if dialog.type=='prompt': dialog.accept('clave de prueba larga 2026')
         else: dialog.accept()
@@ -409,15 +409,15 @@ with sync_playwright() as p:
     p10.locator('#nav [data-page="progress"]').click();p10.locator('[data-go="body"]').click()
     p10.locator('[data-action="photo-delete"]').first.click();settled(p10)
     assert len(state(p10)['photos'])==1
-    p10.locator('header [data-go="more"]').click();p10.locator('#main [data-go="exchange"]').click()
+    p10.locator('#nav [data-page="more"]').click();p10.locator('#main [data-go="exchange"]').click()
     p10.locator('#restoreFile').set_input_files({'name':'cifrado.gymlog','mimeType':'application/json','buffer':encrypted})
     expect(p10.locator('#main')).to_contain_text('Tu entrenamiento')
     assert len(state(p10)['photos'])==2 and len(state(p10)['sessions'])==1
-    p10.locator('header [data-go="more"]').click();p10.locator('#main [data-go="exchange"]').click()
+    p10.locator('#nav [data-page="more"]').click();p10.locator('#main [data-go="exchange"]').click()
     open_disclosures(p10,p10.locator('[data-action="redact-internal-photos"]'));p10.locator('[data-action="redact-internal-photos"]').click()
     p10.wait_for_function("""async()=>{const db=await new Promise(r=>{const q=indexedDB.open('gymlog-v3-test-db',1);q.onsuccess=()=>r(q.result)});const rows=await Promise.all(Array.from({length:5},(_,i)=>new Promise(r=>{const q=db.transaction('records').objectStore('records').get('backup-'+i);q.onsuccess=()=>r(q.result)})));db.close();return rows.filter(Boolean).length>0&&rows.filter(Boolean).every(x=>!(JSON.parse(x.raw).photos||[]).length)}""")
     assert len(state(p10)['photos'])==2 and len(state(p10)['sessions'])==1
-    p10.locator('header [data-go="more"]').click();p10.locator('[data-go="exchange"]').click()
+    p10.locator('#nav [data-page="more"]').click();p10.locator('[data-go="exchange"]').click()
     for scope,word in [('routines','Rutina'),('statistics','Series de fuerza'),('measurements','Masa libre de grasa'),('records','Ejercicio')]:
         open_disclosures(p10,p10.locator('#exportScope'));p10.locator('#exportScope').select_option(scope)
         for action in ['export-csv','export-xlsx','export-pdf']:
@@ -453,7 +453,7 @@ with sync_playwright() as p:
     p10.locator('#nav [data-page="progress"]').click();p10.locator('[data-go="goals"]').click()
     expect(p10.locator('#main')).to_contain_text('Objetivo alcanzado')
     assert state(p10)['settings']['weeklyGoal']==4
-    p10.locator('header [data-go="more"]').click();p10.locator('[data-go="academy"]').click()
+    p10.locator('#nav [data-page="more"]').click();p10.locator('[data-go="academy"]').click()
     assert p10.locator('#main details').count()==10
     p10.locator('#nav [data-page="home"]').click();p10.locator('[data-go="planner"]').click()
     p10.locator('#planDate').fill('2026-12-03');p10.locator('[data-action="add-rest"]').click();settled(p10)
@@ -476,12 +476,12 @@ with sync_playwright() as p:
     fx["routines"][0]["days"][0]["exercises"]=[{"id":"test-ex-slot","exerciseId":"test-ex","name":"Press de prueba","sets":1,"reps":"8–12","metric":"reps","rest":120}]
     ctx.add_init_script("if(localStorage.getItem('gymlog_pruebas_db')===null)localStorage.setItem('gymlog_pruebas_db',"+json.dumps(json.dumps(fx))+");")
     trainer=ctx.new_page();trainer.on("dialog",lambda d:d.accept());trainer.goto(BASE);ready(trainer)
-    trainer.locator('header [data-go="more"]').click();trainer.locator('#main [data-go="pro"]').click()
+    trainer.locator('#nav [data-page="more"]').click();trainer.locator('#main [data-go="pro"]').click()
     open_disclosures(trainer,trainer.locator('#proPassword'))
     trainer.locator('#proPassword').fill(json.loads(Path('config/pro-config.json').read_text())['password'])
     trainer.locator('[data-action="pro-apply"]').click()
     assert trainer.evaluate("localStorage.getItem('gymlog_test_pro_active')") == '1'
-    trainer.locator('header [data-go="more"]').click();trainer.locator('[data-go="exchange"]').click()
+    trainer.locator('#nav [data-page="more"]').click();trainer.locator('[data-go="exchange"]').click()
     open_disclosures(trainer,trainer.locator('#exportScope'))
     for action,suffix in [('export-csv','.csv'),('export-xlsx','.xlsx'),('export-pdf','.pdf')]:
         with trainer.expect_download() as downloaded:
@@ -514,7 +514,7 @@ with sync_playwright() as p:
     trainer.locator('#routineExSave').click();trainer.locator('#saveRoutine').click();settled(trainer)
     routine=next(x for x in state(trainer)['routines'] if x['id']=='test-r')
     assert routine['days'][0]['exercises'][0]['targetRir']==0 and routine['days'][0]['exercises'][0]['targetRpe']==10
-    trainer.locator('header [data-go="more"]').click();trainer.locator('[data-go="academy"]').click();trainer.locator('[data-go="coach"]').click()
+    trainer.locator('#nav [data-page="more"]').click();trainer.locator('[data-go="academy"]').click();trainer.locator('[data-go="coach"]').click()
     open_disclosures(trainer,trainer.locator('#coachAlias'));trainer.locator('#coachAlias').fill('Atleta A');trainer.locator('[data-action="coach-add-athlete"]').click();settled(trainer)
     open_disclosures(trainer,trainer.locator('#coachSourceRoutine'));trainer.locator('#coachSourceRoutine').select_option('test-r')
     trainer.evaluate("Object.defineProperty(navigator,'canShare',{value:()=>false,configurable:true})")
@@ -525,7 +525,7 @@ with sync_playwright() as p:
     athlete_ctx=browser.new_context(service_workers="block",accept_downloads=True)
     athlete_ctx.add_init_script("localStorage.setItem('gymlog_pruebas_privacy_hide','1')")
     athlete=athlete_ctx.new_page();athlete.on("dialog",lambda d:d.accept());athlete.goto(BASE);ready(athlete)
-    athlete.locator('header [data-go="more"]').click();athlete.locator('[data-go="academy"]').click();athlete.locator('[data-go="coach"]').click()
+    athlete.locator('#nav [data-page="more"]').click();athlete.locator('[data-go="academy"]').click();athlete.locator('[data-go="coach"]').click()
     assert athlete.locator('#coachAlias').count()==0
     athlete.locator('#coachRoutineFile').set_input_files({'name':'plan.gymroutine','mimeType':'application/json','buffer':json.dumps(plan).encode()})
     athlete.locator('[data-action="coach-import-routine"]').click()
@@ -555,7 +555,7 @@ with sync_playwright() as p:
     athlete.get_by_role('button', name='Ver resumen completo').click()
     expect(athlete.locator('.gl-report')).to_contain_text('Series de fuerza: 1')
     assert state(athlete)['sessions'][0]['coachAssignmentId']==plan['assignmentId']
-    athlete.locator('header [data-go="more"]').click();athlete.locator('[data-go="academy"]').click();athlete.locator('[data-go="coach"]').click()
+    athlete.locator('#nav [data-page="more"]').click();athlete.locator('[data-go="academy"]').click();athlete.locator('[data-go="coach"]').click()
     athlete.evaluate("Object.defineProperty(navigator,'canShare',{value:()=>false,configurable:true})")
     with athlete.expect_download() as downloaded:
         open_disclosures(athlete,athlete.locator('[data-action="coach-export-progress"]'));athlete.locator('[data-action="coach-export-progress"]').click()
@@ -569,7 +569,7 @@ with sync_playwright() as p:
         expect(trainer.locator('#main')).to_contain_text('1 sesiones recibidas')
         trainer.wait_for_timeout(250)
         assert len(state(trainer)['coachReports'])==1
-    trainer.locator('header [data-go="more"]').click();trainer.locator('[data-go="exchange"]').click()
+    trainer.locator('#nav [data-page="more"]').click();trainer.locator('[data-go="exchange"]').click()
     open_disclosures(trainer,trainer.locator('#exportScope'));trainer.locator('#exportScope').select_option('coach')
     for action in ['export-csv','export-xlsx','export-pdf']:
         with trainer.expect_download() as downloaded:
@@ -580,15 +580,15 @@ with sync_playwright() as p:
             wb=load_workbook(BytesIO(content),read_only=True);assert 'Series de fuerza' in str(list(wb.active.values));wb.close()
         else: assert 'Series de fuerza' in ''.join(x.extract_text() for x in PdfReader(BytesIO(content)).pages)
     assert [s['id'] for s in state(trainer)['sessions']]==['test-s']
-    trainer.locator('header [data-go="more"]').click();trainer.locator('#main [data-go="pro"]').click()
+    trainer.locator('#nav [data-page="more"]').click();trainer.locator('#main [data-go="pro"]').click()
     open_disclosures(trainer,trainer.locator('[data-action="pro-clear"]'));trainer.locator('[data-action="pro-clear"]').click()
-    trainer.locator('header [data-go="more"]').click();trainer.locator('[data-go="academy"]').click();trainer.locator('[data-go="coach"]').click()
+    trainer.locator('#nav [data-page="more"]').click();trainer.locator('[data-go="academy"]').click();trainer.locator('[data-go="coach"]').click()
     assert trainer.locator('#coachAlias').count()==0
     assert len(state(trainer)['coachReports'])==1 and len(state(trainer)['athletes'])==1
-    trainer.locator('header [data-go="more"]').click();trainer.locator('#main [data-go="pro"]').click()
+    trainer.locator('#nav [data-page="more"]').click();trainer.locator('#main [data-go="pro"]').click()
     open_disclosures(trainer,trainer.locator('#proPassword'));trainer.locator('#proPassword').fill(json.loads(Path('config/pro-config.json').read_text())['password'])
     trainer.locator('[data-action="pro-apply"]').click()
-    trainer.locator('header [data-go="more"]').click();trainer.locator('[data-go="academy"]').click();trainer.locator('[data-go="coach"]').click()
+    trainer.locator('#nav [data-page="more"]').click();trainer.locator('[data-go="academy"]').click();trainer.locator('[data-go="coach"]').click()
     expect(trainer.locator('#main')).to_contain_text('1 sesiones recibidas')
     athlete_ctx.close();ctx.close()
     # Arranque offline real desde la caché instalada.
@@ -602,9 +602,9 @@ with sync_playwright() as p:
         assert off.evaluate("async url=>{const img=new Image();img.src=url;await img.decode();return img.naturalWidth+'x'+img.naturalHeight}",icon["src"])==icon["sizes"]
     offline_ctx.set_offline(True)
     off.reload();ready(off)
-    off.locator('header [data-go="more"]').click();off.locator('[data-go="academy"]').click()
+    off.locator('#nav [data-page="more"]').click();off.locator('[data-go="academy"]').click()
     assert off.locator('#main details').count()==10
-    off.locator('header [data-go="more"]').click();off.locator('[data-go="exchange"]').click()
+    off.locator('#nav [data-page="more"]').click();off.locator('[data-go="exchange"]').click()
     expect(off.locator('#main')).to_contain_text('Copias de seguridad')
     offline_ctx.close()
     # Alfa 13: entrenamiento libre y retrospectivo sin añadir rutinas.
@@ -660,7 +660,7 @@ with sync_playwright() as p:
     assert 'GYM LOG' in ''.join(x.extract_text() for x in PdfReader(individual.value.path()).pages)
     p13.reload();ready(p13)
     assert next(x for x in state(p13)['sessions'] if x['id']==saved['id'])['exercises'][0]['sets'][0]['reps']==9
-    p13.locator('header [data-go="more"]').click();p13.locator('#main [data-go="settings"]').click()
+    p13.locator('#nav [data-page="more"]').click();p13.locator('#main [data-go="settings"]').click()
     open_disclosures(p13,p13.locator('#restSound'));p13.locator('#restSound').uncheck();open_disclosures(p13,p13.locator('[data-action="save-settings"]'));p13.locator('[data-action="save-settings"]').click();settled(p13)
     assert state(p13)['settings']['restSound'] is False
     # Restauración real de la copia anterior mediante el importador, sin perder las otras sesiones.
@@ -670,7 +670,7 @@ with sync_playwright() as p:
     recovery_ctx=browser.new_context(service_workers="block")
     recovery_ctx.add_init_script("if(localStorage.getItem('gymlog_pruebas_db')===null)localStorage.setItem('gymlog_pruebas_db',"+json.dumps(json.dumps(FIXTURE))+");")
     recovered=recovery_ctx.new_page();recovered.on("dialog",lambda d:d.accept());recovered.goto(BASE);ready(recovered)
-    recovered.locator('header [data-go="more"]').click();recovered.locator('#main [data-go="exchange"]').click()
+    recovered.locator('#nav [data-page="more"]').click();recovered.locator('#main [data-go="exchange"]').click()
     recovered.locator('#restoreFile').set_input_files({'name':'historica.json','mimeType':'application/json','buffer':json.dumps(original_copy).encode()})
     recovered.wait_for_function("""async id=>{const db=await new Promise(r=>{const q=indexedDB.open('gymlog-v3-test-db',1);q.onsuccess=()=>r(q.result)});const row=await new Promise(r=>{const q=db.transaction('records').objectStore('records').get('current');q.onsuccess=()=>r(q.result)});db.close();return JSON.parse(row.raw).sessions.some(s=>s.id===id)}""",arg=saved['id'])
     assert next(x for x in state(recovered)['sessions'] if x['id']==saved['id'])==saved
@@ -825,7 +825,7 @@ with sync_playwright() as p:
     expect(first.locator('#quickResume')).to_be_visible()
     second=ctx.new_page();second.on("dialog",lambda d:d.accept());second.goto(BASE);ready(second)
     assert state(second)["activeSession"]["id"]=="test-active"
-    first.locator('header [data-go="more"]').click();first.locator('#main [data-go="settings"]').click()
+    first.locator('#nav [data-page="more"]').click();first.locator('#main [data-go="settings"]').click()
     open_disclosures(first,first.locator('#themeSelect'));first.locator('#themeSelect').select_option("dark");first.locator('[data-action="save-settings"]').click();settled(first)
     expect(first.locator('#saveProblemBanner')).to_be_visible()
     assert state(second)["settings"].get("theme")!="dark"

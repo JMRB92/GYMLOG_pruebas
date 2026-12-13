@@ -484,7 +484,16 @@ function eligibleExercises(){
  for(const e of db.library||[])if(e&&e.id&&e.name)merged.set(e.id,{...e,...merged.get(e.id)});
  return [...merged.values()].map(e=>({...e,group:e.group||e.subgroup||'Otros',equipment:e.equipment||'Otro',typeLabel:e.typeLabel||'Fuerza'})).sort((a,b)=>Number(!!GymCatalog.visual(b).image)-Number(!!GymCatalog.visual(a).image)||a.name.localeCompare(b.name,'es'));
 }
-const verifiedLegacyReferences=Object.freeze({"excel-223":12,"excel-203":369,"excel-204":1414,"excel-144":1773,"excel-9":129,"excel-3":135,"excel-181":1744,"excel-180":139,"excel-225":1748,"excel-217":1528,"excel-97":365});function matchedCatalogExercise(e){if(/^excel-\d+$/.test(e?.referenceExerciseId||'')){const id=verifiedLegacyReferences[e.referenceExerciseId];return (id&&db.library.find(r=>r.id==='tamadu-'+id))||db.library.find(r=>r.id===e.referenceExerciseId)||null}return GymCatalog.match(e,db.library)}
+const verifiedLegacyReferences=Object.freeze({"excel-223":12,"excel-203":369,"excel-204":1414,"excel-144":1773,"excel-9":129,"excel-3":135,"excel-181":1744,"excel-180":139,"excel-225":1748,"excel-217":1528,"excel-97":365});function matchedCatalogExercise(e){
+ if(!e)return null;
+ const stored=db.library.find(r=>r.id===e.exerciseId)||db.library.find(r=>r.id===e.id);
+ for(const id of [e.referenceExerciseId,stored?.referenceExerciseId,e.exerciseId,e.id].filter(Boolean)){
+  const legacy=verifiedLegacyReferences[id];
+  const direct=db.library.find(r=>r.id===(legacy?'tamadu-'+legacy:id));
+  if(direct&&GymCatalog.isCatalogId(direct.id)&&GymCatalog.visual(direct).image)return direct;
+ }
+ return GymCatalog.match({...stored,...e,referenceExerciseId:e.referenceExerciseId||stored?.referenceExerciseId},db.library)||stored||null;
+}
 function safeMediaUrl(x){const t=String(x||'').trim();// No se cargan medios remotos de fichas heredadas ni de importaciones.
 if(/^assets\/exercises\/[a-z0-9_-]+\.svg$/i.test(t))return window.__GYMLOG_ASSETS__?.[t]||t;if(t.startsWith('data:image/svg+xml;base64,')&&Object.values(window.__GYMLOG_ASSETS__||{}).includes(t))return t;return ''; }
 const FALLBACK_IMAGE=()=>safeMediaUrl('assets/exercises/sin-imagen.svg');
@@ -771,7 +780,7 @@ function settingsView(){return `<details class="card"><summary>Créditos y licen
 
 // Ficha simplificada: imagen y descripción del movimiento.
 function customLinkKey(ex){return String(ex?.exerciseId||ex?.id||'')}
-function linkedExercise(ex){const key=customLinkKey(ex),links=db.settings.exerciseLinks||{};return key&&Object.prototype.hasOwnProperty.call(links,key)?db.library.find(x=>x.id===links[key]&&x.isExcel)||null:null}
+function linkedExercise(ex){const key=customLinkKey(ex),links=db.settings.exerciseLinks||{};const id=links[key]||links[ex?.referenceExerciseId];return id?db.library.find(x=>x.id===(verifiedLegacyReferences[id]?'tamadu-'+verifiedLegacyReferences[id]:id)&&x.isExcel)||null:null}
 function openExerciseDetail(ex){
  if(!ex)return;
  const originalName=String(ex.name||ex.exerciseNameSnapshot||'Ejercicio');

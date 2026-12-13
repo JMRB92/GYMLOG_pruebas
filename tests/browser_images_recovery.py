@@ -48,7 +48,7 @@ with sync_playwright() as pw:
     if p.locator('#privacyAccept').count(): p.locator('#privacyAccept').click()
     p.locator('#quickResume').click()
     img=p.locator('[data-session-exercise="legacy-slot"] .exercise-inline-image')
-    assert img.evaluate("async i=>{await i.decode();return i.naturalWidth>0&&i.src.includes('/exercise/12/')}"),'Legacy image'
+    assert img.evaluate("async i=>{await i.decode();return i.naturalWidth>0&&!i.src.includes('sin-imagen')&&i.src.includes('/assets/technogym/')}"),'Legacy image'
     p.locator('[data-session-exercise="legacy-slot"] .exercise-thumb-btn').click()
     assert p.locator('#exerciseDetailImage').evaluate("async i=>{await i.decode();return i.naturalWidth>0}")
     p.locator('#exerciseDetailClose').click()

@@ -2,6 +2,22 @@
 import json, os
 from playwright.sync_api import sync_playwright
 URL=os.environ.get('GYMLOG_TEST_URL','http://127.0.0.1:8765/')
+def decoded(locator, expected):
+    locator.wait_for(state='visible', timeout=15000)
+    locator.scroll_into_view_if_needed(timeout=15000)
+    return locator.evaluate("""async (i, spec) => {
+        let deadline;
+        try {
+            await Promise.race([i.decode(), new Promise((_, reject) => {
+                deadline = setTimeout(() => reject(Error('Imagen no decodificada: ' + i.currentSrc)), 15000);
+            })]);
+            return i.naturalWidth > 0 &&
+                (!spec.noPlaceholder || !i.src.includes('sin-imagen')) &&
+                (!spec.contains || i.src.includes(spec.contains)) &&
+                (!spec.exact || i.src === spec.exact);
+        } finally { clearTimeout(deadline); }
+    }""", expected, timeout=15000)
+
 with sync_playwright() as pw:
     browser=pw.chromium.launch(headless=True)
     ctx=browser.new_context(viewport={'width':390,'height':844},service_workers='block')
@@ -36,10 +52,10 @@ with sync_playwright() as pw:
         card=page.locator('.gl-library-card').filter(has=page.locator('button.exercise-open[data-exercise-id="'+row['id']+'"]')).first
         card.wait_for()
         thumb=card.locator('img.exercise-cover')
-        assert thumb.evaluate("async i=>{await i.decode();return i.naturalWidth>0&&!i.src.includes('sin-imagen')}"),row['id']
+        assert decoded(thumb, {'noPlaceholder':True}),row['id']
         card.locator('button.exercise-open').click()
         detail=page.locator('#exerciseDetailImage')
-        assert detail.evaluate("async i=>{await i.decode();return i.naturalWidth>0&&!i.src.includes('sin-imagen')}"),row['id']
+        assert decoded(detail, {'noPlaceholder':True}),row['id']
         page.locator('#exerciseDetailClose').click()
     assert not failed, f'{len(failed)} imágenes no decodificadas'
     ctx.close()
@@ -56,9 +72,9 @@ with sync_playwright() as pw:
     if p.locator('#privacyAccept').count(): p.locator('#privacyAccept').click()
     p.locator('#quickResume').click()
     img=p.locator('[data-session-exercise="legacy-slot"] .exercise-inline-image')
-    assert img.evaluate("async i=>{await i.decode();return i.naturalWidth>0&&!i.src.includes('sin-imagen')&&i.src.includes('/assets/technogym/')}"),'Legacy image'
+    assert decoded(img, {'noPlaceholder':True,'contains':'/assets/technogym/'}),'Legacy image'
     p.locator('[data-session-exercise="legacy-slot"] .exercise-thumb-btn').click()
-    assert p.locator('#exerciseDetailImage').evaluate("async i=>{await i.decode();return i.naturalWidth>0}")
+    assert decoded(p.locator('#exerciseDetailImage'), {})
     p.locator('#exerciseDetailClose').click()
     p.wait_for_function("() => navigator.serviceWorker.controller?.state === 'activated'",timeout=60000)
     p.reload()
@@ -68,7 +84,7 @@ with sync_playwright() as pw:
     p.locator('#privacyAccept').click()
     p.locator('.modal-backdrop').wait_for(state='hidden',timeout=30000)
     p.locator('#quickResume').click()
-    assert p.locator('[data-session-exercise="legacy-slot"] .exercise-inline-image').evaluate("async i=>{await i.decode();return i.naturalWidth>0}")
+    assert decoded(p.locator('[data-session-exercise="legacy-slot"] .exercise-inline-image'), {})
     print('Perfil histórico migrado: miniatura, detalle y recuperación de entrenamiento tras recarga PWA OK',flush=True)
     legacy.close()
     print('Iniciando 27 comprobaciones de imágenes históricas',flush=True)
@@ -117,7 +133,7 @@ with sync_playwright() as pw:
     }))""",[model for _,model in equivalents])
     def assert_image(locator,url,label):
         locator.wait_for(state='visible')
-        assert locator.evaluate("async (i,url)=>{await i.decode();return i.naturalWidth>0&&i.src===url&&!i.src.includes('sin-imagen')}",url),label
+        assert decoded(locator, {'exact':url,'noPlaceholder':True}),label
     p.locator('#quickResume').click()
     for i,(historical,model) in enumerate(equivalents):
         root=p.locator(f'[data-session-exercise="legacy-check-{i}"]')

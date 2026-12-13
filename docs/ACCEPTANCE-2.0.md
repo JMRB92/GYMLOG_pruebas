@@ -156,3 +156,9 @@ Evidencia principal: https://github.com/JMRB92/GYMLOG/actions/runs/46289937456. 
 - 30: detección de copias de conflicto idénticas para evitar reimportación repetida; prueba unitaria.
 - 15: prueba de generación real de dos tonos mediante instrumentación de Web Audio en Chromium; no acredita audición física.
 - Nuevas pruebas pendientes de CI. Se conserva la versión y los cierres previos.
+
+## Cierre de GYM LOG 3.0 en pruebas
+
+La versión 3.0 modifica deliberadamente los requisitos de nutrición, unidades, logros e importadores de terceros de esta matriz histórica. La base de datos continúa en el dispositivo y conserva las unidades identificadas de entrenamientos históricos. El uso actual de la app se presenta en kg.
+
+Las suites de cierre se ejecutan juntas en `validate-2.0.yml`. Cubren arranque en el calendario, altas y ediciones de entrenamiento, fecha retrospectiva, recuperación de sesiones, vinculación y búsqueda, rutinas históricas, temporizador, estadísticas, objetivos, exportaciones, privacidad, copias, herramientas y arranque offline. La ampliación Technogym se describe en [el inventario de la versión](TECHNOGYM-FINAL.md). Las pruebas automatizadas no sustituyen una comprobación física en todos los dispositivos ni acreditan cobertura de todo el catálogo externo.

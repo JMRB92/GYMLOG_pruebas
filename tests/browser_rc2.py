@@ -194,7 +194,7 @@ with sync_playwright() as playwright:
     assert not resumed_errors, resumed_errors
     resumed.get_by_text('Vincular con ejercicio del catálogo', exact=True).click()
     resumed.get_by_role('button', name='Solo Technogym').click()
-    expect(resumed.locator('#linkExerciseStatus')).to_have_text('24 de 72 ejercicios')
+    expect(resumed.locator('#linkExerciseStatus')).to_have_text('24 de 85 ejercicios')
     resumed.get_by_label('Material', exact=True).select_option('Polea')
     expect(resumed.locator('#linkExerciseResults button')).not_to_have_count(0)
     resumed.get_by_label('Material', exact=True).select_option('')

@@ -55,6 +55,10 @@ with sync_playwright() as pw:
     p.evaluate("navigator.serviceWorker.ready")
     p.reload()
     p.wait_for_selector('#quickResume:visible',timeout=30000)
+    # Aceptar no guarda la preferencia: el aviso reaparece después de recargar.
+    p.locator('#privacyAccept').wait_for(state='visible',timeout=30000)
+    p.locator('#privacyAccept').click()
+    p.locator('.modal-backdrop').wait_for(state='hidden',timeout=30000)
     p.locator('#quickResume').click()
     assert p.locator('[data-session-exercise="legacy-slot"] .exercise-inline-image').evaluate("async i=>{await i.decode();return i.naturalWidth>0}")
     print('Perfil histórico migrado: miniatura, detalle y recuperación de entrenamiento tras recarga PWA OK',flush=True)

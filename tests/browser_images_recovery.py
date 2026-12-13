@@ -36,4 +36,27 @@ with sync_playwright() as pw:
         assert detail.evaluate("async i=>{await i.decode();return i.naturalWidth>0&&!i.src.includes('sin-imagen')}"),row['id']
         page.locator('#exerciseDetailClose').click()
     assert not failed, f'{len(failed)} imágenes no decodificadas'
+    # A separate old-profile migration, with historical IDs and a resumed session.
+    old={'version':1,'library':[{'id':'legacy-personal','name':'Mi ejercicio histórico','group':'Aductores','isCustom':True,'referenceExerciseId':'excel-223'}],
+         'routines':[{'id':'legacy-r','name':'Rutina histórica','isTemplate':False,'active':True,'days':[{'id':'legacy-d','name':'Día histórico','exercises':[{'id':'legacy-slot','exerciseId':'legacy-personal','name':'Mi ejercicio histórico','sets':1,'reps':'12','rest':120}]}]}],
+         'sessions':[],'activeSession':{'id':'legacy-session','status':'active','routineId':'legacy-r','dayId':'legacy-d','routineNameSnapshot':'Rutina histórica','dayNameSnapshot':'Día histórico','startedAt':'2026-12-01T10:00:00Z','weightUnit':'kg','exercises':[{'id':'legacy-slot','exerciseId':'legacy-personal','name':'Mi ejercicio histórico','exerciseNameSnapshot':'Mi ejercicio histórico','reps':'12','rest':120,'sets':[{'id':'legacy-set','weight':40,'reps':12,'completed':False}]}]},'settings':{'unit':'kg'}}
+    legacy=browser.new_context(viewport={'width':390,'height':844},service_workers='allow')
+    legacy.add_init_script("if(localStorage.getItem('gymlog_pruebas_db')===null)localStorage.setItem('gymlog_pruebas_db',"+json.dumps(json.dumps(old))+");")
+    p=legacy.new_page()
+    p.goto(URL)
+    p.wait_for_selector('#nav [data-page="library"]',timeout=30000)
+    if p.locator('#privacyAccept').count(): p.locator('#privacyAccept').click()
+    p.locator('#quickResume').click()
+    img=p.locator('[data-session-exercise="legacy-slot"] .exercise-inline-image')
+    assert img.evaluate("async i=>{await i.decode();return i.naturalWidth>0&&i.src.includes('/exercise/12/')}"),'Legacy image'
+    p.locator('[data-session-exercise="legacy-slot"] .exercise-thumb-btn').click()
+    assert p.locator('#exerciseDetailImage').evaluate("async i=>{await i.decode();return i.naturalWidth>0}")
+    p.locator('#exerciseDetailClose').click()
+    p.evaluate("navigator.serviceWorker.ready")
+    p.reload()
+    p.wait_for_selector('#quickResume:visible',timeout=30000)
+    p.locator('#quickResume').click()
+    assert p.locator('[data-session-exercise="legacy-slot"] .exercise-inline-image').evaluate("async i=>{await i.decode();return i.naturalWidth>0}")
+    print('Perfil histórico migrado: miniatura, detalle y recuperación de entrenamiento tras recarga PWA OK',flush=True)
+    legacy.close()
     browser.close()

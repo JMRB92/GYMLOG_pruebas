@@ -63,4 +63,68 @@ with sync_playwright() as pw:
     assert p.locator('[data-session-exercise="legacy-slot"] .exercise-inline-image').evaluate("async i=>{await i.decode();return i.naturalWidth>0}")
     print('Perfil histórico migrado: miniatura, detalle y recuperación de entrenamiento tras recarga PWA OK',flush=True)
     legacy.close()
+    # Independent legacy fixtures: exercise IDs and expected media models are fixed,
+    # not derived from the application's historical equivalence table.
+    equivalents=[('excel-223','technogym-seated-adductor'),('excel-203','technogym-leg-extension'),
+        ('excel-204','technogym-hack-squat'),('excel-144','technogym-incline-chest-press'),
+        ('excel-181','technogym-lateral-raise'),('excel-180','technogym-reverse-fly'),
+        ('excel-225','technogym-seated-abductor'),('excel-217','technogym-hip-thrust'),
+        ('excel-97','technogym-prone-leg-curl')]
+    import copy
+    profile=copy.deepcopy(old)
+    profile['library']=[]
+    slots=[]
+    for i,(historical,model) in enumerate(equivalents):
+        custom=copy.deepcopy(old['library'][0])
+        custom.update(id=f'legacy-custom-{i}',name=f'Ejercicio histórico {i}',referenceExerciseId=historical)
+        profile['library'].append(custom)
+        slot=copy.deepcopy(old['activeSession']['exercises'][0])
+        slot.update(id=f'legacy-check-{i}',exerciseId=custom['id'],name=custom['name'],
+                    exerciseNameSnapshot=custom['name'],referenceExerciseId=historical)
+        slot['sets'][0]['id']=f'legacy-series-{i}'
+        slots.append(slot)
+    profile['activeSession']['exercises']=copy.deepcopy(slots)
+    profile['routines'][0]['days'][0]['exercises']=[
+        dict(id=x['id'],exerciseId=x['exerciseId'],name=x['name'],referenceExerciseId=x['referenceExerciseId'],
+             sets=1,reps='12',rest=120) for x in slots]
+    finished=copy.deepcopy(profile['activeSession'])
+    finished.update(id='legacy-finished',status='completed',completedAt='2026-12-01T11:00:00Z')
+    for x in finished['exercises']:
+        x['sets'][0]['completed']=True
+    profile['sessions']=[finished]
+    check=browser.new_context(viewport={'width':390,'height':844})
+    check.add_init_script("if(localStorage.getItem('gymlog_pruebas_db')===null)localStorage.setItem('gymlog_pruebas_db',"+json.dumps(json.dumps(profile))+");")
+    p=check.new_page()
+    p.goto(URL)
+    p.wait_for_selector('#nav [data-page="library"]',timeout=30000)
+    p.locator('#privacyAccept').wait_for(state='visible')
+    p.locator('#privacyAccept').click()
+    expected=p.evaluate("""ids=>Object.fromEntries(ids.map(id=>{
+        const row=GymCatalog.pilot.find(r=>r.id===id);
+        const refs=GymTechnogym.references[id];
+        const primary=[...refs.execution,...refs.equipment].find(m=>m.image);
+        return [id,{thumb:new URL(GymCatalog.visual(row).image,location.href).href,
+                    detail:new URL(primary.image,location.href).href}];
+    }))""",[model for _,model in equivalents])
+    def assert_image(locator,url,label):
+        locator.wait_for(state='visible')
+        assert locator.evaluate("async (i,url)=>{await i.decode();return i.naturalWidth>0&&i.src===url&&!i.src.includes('sin-imagen')}",url),label
+    p.locator('#quickResume').click()
+    for i,(historical,model) in enumerate(equivalents):
+        root=p.locator(f'[data-session-exercise="legacy-check-{i}"]')
+        assert_image(root.locator('.exercise-inline-image'),expected[model]['thumb'],historical+' entrenamiento')
+    p.locator('#nav [data-page="routines"]').click()
+    p.locator('[data-action="routine-edit"][data-id="legacy-r"]').click()
+    for i,(historical,model) in enumerate(equivalents):
+        p.locator(f'[data-exercise-detail="template"][data-exercise-id="legacy-check-{i}"]').click()
+        assert_image(p.locator('#exerciseDetailImage'),expected[model]['detail'],historical+' rutina')
+        p.locator('#exerciseDetailClose').click()
+    p.locator('#nav [data-page="history"]').click()
+    p.locator('[data-action="view-session"][data-id="legacy-finished"]').click()
+    for i,(historical,model) in enumerate(equivalents):
+        p.locator(f'[data-exercise-detail="history"][data-exercise-id="legacy-check-{i}"]').click()
+        assert_image(p.locator('#exerciseDetailImage'),expected[model]['detail'],historical+' historial')
+        p.locator('#exerciseDetailClose').click()
+        print(f'{historical} -> {model}: entrenamiento, rutina e historial OK',flush=True)
+    check.close()
     browser.close()

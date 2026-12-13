@@ -139,7 +139,11 @@ with sync_playwright() as pw:
         root=p.locator(f'[data-session-exercise="legacy-check-{i}"]')
         assert_image(root.locator('.exercise-inline-image'),expected[model]['thumb'],historical+' entrenamiento')
     p.locator('#nav [data-page="routines"]').click()
-    p.locator('[data-action="routine-edit"][data-id="legacy-r"]').click()
+    edit=p.locator('[data-action="routine-edit"][data-id="legacy-r"]')
+    edit.evaluate("""el=>{for(let node=el.parentElement;node;node=node.parentElement){
+        if(node.tagName==='DETAILS'&&!node.open)node.open=true;
+    }}""")
+    edit.click()
     for i,(historical,model) in enumerate(equivalents):
         p.locator(f'[data-exercise-detail="template"][data-exercise-id="legacy-check-{i}"]').click()
         assert_image(p.locator('#exerciseDetailImage'),expected[model]['detail'],historical+' rutina')

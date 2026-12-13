@@ -628,7 +628,20 @@
           "originalSha256": "75dd10372be6f3f5a51d3429cc1deb2e8d2bb2590dc3d7afa0ab8547fa0306f6"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Point Loma Sports Club",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/bbbiEEAEsP8/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=bbbiEEAEsP8",
+          "image": "assets/technogym/99b94ef7e2508c0e61b1.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "47bc2b315d918289ada21ad20c004110b1d26749bd22dc77e4e7d73df0e7a00a",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "name": "Press de pecho inclinado",
@@ -657,7 +670,20 @@
           "originalSha256": "3da3c5acbc49addb1f0b9e56efe4ec0759dba02950388f2288eee8f664309a4c"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Antonio Mariella (Amfit_TrainerMilano)",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/1juZyfkVsjI/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=1juZyfkVsjI",
+          "image": "assets/technogym/16db7d47407c0df14a91.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "d2a8f68096ccf401b91d60cd8f8b17534b00bb0a7e7c5d228ff6d8e943af0f9c",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=1juZyfkVsjI",
@@ -709,7 +735,20 @@
           "originalSha256": "aad65746db14982aea705f0640c1b8c356619f614a09e6abd0ef6a6f003633f4"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Illinois Campus Rec",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/6dbm3SFjG1U/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=6dbm3SFjG1U",
+          "image": "assets/technogym/7044c18e847e12bae45c.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "26fb50f694ae8e3bc9ffebedc54ae61069eacd8fdb542c5be34c285faa9fe034",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "name": "Aperturas de pecho en máquina",
@@ -774,7 +813,20 @@
           "originalSha256": "2a81a13847a18fc5e49884bf1c854e7fccc45994aedc255371f2e64fc5879d72"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Fotografía del estudio · Paneles C y D",
+          "model": "",
+          "url": "https://www.frontiersin.org/files/Articles/825880/xml-images/fphys-13-825880-g001.webp",
+          "source": "https://www.frontiersin.org/files/Articles/825880/xml-images/fphys-13-825880-g001.webp",
+          "image": "assets/technogym/50b21232ac4413b4eb92.webp",
+          "width": 840,
+          "height": 749,
+          "originalSha256": "e6962a530c2f84cbbac9a5d9e693bf9e8dc0efb4803d498575bd180066f71481",
+          "kind": "study-photo",
+          "crop": true
+        }
+      ],
       "youtube": [
         {
           "name": "Press de hombros agarre neutro",
@@ -814,7 +866,20 @@
           "httpStatus": 200
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Woodside Health Club",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/CvchVDCLr8M/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=CvchVDCLr8M",
+          "image": "assets/technogym/f8f74754b7b8c198a0db.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "2fc558837cb3dd62e0fc853b6fbfeeea3a7aa47083f00b144bf77d716e019ce1",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "name": "Elevaciones laterales en máquina",
@@ -866,7 +931,20 @@
           "httpStatus": 200
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "THEA.",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/0LBmDmF1O3I/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=0LBmDmF1O3I",
+          "image": "assets/technogym/e795a5abf87f0340b7f7.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "c9eec476ed14587c410a1a30d67dc813d07cd749d7e78df97aebeb5217904014",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=0LBmDmF1O3I",
@@ -930,7 +1008,20 @@
           "originalSha256": "f9e847843e97478d72593c823f2217200a3c7cb306770621827d1bbaaec75591"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Magna Vitae",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/wj0zJXh1Iug/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=wj0zJXh1Iug",
+          "image": "assets/technogym/dbb1d1aafc9c52ee39ad.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "f12cfac74b30ba7b3477039b2740d661d7a065d51b0a51ff92f078110d74905c",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=wj0zJXh1Iug",
@@ -958,7 +1049,20 @@
           "originalSha256": "73f7f4d36bab70fd0224ba1c5044cc442c02c703bf474fb83e5265f4c1d76bce"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Fotografía del estudio",
+          "model": "",
+          "url": "https://mdpi-res.com/jfmk/jfmk-11-00232/article_deploy/html/images/jfmk-11-00232-g004-550.jpg",
+          "source": "https://mdpi-res.com/jfmk/jfmk-11-00232/article_deploy/html/images/jfmk-11-00232-g004-550.jpg",
+          "image": "assets/technogym/01ddda611d9d655e6945.webp",
+          "width": 550,
+          "height": 300,
+          "originalSha256": "57f4a69aaaa659e4b35b971ffc0bcf07971a7838cc519b0a3fc685018a5de5dd",
+          "kind": "study-photo",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "name": "Remo con apoyo de pecho",
@@ -987,7 +1091,20 @@
           "originalSha256": "13ce01299ffc9104e7b2e8c9363459c54bd6f73c86c4a8126666923c775b46d1"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Charlie Cuthbert",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/yj1f-CyTIWA/2.jpg",
+          "source": "https://www.youtube.com/watch?v=yj1f-CyTIWA",
+          "image": "assets/technogym/9799da55385f2b1a1adc.webp",
+          "width": 120,
+          "height": 90,
+          "originalSha256": "aa1df15f247110da0a60b7e710fdb918d064b59049963bf3a70f56de504dd0c9",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=yj1f-CyTIWA",
@@ -1039,7 +1156,20 @@
           "originalSha256": "c9c3e2c731b7b979b373236f691960297618e659e1bc36eaf4601a05b7769cff"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Fotografía del estudio",
+          "model": "",
+          "url": "https://mdpi-res.com/jfmk/jfmk-02-00033/article_deploy/html/images/jfmk-02-00033-g005-550.jpg",
+          "source": "https://mdpi-res.com/jfmk/jfmk-02-00033/article_deploy/html/images/jfmk-02-00033-g005-550.jpg",
+          "image": "assets/technogym/c48c916ef1fde0732e88.webp",
+          "width": 550,
+          "height": 400,
+          "originalSha256": "b4f7a7aa1edcb2492ed98038391d61ac75680cee088a179dcdbd0c58b5c62025",
+          "kind": "study-photo",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "name": "Jalón al pecho",
@@ -1092,7 +1222,20 @@
           "originalSha256": "3c4095fc02e5ff41ce2e3f2adb656b25f1bcd11fad44b1d7ecd81f27920803ba"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Magna Vitae",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/Q7fj3AsIbw4/3.jpg",
+          "source": "https://www.youtube.com/watch?v=Q7fj3AsIbw4",
+          "image": "assets/technogym/5363c9df5a7a26ebea76.webp",
+          "width": 120,
+          "height": 90,
+          "originalSha256": "069d90c8cafc361a9acc5dc7148d4160b410fb1ee89cba70e05b4c236dec7bab",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "name": "Tracción vertical con palancas",
@@ -1149,7 +1292,20 @@
           "originalSha256": "7b4e7f8d48c554a504f8310e0c4f4df673150144f5a4fb17321e09f9ca0f274b"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Technogym",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/_wzIXqIAXaY/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=_wzIXqIAXaY",
+          "image": "assets/technogym/f9805ea1e6cb15c21db0.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "e566e7da23fd54ea6cb8972a5f73130aa7dd048f1598d501995d3bd15ff72f77",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=_wzIXqIAXaY",
@@ -1213,7 +1369,20 @@
           "originalSha256": "9f4c5f0c72e8cb31d1f9ad05c9607e43c4003c7de707ebe9b724e3a5bc6ca5f6"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "ACUSRWC",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/PwlEt3AjNEk/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=PwlEt3AjNEk",
+          "image": "assets/technogym/5a5f4e0753f3234d587d.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "496ca8b05228b1dd6a344ddbbe1eb5a1c7ba9d5d38cc848c69f0f933e22a200d",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "name": "Curl de bíceps en máquina",
@@ -1295,7 +1464,20 @@
           "originalSha256": "742e2bde950d9b6ea63d59f49f6a3a9022365f0a80d936b8c0ae9fa872b7b316"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Woodside Health Club",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/QhqLW0uGRoc/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=QhqLW0uGRoc",
+          "image": "assets/technogym/b795c27d04b991b13769.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "fd47974fcb0f61407b53ce137351158c7b41c52e5d0a9c5a58b20e615d68663a",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "name": "Fondos sentado en máquina",
@@ -1324,7 +1506,20 @@
           "originalSha256": "4dc50092c08cc5f3d07a05bc30ceb80c1e64e2064c32d4936e0fbe9e533aa56e"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Travis Tarrant",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/aYPEH4WRo9Q/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=aYPEH4WRo9Q",
+          "image": "assets/technogym/c9e37cbff6108d3702a6.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "a23999539dfe6549c839e42fbc2bb50e2995f2150076ea218a759a9e66338e3e",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "name": "Dominadas asistidas con agarre neutro",
@@ -1353,7 +1548,20 @@
           "originalSha256": "4dc50092c08cc5f3d07a05bc30ceb80c1e64e2064c32d4936e0fbe9e533aa56e"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "VBFitness",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/K4-mqqVRFLs/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=K4-mqqVRFLs",
+          "image": "assets/technogym/69ae990f8cbb1a42a350.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "a6c9f62294294e7bab7906a92542a9a734b2b31645b66ff77fa6c719f431219b",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "name": "Fondos asistidos",
@@ -1418,7 +1626,20 @@
           "originalSha256": "f456db3723475e8dfc4196cd9baade7cbcf6e214d27906d440d1475b9a84b344"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Fotografía del estudio · Panel B",
+          "model": "",
+          "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/454d/7259582/07f529c7c53c/pone.0233540.g001.jpg",
+          "source": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/454d/7259582/07f529c7c53c/pone.0233540.g001.jpg",
+          "image": "assets/technogym/ebb95f528bf6c335581d.webp",
+          "width": 249,
+          "height": 351,
+          "originalSha256": "3095ea321ab73664e7234945703980b7076785bed5477f6485f452ffa1240482",
+          "kind": "study-photo",
+          "crop": true
+        }
+      ],
       "youtube": [
         {
           "name": "Extensión de rodilla",
@@ -1471,7 +1692,20 @@
           "originalSha256": "883618f326b714d116eef210baf2a54e18b9a4eed79ae9a314102f24c175cd8b"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Travis Tarrant",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/IOufFLwNOTU/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=IOufFLwNOTU",
+          "image": "assets/technogym/eaf1f806bd2cbb03e947.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "fcd8bc561c80db69d7957ac5a7d6614d1cf370dfccbee0bcb4c6a085c1c19a0f",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "name": "Curl femoral sentado",
@@ -1500,7 +1734,20 @@
           "originalSha256": "91c2021284a8fe17322fa70debbf2a43080b5a492967201dd4096f8296af150e"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Antonio Mariella (Amfit_TrainerMilano)",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/iBkbBp7qmfs/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=iBkbBp7qmfs",
+          "image": "assets/technogym/41cbb6a16bd6db51634e.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "9fb96e81e677341d4f0a606b8a20960f71b489c52d76ac1b4371b90e449f236c",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "name": "Curl femoral tumbado",
@@ -1529,7 +1776,20 @@
           "originalSha256": "5b9ec1cfde63749f91ffb6be7cfd052f3e8f545a8d087a5a664231e6cfb9ef17"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Activaclub El Puerto de Santa María",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/S2BstdMzY8c/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=S2BstdMzY8c",
+          "image": "assets/technogym/35dcb3ff7591a163dbb5.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "2f8015e5ea1d3e8e87c07505f6ed8d0750e65f760d9efc0032f6ef281ef60bb1",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "name": "Curl femoral de pie unilateral",
@@ -1678,7 +1938,20 @@
           "originalSha256": "2a2d0c326e72ab456d4063537798ddea6217ce9c93f2c536e3614d8d2f9767db"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "PHAROS ATHLETIC CLUB",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/v5fSebr6n_U/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=v5fSebr6n_U",
+          "image": "assets/technogym/63e3d7030813b41140b2.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "22aaff4daefb8a7469978c51f5aacfd00e696b508c42e7db0048f0a1384ed028",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "name": "Prensa lineal",
@@ -1736,7 +2009,20 @@
           "originalSha256": "be7c2c3cbecb45c865b35cfb7288c61a371f49a1dc55b96c54f1a94149e1e577"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "SoWa Health + Wellness",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/eQyuk0jgufQ/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=eQyuk0jgufQ",
+          "image": "assets/technogym/8f0510738b5012c196d8.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "048f92ca816e4b04283cc7afb0ed76aa7b0943e2b36fc56383d4dbeb578e05f4",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "name": "Sentadilla con cinturón",
@@ -1777,7 +2063,20 @@
           "originalSha256": "cc9f95db44325f34ce66a0b14fbcc014f46d76eba7db27bd97366cc481214b51"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Technogym",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/XpA9-JchTE4/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=XpA9-JchTE4",
+          "image": "assets/technogym/56441e113807ef5849dc.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "dfbff6e1f2e7ee13c3f0ba7c4a37968c6d2d659b3483c10ba4b8afd302ead750",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "name": "Empuje de cadera",
@@ -1834,7 +2133,20 @@
           "originalSha256": "a5c068c5af5510fd153d194918a0d28cd9d4b324c7b0c82b6b84bd3f61c19df6"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Technogym",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/Em0eHe4KWZk/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=Em0eHe4KWZk",
+          "image": "assets/technogym/b8bd9177cd0e2ccdeaea.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "f25e12275fd644501a56ee796178ac41b35f7f1dfe37f46605e6221dfd916eb4",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=Em0eHe4KWZk",
@@ -1886,7 +2198,20 @@
           "originalSha256": "9f461afa31bf602bd3cf800b8731d5714623dbd3d1086784745f03c182438483"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Illinois Campus Rec",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/DHIzHGNaTnM/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=DHIzHGNaTnM",
+          "image": "assets/technogym/c54ef4c9e55db7548dc0.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "ade6e3e3806243d6793236baf4229f3ad928442c539cfd119da3ff8a2798f547",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "name": "Abducción de cadera sentado",
@@ -1915,7 +2240,20 @@
           "originalSha256": "66d59f13901ecbdee957efd991fd3edfea83446c8c158aa4ea3d2c81fb9b0887"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Woodside Health Club",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/NpJN5ls-Rx8/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=NpJN5ls-Rx8",
+          "image": "assets/technogym/6e942d9aa9a637dcfaa3.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "47c985bda72327984392a3e86cf29bdfb549026b5423dc1f2bb51e72a65b7982",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "name": "Abducción de cadera de pie",
@@ -1980,7 +2318,20 @@
           "originalSha256": "9f461afa31bf602bd3cf800b8731d5714623dbd3d1086784745f03c182438483"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Illinois Campus Rec",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/KaEp53Hj-EU/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=KaEp53Hj-EU",
+          "image": "assets/technogym/0723c69ad94dc40063e2.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "68b7ae40810cb0bfeb4f097d7baafc734359933f9fca078cac9a1926ad70d2b4",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=KaEp53Hj-EU",
@@ -2047,7 +2398,20 @@
           "originalSha256": "b3fd11c893e3d36107c600d6209a05a00d880e3a5e54fb1ba5e6383044010614"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "ACUSRWC",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/qWtYjH0enBA/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=qWtYjH0enBA",
+          "image": "assets/technogym/3f9d86411796a021ae3e.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "ef72613f7edf68b3a3d9af69a6ca7073b4b2b9a9c45ce5abab0757d00fd2d3dd",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "name": "Crunch abdominal",
@@ -2100,7 +2464,20 @@
           "originalSha256": "4235025c3138a40f2161f85b6ac83af52953ef9ba5001884fcbc3bed790e78c7"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Charlie Cuthbert",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/GYC04FFti4I/2.jpg",
+          "source": "https://www.youtube.com/watch?v=GYC04FFti4I",
+          "image": "assets/technogym/e7c0e2a88fcd11a2de01.webp",
+          "width": 120,
+          "height": 90,
+          "originalSha256": "db6652189a9a29eb449446f37dc78e09d48c866ab1e485f3abde005a582e6919",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=GYC04FFti4I",
@@ -2140,7 +2517,20 @@
           "originalSha256": "41dcb3b8872f725639caed3f7ab43f497d84db160d2f8c041fe6c47a449bfe2d"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Illinois Campus Rec",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/pM5kij2bvTw/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=pM5kij2bvTw",
+          "image": "assets/technogym/4e8a92c2458e6d8a77a8.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "28ef007813765bbe276daeeacf46cbae2529c545c5662ddac0306a66b269fc6a",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "name": "Rotación de tronco en máquina",
@@ -2203,7 +2593,20 @@
           "originalSha256": "1edcfd6ac9cc964017f63d671931456cfc790d40a69d7b349adab1233829b2d4"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "ACUSRWC",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/kpWSFmQOz10/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=kpWSFmQOz10",
+          "image": "assets/technogym/c31a719a6972c9480fde.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "2e1d0b41badd89ecbb917c3278d2ec8a818e6ea7e59898b2059048f109ca3962",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "name": "Extensión lumbar",
@@ -2232,7 +2635,20 @@
           "originalSha256": "3b97a112c5511a5cd8bf18ed093b7eefb822d9b75f960143e522e8bde49e1340"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Technogym",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/2F5HfjA8xR4/1.jpg",
+          "source": "https://www.youtube.com/watch?v=2F5HfjA8xR4",
+          "image": "assets/technogym/01f69c726cd244bffd54.webp",
+          "width": 120,
+          "height": 90,
+          "originalSha256": "2e0db5c57552104a54efab7414dd7f3ee530691c3f49377b9ba9b3f5fb5f77e5",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=2F5HfjA8xR4",
@@ -2272,14 +2688,28 @@
           "originalSha256": "ef939490088bd7ef90a25d8d2e7861d65a05b10737e3f32aec2db19a4ba542ab"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "HBCFCT",
+          "model": "",
+          "url": "https://www.youtube.com/watch?v=PvwI8tPBVX4&t=36s",
+          "source": "https://www.youtube.com/watch?v=PvwI8tPBVX4&t=36s",
+          "image": "assets/technogym/1024a623c4079e0f1418.webp",
+          "width": 101,
+          "height": 180,
+          "originalSha256": "1024a623c4079e0f14189b958af3b2e1eeccb10a511bac4ecdbe653b9ca9ef56",
+          "kind": "video-still",
+          "crop": true,
+          "frameTimeSeconds": 36
+        }
+      ],
       "youtube": [
         {
           "name": "Extensión de cadera de pie",
           "publisher": "HBCFCT",
-          "url": "https://www.youtube.com/watch?v=PvwI8tPBVX4",
+          "url": "https://www.youtube.com/watch?v=PvwI8tPBVX4&t=36s",
           "official": false,
-          "match": "Demostración conjunta de las cuatro variantes de Multi Hip.",
+          "match": "Demostración Multi Hip en el tramo del movimiento.",
           "httpStatus": 200,
           "title": "Technogym Multi Hip Demo",
           "selected": true
@@ -2313,14 +2743,28 @@
           "originalSha256": "ef939490088bd7ef90a25d8d2e7861d65a05b10737e3f32aec2db19a4ba542ab"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "HBCFCT",
+          "model": "",
+          "url": "https://www.youtube.com/watch?v=PvwI8tPBVX4&t=44s",
+          "source": "https://www.youtube.com/watch?v=PvwI8tPBVX4&t=44s",
+          "image": "assets/technogym/1f6d3bc06753235f3123.webp",
+          "width": 101,
+          "height": 180,
+          "originalSha256": "1f6d3bc06753235f3123b28e925d348a5876b602e7267720ba62a3cc986a767a",
+          "kind": "video-still",
+          "crop": true,
+          "frameTimeSeconds": 44
+        }
+      ],
       "youtube": [
         {
           "name": "Flexión de cadera de pie",
           "publisher": "HBCFCT",
-          "url": "https://www.youtube.com/watch?v=PvwI8tPBVX4",
+          "url": "https://www.youtube.com/watch?v=PvwI8tPBVX4&t=44s",
           "official": false,
-          "match": "Demostración conjunta de las cuatro variantes de Multi Hip.",
+          "match": "Demostración Multi Hip en el tramo del movimiento.",
           "httpStatus": 200,
           "title": "Technogym Multi Hip Demo",
           "selected": true
@@ -2354,14 +2798,28 @@
           "originalSha256": "ef939490088bd7ef90a25d8d2e7861d65a05b10737e3f32aec2db19a4ba542ab"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "HBCFCT",
+          "model": "",
+          "url": "https://www.youtube.com/watch?v=PvwI8tPBVX4&t=75s",
+          "source": "https://www.youtube.com/watch?v=PvwI8tPBVX4&t=75s",
+          "image": "assets/technogym/02a455d16d7c0ba10c9f.webp",
+          "width": 101,
+          "height": 180,
+          "originalSha256": "02a455d16d7c0ba10c9f5f4194e5611ade8914f5460b68ac5659dda90af5f94f",
+          "kind": "video-still",
+          "crop": true,
+          "frameTimeSeconds": 75
+        }
+      ],
       "youtube": [
         {
           "name": "Abducción unilateral en Multi Hip",
           "publisher": "HBCFCT",
-          "url": "https://www.youtube.com/watch?v=PvwI8tPBVX4",
+          "url": "https://www.youtube.com/watch?v=PvwI8tPBVX4&t=75s",
           "official": false,
-          "match": "Demostración conjunta de las cuatro variantes de Multi Hip.",
+          "match": "Demostración Multi Hip en el tramo del movimiento.",
           "httpStatus": 200,
           "title": "Technogym Multi Hip Demo",
           "selected": true
@@ -2395,14 +2853,28 @@
           "originalSha256": "ef939490088bd7ef90a25d8d2e7861d65a05b10737e3f32aec2db19a4ba542ab"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "HBCFCT",
+          "model": "",
+          "url": "https://www.youtube.com/watch?v=PvwI8tPBVX4&t=58s",
+          "source": "https://www.youtube.com/watch?v=PvwI8tPBVX4&t=58s",
+          "image": "assets/technogym/1bbcf37d803a3c33953b.webp",
+          "width": 101,
+          "height": 180,
+          "originalSha256": "1bbcf37d803a3c33953b339e65298ba655bfe774a3a759bfb567d1f52151442b",
+          "kind": "video-still",
+          "crop": true,
+          "frameTimeSeconds": 58
+        }
+      ],
       "youtube": [
         {
           "name": "Aducción unilateral en Multi Hip",
           "publisher": "HBCFCT",
-          "url": "https://www.youtube.com/watch?v=PvwI8tPBVX4",
+          "url": "https://www.youtube.com/watch?v=PvwI8tPBVX4&t=58s",
           "official": false,
-          "match": "Demostración conjunta de las cuatro variantes de Multi Hip.",
+          "match": "Demostración Multi Hip en el tramo del movimiento.",
           "httpStatus": 200,
           "title": "Technogym Multi Hip Demo",
           "selected": true
@@ -2459,7 +2931,21 @@
           "httpStatus": 200
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Nixion Keziah | KangetheFitness",
+          "model": "",
+          "url": "https://www.youtube.com/watch?v=uqjI986tu6M&t=30s",
+          "source": "https://www.youtube.com/watch?v=uqjI986tu6M&t=30s",
+          "image": "assets/technogym/c50f08d5051507c26561.webp",
+          "width": 320,
+          "height": 180,
+          "originalSha256": "c50f08d5051507c26561885ecc3fd04e8a5d7682f494d6cc9e073e003f81936e",
+          "kind": "video-still",
+          "crop": true,
+          "frameTimeSeconds": 30
+        }
+      ],
       "youtube": [
         {
           "name": "Aperturas en polea",
@@ -2512,7 +2998,20 @@
           "originalSha256": "2e70ce087e1a932eb607a923ec0bf328598d16d4873342b5b22792a6e6b2b51e"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "PureGym",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/hhruLxo9yZU/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=hhruLxo9yZU",
+          "image": "assets/technogym/affaa505e6809c7cc35b.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "0efaff50afbc10ce25e84b2fc3f6328fc787c946290d852e5cbf6a8d6d5f97c6",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=hhruLxo9yZU",
@@ -2564,7 +3063,20 @@
           "originalSha256": "2e70ce087e1a932eb607a923ec0bf328598d16d4873342b5b22792a6e6b2b51e"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "OPEX Fitness",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/Dam_6ODpYEE/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=Dam_6ODpYEE",
+          "image": "assets/technogym/6e121692587baa3965c7.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "32c3b52e2ce8959a694b2b7fe120c9d13a2f517cb002631eb6948e90bc8ea65a",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=Dam_6ODpYEE",
@@ -2615,7 +3127,21 @@
           "httpStatus": 200
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Nixion Keziah | KangetheFitness",
+          "model": "",
+          "url": "https://www.youtube.com/watch?v=uqjI986tu6M&t=80s",
+          "source": "https://www.youtube.com/watch?v=uqjI986tu6M&t=80s",
+          "image": "assets/technogym/4b90e57d3f3969572e94.webp",
+          "width": 320,
+          "height": 180,
+          "originalSha256": "4b90e57d3f3969572e94ec4bcd6b94a2f10a7b9e373a1169a355db77ae9b129d",
+          "kind": "video-still",
+          "crop": true,
+          "frameTimeSeconds": 80
+        }
+      ],
       "youtube": [
         {
           "name": "Press de pie",
@@ -2679,7 +3205,20 @@
           "httpStatus": 200
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Fotografía del estudio",
+          "model": "",
+          "url": "https://mdpi-res.com/jfmk/jfmk-11-00006/article_deploy/html/images/jfmk-11-00006-g001-550.jpg",
+          "source": "https://mdpi-res.com/jfmk/jfmk-11-00006/article_deploy/html/images/jfmk-11-00006-g001-550.jpg",
+          "image": "assets/technogym/0fc5f41d72118cfd6e7c.webp",
+          "width": 550,
+          "height": 215,
+          "originalSha256": "4fc309137230ef5236e6cf93606ad8f9c701260060dbc5c4cc3f30aa661de6be",
+          "kind": "study-photo",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "name": "Remo sentado en polea",
@@ -2783,7 +3322,21 @@
           "httpStatus": 200
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Nixion Keziah | KangetheFitness",
+          "model": "",
+          "url": "https://www.youtube.com/watch?v=uqjI986tu6M&t=510s",
+          "source": "https://www.youtube.com/watch?v=uqjI986tu6M&t=510s",
+          "image": "assets/technogym/4e11d9e9ebaa58dbaa71.webp",
+          "width": 320,
+          "height": 180,
+          "originalSha256": "4e11d9e9ebaa58dbaa71c2e2f30e6d620d6837f4fafd901288de4d1231525a07",
+          "kind": "video-still",
+          "crop": true,
+          "frameTimeSeconds": 510
+        }
+      ],
       "youtube": [
         {
           "name": "Face pull",
@@ -2835,7 +3388,21 @@
           "httpStatus": 200
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Nixion Keziah | KangetheFitness",
+          "model": "",
+          "url": "https://www.youtube.com/watch?v=uqjI986tu6M&t=560s",
+          "source": "https://www.youtube.com/watch?v=uqjI986tu6M&t=560s",
+          "image": "assets/technogym/da22f0b587a6e668cd7d.webp",
+          "width": 320,
+          "height": 180,
+          "originalSha256": "da22f0b587a6e668cd7d4b640cfff7a83970fd6ca4623365c9fdd780f190e58c",
+          "kind": "video-still",
+          "crop": true,
+          "frameTimeSeconds": 560
+        }
+      ],
       "youtube": [
         {
           "name": "Elevación lateral",
@@ -2990,7 +3557,20 @@
           "originalSha256": "a086f4050b3f3598ea7595ba04e0739ecdb8e80e9c370e2ea3691a015e214726"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Fotografía del estudio · Panel de agarre neutro",
+          "model": "",
+          "url": "https://mdpi-res.com/sports/sports-11-00064/article_deploy/html/images/sports-11-00064-g002-550.jpg",
+          "source": "https://mdpi-res.com/sports/sports-11-00064/article_deploy/html/images/sports-11-00064-g002-550.jpg",
+          "image": "assets/technogym/6a91755f012da58cf02c.webp",
+          "width": 183,
+          "height": 165,
+          "originalSha256": "fe4f693df17cf916ad1fb1655a9a760db390464f6fdfc59c783f5f009d0f1ce1",
+          "kind": "study-photo",
+          "crop": true
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=aRtiBrdMhGw",
@@ -3041,7 +3621,21 @@
           "httpStatus": 200
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Nixion Keziah | KangetheFitness",
+          "model": "",
+          "url": "https://www.youtube.com/watch?v=uqjI986tu6M&t=595s",
+          "source": "https://www.youtube.com/watch?v=uqjI986tu6M&t=595s",
+          "image": "assets/technogym/f95e8ac10138dc3df863.webp",
+          "width": 320,
+          "height": 180,
+          "originalSha256": "f95e8ac10138dc3df863bf654805c66ae4236c144ecdb749d7773704fc0f814c",
+          "kind": "video-still",
+          "crop": true,
+          "frameTimeSeconds": 595
+        }
+      ],
       "youtube": [
         {
           "name": "Extensión de tríceps en polea",
@@ -3134,7 +3728,20 @@
           "originalSha256": "a086f4050b3f3598ea7595ba04e0739ecdb8e80e9c370e2ea3691a015e214726"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Musqle",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/CJSe8MNkf1A/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=CJSe8MNkf1A",
+          "image": "assets/technogym/c28c4e6d908bf24f35f7.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "41581a0f30457d277d78a7f583fab068909266a90e0daca286c309be20f4e42c",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=CJSe8MNkf1A",
@@ -3214,7 +3821,20 @@
           "originalSha256": "a086f4050b3f3598ea7595ba04e0739ecdb8e80e9c370e2ea3691a015e214726"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "PureGym",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/SqO-VUEak2M/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=SqO-VUEak2M",
+          "image": "assets/technogym/9fa223de804eca8cf924.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "ddb6176d7a20ceb91b7c68ebc859618150f142306385d6634752617daa898f1b",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=SqO-VUEak2M",
@@ -3254,7 +3874,20 @@
           "originalSha256": "a086f4050b3f3598ea7595ba04e0739ecdb8e80e9c370e2ea3691a015e214726"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Jayd Harrison | Personal Trainer",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/R2PH_SJ9c60/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=R2PH_SJ9c60",
+          "image": "assets/technogym/899dfa240ece860d1fbd.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "ce512d327a780b45db1a12ccb22036cab8d30c45aa1d8bbd05565c2582001ab8",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=R2PH_SJ9c60",
@@ -3294,7 +3927,20 @@
           "originalSha256": "a086f4050b3f3598ea7595ba04e0739ecdb8e80e9c370e2ea3691a015e214726"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Guide for Sports, Fitness & Athletics",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/mh9RkbFSYXw/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=mh9RkbFSYXw",
+          "image": "assets/technogym/638aca89a34f18875810.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "dd78d4092154cd85fe1f8e4a421ffef5ead93a34176c9612f0993fbe09e3a2ed",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=mh9RkbFSYXw",
@@ -3334,7 +3980,20 @@
           "originalSha256": "a086f4050b3f3598ea7595ba04e0739ecdb8e80e9c370e2ea3691a015e214726"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Live Lean TV Daily Exercises",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/fbF4_pn_0xc/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=fbF4_pn_0xc",
+          "image": "assets/technogym/9eea49fbd50b6b046592.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "5d587b206f1151608afa76782d6e67cce81c201b53428fa8164ca2767bab9573",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=fbF4_pn_0xc",
@@ -3385,7 +4044,21 @@
           "httpStatus": 200
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Nixion Keziah | KangetheFitness",
+          "model": "",
+          "url": "https://www.youtube.com/watch?v=uqjI986tu6M&t=110s",
+          "source": "https://www.youtube.com/watch?v=uqjI986tu6M&t=110s",
+          "image": "assets/technogym/3026c00f880e20aad129.webp",
+          "width": 320,
+          "height": 180,
+          "originalSha256": "3026c00f880e20aad129cf3ae1ec385709cb5f5a67abc4a0d2af6eb605f7353d",
+          "kind": "video-still",
+          "crop": true,
+          "frameTimeSeconds": 110
+        }
+      ],
       "youtube": [
         {
           "name": "Sentadilla",
@@ -3437,7 +4110,21 @@
           "httpStatus": 200
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Nixion Keziah | KangetheFitness",
+          "model": "",
+          "url": "https://www.youtube.com/watch?v=uqjI986tu6M&t=145s",
+          "source": "https://www.youtube.com/watch?v=uqjI986tu6M&t=145s",
+          "image": "assets/technogym/68de755f1dc7ac6a79e5.webp",
+          "width": 320,
+          "height": 180,
+          "originalSha256": "68de755f1dc7ac6a79e555296440728b31cac8059cb592d5dd0b4b749c1c47a0",
+          "kind": "video-still",
+          "crop": true,
+          "frameTimeSeconds": 145
+        }
+      ],
       "youtube": [
         {
           "name": "Zancadas",
@@ -3541,7 +4228,21 @@
           "httpStatus": 200
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Nixion Keziah | KangetheFitness",
+          "model": "",
+          "url": "https://www.youtube.com/watch?v=uqjI986tu6M&t=670s",
+          "source": "https://www.youtube.com/watch?v=uqjI986tu6M&t=670s",
+          "image": "assets/technogym/514df05add203ec22042.webp",
+          "width": 320,
+          "height": 180,
+          "originalSha256": "514df05add203ec2204262f0566351933a43fe52f12b7b63a18f6a60c14e1ddd",
+          "kind": "video-still",
+          "crop": true,
+          "frameTimeSeconds": 670
+        }
+      ],
       "youtube": [
         {
           "name": "Corte de leña en polea",
@@ -3582,7 +4283,20 @@
           "originalSha256": "a086f4050b3f3598ea7595ba04e0739ecdb8e80e9c370e2ea3691a015e214726"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Fotografía del estudio",
+          "model": "",
+          "url": "https://mdpi-res.com/jfmk/jfmk-11-00232/article_deploy/html/images/jfmk-11-00232-g005-550.jpg",
+          "source": "https://mdpi-res.com/jfmk/jfmk-11-00232/article_deploy/html/images/jfmk-11-00232-g005-550.jpg",
+          "image": "assets/technogym/9b2f35f72a37e8b4d9c7.webp",
+          "width": 550,
+          "height": 683,
+          "originalSha256": "828e5182a704d7d0ab286a54e4c4e4c0c099049d6b16eb4c0e8793a46422e0d4",
+          "kind": "study-photo",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=WLhTS3TXdPw",
@@ -3610,7 +4324,20 @@
           "originalSha256": "a018ca841203acfc71614a6f945da59776dbd9abd4e1226abadd2122934a864c"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "L'Arène Fitness Rouen ",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/hIfD-sjklk0/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=hIfD-sjklk0",
+          "image": "assets/technogym/278842209ecb867b16f4.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "60e16b342778a2d52640786d43249b4a98a65573945ed4d4563a25780d6ea85a",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=hIfD-sjklk0",
@@ -3666,7 +4393,20 @@
           "originalSha256": "33bc9c59ae23ab163b0e24a8714f810ca8ea2f571f3f84582fe027081416116f"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "THEA.",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/05IYDBSt3fg/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=05IYDBSt3fg",
+          "image": "assets/technogym/029ed676fb60798019f4.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "e34894e118d67cf6a87a480ff299e00271a7718aaee70e13cadb9ada411c9957",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=05IYDBSt3fg",
@@ -3694,7 +4434,20 @@
           "originalSha256": "70293477794be1b5fa0a07eddfc8fa9bde2b0be9206ca52e7665a12d58a2a5d0"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Fotografía del estudio · Panel A",
+          "model": "",
+          "url": "https://www.jssm.org/volume20/iss1/images/jssm-20-56-g001.jpg",
+          "source": "https://www.jssm.org/volume20/iss1/images/jssm-20-56-g001.jpg",
+          "image": "assets/technogym/922635c80346f1cab00d.webp",
+          "width": 186,
+          "height": 154,
+          "originalSha256": "63c75f954a9a3a1059460eeb79b915088854bf733e2dd17faaa6c415d49e6ca0",
+          "kind": "study-photo",
+          "crop": true
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=ixOwFq_8dtk",
@@ -3721,7 +4474,20 @@
           "httpStatus": 200
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Pure Strength Seated Calf · MG46",
+          "model": "",
+          "url": "https://img.archiexpo.com/pt/images_ae/photo-g/5169-20960773.jpg",
+          "source": "https://www.archiexpo.com/pt/prod/technogym/product-5169-2358742.html",
+          "image": "assets/technogym/b8d6e86be55dfcd853bd.webp",
+          "width": 667,
+          "height": 667,
+          "originalSha256": "df42421d59a1b3aa098ec5f8dd155583fa66a18f2d743cc338540123c4599ef2",
+          "kind": "exercise-photo",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=paSkfNotQis",
@@ -3848,7 +4614,20 @@
           "httpStatus": 200
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Travis Tarrant",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/xmbDumiVYQo/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=xmbDumiVYQo",
+          "image": "assets/technogym/b31ea6026e73c739cee5.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "96f32e05d8f4fb689dc717f9acc090005709422ae7ece290044798622e8fc7c8",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=xmbDumiVYQo",
@@ -3875,7 +4654,20 @@
           "httpStatus": 200
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "The Arena Club",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/Gx6QKLcgp10/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=Gx6QKLcgp10",
+          "image": "assets/technogym/6e3be4fb98e28af4aed3.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "0ed9be1b5b8979e882c219d7a7ba645705620df2ebef6ae9816263959d020e54",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=Gx6QKLcgp10",
@@ -3902,7 +4694,20 @@
           "httpStatus": 200
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Hyndburn Leisure Centre",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/ikNIWw58Ds8/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=ikNIWw58Ds8",
+          "image": "assets/technogym/cd54c77674df66f2d73f.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "8eadf362a366e6d4cccaf0bd72cf6d791f11f8ff0b8acf8ff9ca9ada21469997",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=ikNIWw58Ds8",
@@ -3929,7 +4734,20 @@
           "httpStatus": 200
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "The Wellness Institute",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/ptirf120m2I/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=ptirf120m2I",
+          "image": "assets/technogym/364bb4bed364ac78c465.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "1766cbeb8cfd1d22201a57af93e272100d545a0eefef5420bcdcf80e2858a24c",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=ptirf120m2I",
@@ -3956,7 +4774,20 @@
           "httpStatus": 200
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Technogym",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/890MLfPiQJg/3.jpg",
+          "source": "https://www.youtube.com/watch?v=890MLfPiQJg",
+          "image": "assets/technogym/7e1ecbde41d6fcc8a567.webp",
+          "width": 120,
+          "height": 90,
+          "originalSha256": "dc17c199101e00c5cc74480874159e18af3f1415b6a83706f8fb9c21d336671b",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=890MLfPiQJg",
@@ -3983,7 +4814,20 @@
           "httpStatus": 200
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Technogym",
+          "model": "",
+          "url": "https://i.ytimg.com/vi/YHIBfg9mPo4/hqdefault.jpg",
+          "source": "https://www.youtube.com/watch?v=YHIBfg9mPo4",
+          "image": "assets/technogym/36e65f9ed08da376edb5.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "9810ae393a12a8fb6a1d3de226b88f796f5db32bab407a984892d6016a78da11",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=YHIBfg9mPo4",
@@ -4010,7 +4854,21 @@
           "httpStatus": 200
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Nixion Keziah | KangetheFitness",
+          "model": "",
+          "url": "https://www.youtube.com/watch?v=uqjI986tu6M&t=555s",
+          "source": "https://www.youtube.com/watch?v=uqjI986tu6M&t=555s",
+          "image": "assets/technogym/3615d1058e4086bca89f.webp",
+          "width": 320,
+          "height": 180,
+          "originalSha256": "3615d1058e4086bca89f821fa0ac647efb6956d069433e4b7750c908ddb16423",
+          "kind": "video-still",
+          "crop": true,
+          "frameTimeSeconds": 555
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=uqjI986tu6M&t=556s",
@@ -4064,7 +4922,21 @@
           "httpStatus": 200
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Nixion Keziah | KangetheFitness",
+          "model": "",
+          "url": "https://www.youtube.com/watch?v=uqjI986tu6M&t=135s",
+          "source": "https://www.youtube.com/watch?v=uqjI986tu6M&t=135s",
+          "image": "assets/technogym/70d59b4e0dd787280100.webp",
+          "width": 320,
+          "height": 180,
+          "originalSha256": "70d59b4e0dd78728010082e9dea2ee48196e23a402909e51a12bfae47d670fd0",
+          "kind": "video-still",
+          "crop": true,
+          "frameTimeSeconds": 135
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=uqjI986tu6M&t=133s",

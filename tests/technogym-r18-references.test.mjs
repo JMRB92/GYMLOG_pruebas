@@ -21,7 +21,7 @@ test('Las 85 fichas, incluidas las 72 históricas, conservan un ID único',()=>{
 
 test('Cada ficha tiene foto auténtica de equipo, y distingue ejecución cuando hay evidencia',()=>{
   const sw=read('sw.js').toString();
-  const origins=new Set(['webapi-prod.technogym.com','cdnmedia.mywellness.com','cmsmedia.mywellness.com']);
+  const origins=new Set(['webapi-prod.technogym.com','cdnmedia.mywellness.com','cmsmedia.mywellness.com','i.ytimg.com','mdpi-res.com','www.jssm.org','www.frontiersin.org','cdn.ncbi.nlm.nih.gov','img.archiexpo.com','www.youtube.com']);
   assert.deepEqual(globalThis.GymTechnogym,JSON.parse(read('data/technogym-final.json')));
   let execution=0;
   for(const row of catalog.pilot){
@@ -29,6 +29,7 @@ test('Cada ficha tiene foto auténtica de equipo, y distingue ejecución cuando 
     assert.ok(refs.equipment.some(media=>media.image),row.id);
     if(refs.execution.some(media=>media.image))execution++;
     const cover=catalog.visual(row);
+    if(cover.kind==='execution')assert.equal(cover.image,refs.execution.find(media=>media.image).image);
     assert.equal(cover.kind,refs.execution.some(media=>media.image)?'execution':'equipment');
     assert.match(cover.image,/^assets\/technogym\/[a-f0-9]{20}\.webp$/);
     for(const media of [...refs.equipment,...refs.execution]){
@@ -40,7 +41,7 @@ test('Cada ficha tiene foto auténtica de equipo, y distingue ejecución cuando 
       assert.ok(sw.includes('./'+media.image),media.image);
     }
   }
-  assert.equal(execution,4);
+  assert.equal(execution,70);
   assert.ok(catalog.search(catalog.pilot.find(x=>x.id==='technogym-chest-press'),'MK70EH'));
 });
 

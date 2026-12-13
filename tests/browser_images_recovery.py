@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 URL=os.environ.get('GYMLOG_TEST_URL','http://127.0.0.1:8765/')
 with sync_playwright() as pw:
     browser=pw.chromium.launch(headless=True)
-    ctx=browser.new_context(viewport={'width':390,'height':844})
+    ctx=browser.new_context(viewport={'width':390,'height':844},service_workers='block')
     page=ctx.new_page()
     page.goto(URL,wait_until='domcontentloaded')
     page.wait_for_selector('#nav [data-page="library"]',timeout=30000)
@@ -14,13 +14,19 @@ with sync_playwright() as pw:
     tg=[r for r in data if r['id'].startswith('technogym-')]
     assert len(tamadu)==329 and len(tg)==85
     urls=page.evaluate("""rows=>[...new Set(rows.flatMap(r=>[r.image,r.end]).filter(Boolean).concat(Object.values(GymTechnogym.references).flatMap(r=>[...r.execution,...r.equipment].map(m=>m.image).filter(Boolean))))]""",data)
+    print(f"Decodificando {len(urls)} imágenes en Chromium (sin caché PWA)",flush=True)
     result=page.evaluate("""async urls=>{
       const results=[];let cursor=0;
-      await Promise.all(Array.from({length:12},async()=>{while(cursor<urls.length){
+      const workers=Promise.all(Array.from({length:12},async()=>{while(cursor<urls.length){
         const url=urls[cursor++];const img=new Image();img.referrerPolicy='no-referrer';
         let error='';try{img.src=url;await Promise.race([img.decode(),new Promise((_,reject)=>setTimeout(()=>reject(Error('timeout')),12000))]);if(!img.naturalWidth)throw Error('empty image')}catch(e){error=String(e)}
         results.push({url,width:img.naturalWidth,height:img.naturalHeight,error});
-      }}));return results;
+      }}));
+      let deadline;
+      try {
+        await Promise.race([workers,new Promise((_,reject)=>{deadline=setTimeout(()=>reject(Error(`Decodificación incompleta: ${results.length}/${urls.length}`)),180000)})]);
+        return results;
+      } finally {clearTimeout(deadline);}
     }""",urls)
     failed=[x for x in result if x['error']]
     print(json.dumps({'total':len(result),'decoded':len(result)-len(failed),'failed':failed},ensure_ascii=False),flush=True)
@@ -36,6 +42,8 @@ with sync_playwright() as pw:
         assert detail.evaluate("async i=>{await i.decode();return i.naturalWidth>0&&!i.src.includes('sin-imagen')}"),row['id']
         page.locator('#exerciseDetailClose').click()
     assert not failed, f'{len(failed)} imágenes no decodificadas'
+    ctx.close()
+    print('Iniciando recuperación PWA con un perfil histórico aislado',flush=True)
     # A separate old-profile migration, with historical IDs and a resumed session.
     old={'version':1,'library':[{'id':'legacy-personal','name':'Mi ejercicio histórico','group':'Aductores','isCustom':True,'referenceExerciseId':'excel-223'}],
          'routines':[{'id':'legacy-r','name':'Rutina histórica','isTemplate':False,'active':True,'days':[{'id':'legacy-d','name':'Día histórico','exercises':[{'id':'legacy-slot','exerciseId':'legacy-personal','name':'Mi ejercicio histórico','sets':1,'reps':'12','rest':120}]}]}],
@@ -52,7 +60,7 @@ with sync_playwright() as pw:
     p.locator('[data-session-exercise="legacy-slot"] .exercise-thumb-btn').click()
     assert p.locator('#exerciseDetailImage').evaluate("async i=>{await i.decode();return i.naturalWidth>0}")
     p.locator('#exerciseDetailClose').click()
-    p.evaluate("navigator.serviceWorker.ready")
+    p.wait_for_function("() => navigator.serviceWorker.controller?.state === 'activated'",timeout=60000)
     p.reload()
     p.wait_for_selector('#quickResume:visible',timeout=30000)
     # Aceptar no guarda la preferencia: el aviso reaparece después de recargar.
@@ -63,6 +71,7 @@ with sync_playwright() as pw:
     assert p.locator('[data-session-exercise="legacy-slot"] .exercise-inline-image').evaluate("async i=>{await i.decode();return i.naturalWidth>0}")
     print('Perfil histórico migrado: miniatura, detalle y recuperación de entrenamiento tras recarga PWA OK',flush=True)
     legacy.close()
+    print('Iniciando 27 comprobaciones de imágenes históricas',flush=True)
     # Independent legacy fixtures: exercise IDs and expected media models are fixed,
     # not derived from the application's historical equivalence table.
     equivalents=[('excel-223','technogym-seated-adductor'),('excel-203','technogym-leg-extension'),

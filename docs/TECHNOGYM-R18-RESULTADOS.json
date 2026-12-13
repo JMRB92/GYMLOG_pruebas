@@ -1,0 +1,26 @@
+{
+  "apk_images": 488,
+  "unique_exact": 487,
+  "duplicates": 1,
+  "formats": {
+    "JPEG": 81,
+    "PNG": 407
+  },
+  "jpg_samples": 28,
+  "catalog_cards": 72,
+  "equipment_refs": 145,
+  "equipment_cards": 71,
+  "equipment_urls": 88,
+  "execution_cards": 2,
+  "youtube_refs": 51,
+  "youtube_cards": 45,
+  "official_youtube": 4,
+  "catalog_total": 401,
+  "equipment_urls_http_200": 88,
+  "execution_urls_http_200": 2,
+  "execution_images_visible": 0,
+  "equipment_images_visible": 0,
+  "verified_individual_video_buttons": 27,
+  "multiexercise_video_cards_pending_review": 18,
+  "retained_unlicensed_local_photos": 0
+}

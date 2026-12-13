@@ -1,4 +1,4 @@
-"""Chromium: catalog, local diagrams, filters, existing data and PWA media."""
+"""Chromium: catalog, local photo, filters, existing data and PWA media."""
 import os,json,pathlib
 from playwright.sync_api import sync_playwright,expect
 URL=os.environ.get('GYMLOG_TEST_URL','http://127.0.0.1:8765/')
@@ -6,7 +6,7 @@ root=pathlib.Path(__file__).resolve().parents[1]
 report=json.loads((root/'data/technogym-r15.json').read_text())
 rows=report['new']+report['prior_15_with_local_schematics']
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(headless=True,executable_path=os.environ.get('GYMLOG_CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox'])
+    browser=pw.chromium.launch(headless=True,executable_path=os.environ.get('GYMLOG_CHROMIUM_PATH'),args=['--no-sandbox'])
     ctx=browser.new_context(viewport={'width':390,'height':844},service_workers='block')
     ctx.route('https://tamadu.app/**',lambda r:r.abort())
     fixture={'library':[],'routines':[{'id':'personal-r15','name':'Personal','active':True,'isTemplate':False,'days':[{'id':'d1','name':'Día','exercises':[]}]}],'sessions':[{'id':'history-r15','status':'completed','completedAt':'2026-10-15T17:30:00Z','routineNameSnapshot':'Personal','dayNameSnapshot':'Día','exercises':[{'id':'e1','exerciseId':'tamadu-129','exerciseNameSnapshot':'Press','sets':[{'weight':60,'reps':10,'completed':True}]}]}],'activeSession':None,'settings':{'unit':'kg','backupReminder':{'mode':'never','until':0}}}
@@ -26,16 +26,17 @@ with sync_playwright() as pw:
         page.locator(f'button.exercise-open[data-exercise-id="{id}"]').click()
         modal=page.locator('#exerciseDetailBackdrop');expect(modal).to_be_visible();img=page.locator('#exerciseDetailImage')
         if row:
-            expect(modal).to_contain_text('Esquema técnico original');expect(modal).to_contain_text(row['modelCode']);expect(img).to_have_attribute('src',row['localImage'])
+            expect(modal).to_contain_text('Referencias de Technogym');expect(modal).to_contain_text(row['modelCode']);expect(img).to_have_count(0)
             if row['illustrationSourceId'].startswith('tamadu-'):expect(modal).to_contain_text('CC BY-SA 4.0')
             if not row['specificReferenceDocumented']:expect(modal).to_contain_text('Evidencia específica pendiente')
-        else:expect(img).to_have_attribute('src','assets/exercises/technogym-mg46.webp')
-        img.evaluate('(n)=>n.decode()');assert img.evaluate('(n)=>n.naturalWidth>0')
+        else:
+            expect(img).to_have_count(0)
+            expect(modal.get_by_role('link',name='Ficha oficial Technogym')).to_have_attribute('href','https://www.technogym.com/es-ES/product/pure-strength-seated-calf_MG46.html')
         page.locator('#exerciseDetailClose').click()
     page.locator('#libSearch').fill('');page.locator('#libEquipment').select_option('Polea');count=sum('Polea' in r['equipment'].split(' / ') for r in rows);expect(page.get_by_text(f'{count} ejercicios · 1–{min(24,count)} de {count}',exact=True)).to_be_visible()
     page.locator('#libEquipment').select_option('Todos');page.locator('#libGroup').select_option('Pectorales');count=sum(r['group']=='Pectorales' for r in rows);expect(page.locator('.gl-library-card')).to_have_count(count)
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
     data=page.evaluate("""() => new Promise((resolve,reject)=>{const req=indexedDB.open('gymlog-v3-test-db',1);req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result;const tx=db.transaction('records','readonly');const read=tx.objectStore('records').get('current');tx.oncomplete=()=>{db.close();resolve(JSON.parse(read.result.raw))}}})""")
     assert any(r['id']=='personal-r15' for r in data['routines']);assert next(s for s in data['sessions'] if s['id']=='history-r15')['exercises'][0]['sets'][0]['weight']==60;assert not errors,errors
-    print('Chromium R15: 72 fichas, 3 páginas, filtros, carga SVG local, procedencia, historial y diseño móvil: OK.')
+    print('Chromium R15: 72 fichas, 3 páginas, filtros, ficha oficial MG46, procedencia, historial y diseño móvil: OK.')
     browser.close()

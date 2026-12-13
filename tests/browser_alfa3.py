@@ -37,7 +37,7 @@ with sync_playwright() as p:
         expect(page.locator('#nav [data-page="'+destination+'"]')).to_have_attribute("aria-current","page")
     page.locator('header [data-go="more"]').click();page.locator('[data-go="calculators"]').click()
     expect(page.locator('#main')).to_contain_text("Calculadoras")
-    # Alfa 13: tres calculadoras heredadas, tres fórmulas y cambio de unidades.
+    # Calculadoras heredadas y fórmulas en kg y cm.
     page.locator('#calcWeight').fill('80');page.locator('#calcHeight').fill('200');page.locator('#calcAge').fill('40')
     page.locator('#calcActivity').select_option('1.55')
     expect(page.locator('.calc-number')).to_have_text('2875 kcal/día')
@@ -51,7 +51,9 @@ with sync_playwright() as p:
     expect(page.locator('.calc-number')).to_have_text('20,0')
     page.locator('#calcAge').fill('15')
     expect(page.locator('#calcResult')).to_contain_text('percentiles')
-    page.locator('#calcAge').fill('40');page.locator('#calcUnit').select_option('imperial')
+    page.locator('#calcAge').fill('40')
+    expect(page.locator('#calcUnit')).to_have_count(0)
+    expect(page.get_by_role('spinbutton',name='Peso (kg)',exact=True)).to_be_visible()
     expect(page.locator('.calc-number')).to_have_text('20,0')
     expect(page.locator('#calculatorPicker option')).to_have_count(20)
     for index in range(17):
@@ -107,9 +109,9 @@ with sync_playwright() as p:
     page.locator('[data-action="lib-reset"]').first.click()
     page.get_by_role('button',name='Solo Technogym').click()
     expect(page.get_by_role('button',name='Solo Technogym')).to_have_attribute('aria-pressed','true')
-    expect(page.locator('.gl-library-card')).to_have_count(1)
+    expect(page.get_by_text('72 ejercicios · 1–24 de 72',exact=True)).to_be_visible()
     page.get_by_label('Material',exact=True).select_option('Polea')
-    expect(page.locator('.gl-library-card')).to_have_count(0)
+    expect(page.locator('.gl-library-card')).not_to_have_count(0)
     page.locator('[data-action="lib-reset"]').first.click()
     source=json.loads(Path('data/tamadu/exercises.json').read_text(encoding='utf-8'))['exercises']
     expected_ids={'tamadu-'+str(x['id']) for x in source}
@@ -121,8 +123,8 @@ with sync_playwright() as p:
     expect(card).to_have_count(1)
     card.locator('.exercise-open').click()
     photo=page.locator('#exerciseDetailImage')
-    expect(photo).to_have_attribute('src','assets/exercises/technogym-mg46.webp')
-    assert photo.evaluate('async img=>{await img.decode();return img.naturalWidth>0}')
+    expect(photo).to_have_count(0)
+    expect(page.get_by_role('link',name='Ficha oficial Technogym')).to_have_attribute('href','https://www.technogym.com/es-ES/product/pure-strength-seated-calf_MG46.html')
     expect(page.locator('#exerciseDetailBackdrop')).to_contain_text('Máquina / Discos')
     expect(page.locator('#exerciseDetailBackdrop')).to_contain_text('Errores frecuentes')
     page.locator('#exerciseDetailClose').click()
@@ -335,7 +337,8 @@ with sync_playwright() as p:
     goal_fixture=json.loads(json.dumps(FIXTURE))
     goal_fixture['sessions'][0]['weightUnit']='kg'
     ctx.add_init_script("if(localStorage.getItem('gymlog_pruebas_db')===null)localStorage.setItem('gymlog_pruebas_db',"+json.dumps(json.dumps(goal_fixture))+");")
-    p10=ctx.new_page();accept10=lambda d:d.accept();p10.on("dialog",accept10);p10.goto(BASE);ready(p10)
+    p10=ctx.new_page();accept10=lambda d:d.accept();p10.on("dialog",accept10)
+    boot_errors=[];p10.on("pageerror",lambda e: boot_errors.append(str(e)));p10.goto(BASE);ready(p10)
     p10.locator('#nav [data-page="progress"]').click();p10.locator('[data-go="body"]').click()
     open_disclosures(p10,p10.locator('#body-weight'));p10.locator('#body-weight').fill('82');open_disclosures(p10,p10.locator('#body-waist'));p10.locator('#body-waist').fill('90')
     p10.locator('[data-action="body-add"]').click();settled(p10)
@@ -440,7 +443,12 @@ with sync_playwright() as p:
     p10.locator('[data-action="performance-goal-save"]').click();settled(p10)
     expect(p10.locator('#main')).to_contain_text('Objetivo alcanzado')
     assert state(p10)['settings']['performanceGoal']['weight']==50
-    p10.reload();ready(p10)
+    p10.reload()
+    try:
+        ready(p10)
+    except Exception:
+        print('Errores de arranque:', boot_errors, flush=True)
+        raise
     p10.locator('#nav [data-page="progress"]').click();p10.locator('[data-go="goals"]').click()
     expect(p10.locator('#main')).to_contain_text('Objetivo alcanzado')
     assert state(p10)['settings']['weeklyGoal']==4

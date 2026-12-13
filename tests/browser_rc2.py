@@ -188,12 +188,15 @@ with sync_playwright() as playwright:
     expect(resumed.get_by_label('Repeticiones serie 1')).to_have_attribute('inputmode','numeric')
     expect(resumed.locator('.sethead')).to_contain_text('Peso (lb)')
     expect(resumed.locator('.gl-sticky-exercise')).to_have_css('position','sticky')
+    resumed_errors = []
+    resumed.on('pageerror', lambda error: resumed_errors.append(str(error)))
     resumed.locator('.gl-sticky-exercise-name').click()
+    assert not resumed_errors, resumed_errors
     resumed.get_by_text('Vincular con ejercicio del catálogo', exact=True).click()
     resumed.get_by_role('button', name='Solo Technogym').click()
-    expect(resumed.locator('#linkExerciseResults button')).to_have_count(1)
+    expect(resumed.locator('#linkExerciseStatus')).to_have_text('24 de 72 ejercicios')
     resumed.get_by_label('Material', exact=True).select_option('Polea')
-    expect(resumed.locator('#linkExerciseResults button')).to_have_count(0)
+    expect(resumed.locator('#linkExerciseResults button')).not_to_have_count(0)
     resumed.get_by_label('Material', exact=True).select_option('')
     resumed.get_by_role('button', name='Solo Technogym').click()
     resumed.get_by_label('Grupo muscular', exact=True).select_option('Pectorales')
@@ -209,7 +212,10 @@ with sync_playwright() as playwright:
     ready(resumed)
     resumed.locator('#quickResume').click()
     expect(resumed.get_by_label('Peso serie 1')).to_have_value('135')
+    resumed_errors = []
+    resumed.on('pageerror', lambda error: resumed_errors.append(str(error)))
     resumed.locator('.gl-sticky-exercise-name').click()
+    assert not resumed_errors, resumed_errors
     resumed.get_by_text('Cambiar vinculación', exact=True).click()
     expect(resumed.locator('#exerciseDetailBackdrop')).to_contain_text('Vinculado a: ' + reference_name)
     exercise_id = resumed.evaluate("""() => new Promise(resolve => {

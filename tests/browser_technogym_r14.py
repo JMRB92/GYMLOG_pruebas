@@ -3,7 +3,7 @@ import os,json
 from playwright.sync_api import sync_playwright,expect
 URL=os.environ.get('GYMLOG_TEST_URL','http://127.0.0.1:8765/')
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(headless=True,executable_path=os.environ.get('GYMLOG_CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox'])
+    browser=pw.chromium.launch(headless=True,executable_path=os.environ.get('GYMLOG_CHROMIUM_PATH'),args=['--no-sandbox'])
     ctx=browser.new_context(viewport={'width':390,'height':844},service_workers='block')
     # Deliberately simulate external network failure; no claims of external media playback.
     ctx.route('https://tamadu.app/**',lambda r:r.abort())
@@ -13,7 +13,7 @@ with sync_playwright() as pw:
     if page.locator('#privacyAccept').count():page.locator('#privacyAccept').click()
     page.locator('#nav [data-page="library"]').click();page.locator('#libTechnogym').click();expect(page.get_by_text('72 ejercicios · 1–24 de 72',exact=True)).to_be_visible()
     page.locator('#libSearch').fill('MNFP');expect(page.locator('.gl-library-card')).to_have_count(1)
-    page.locator('button.exercise-open[data-exercise-id="technogym-chest-press"]').click();expect(page.locator('#exerciseDetailBackdrop')).to_be_visible();expect(page.locator('#exerciseDetailBackdrop')).to_contain_text('Esquema técnico original');expect(page.locator('#exerciseDetailBackdrop')).to_contain_text('MNFP');expect(page.locator('#exerciseDetailBackdrop')).to_contain_text('CC BY-SA 4.0');expect(page.locator('#exerciseDetailImage')).to_have_attribute('src','assets/exercises/technogym-chest-press-inicio.svg');page.locator('#exerciseDetailClose').click()
+    page.locator('button.exercise-open[data-exercise-id="technogym-chest-press"]').click();expect(page.locator('#exerciseDetailBackdrop')).to_be_visible();expect(page.locator('#exerciseDetailBackdrop')).to_contain_text('Referencias de Technogym');expect(page.locator('#exerciseDetailBackdrop')).to_contain_text('MNFP');expect(page.locator('#exerciseDetailBackdrop')).to_contain_text('CC BY-SA 4.0');expect(page.locator('#exerciseDetailImage')).to_have_count(0);page.get_by_text('Referencias de Technogym',exact=True).click();expect(page.get_by_role('link',name='Imagen de la máquina · Chest Press · MNFP')).to_be_visible();expect(page.get_by_role('link',name='Imagen de ejecución · Chest Press Artis · MK70EH')).to_be_visible();expect(page.get_by_role('link',name='Ver ejecución en YouTube')).to_have_attribute('href','https://www.youtube.com/watch?v=EzjXwcOaX84');expect(page.locator('#exerciseDetailBackdrop iframe, #exerciseDetailBackdrop video')).to_have_count(0);page.locator('#exerciseDetailClose').click()
     page.locator('#libSearch').fill('');page.locator('#libEquipment').select_option('Polea');expect(page.locator('.gl-library-card')).not_to_have_count(0)
     page.locator('#libEquipment').select_option('Todos');page.locator('#libGroup').select_option('Pectorales');expect(page.locator('.gl-library-card')).not_to_have_count(0)
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')

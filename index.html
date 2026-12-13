@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffcc00"><meta name="description" content="GYM LOG: registra tus entrenamientos, rutinas, series, cargas y progreso de forma local."><link rel="manifest" href="manifest.webmanifest?v=review"><link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GYM LOG"><title>GYM LOG 3.0 · Pruebas</title>
-<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/ui.css?v=v3-navfix"></head>
+<link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/ui.css?v=v3-final"></head>
 <body><div class="app">
 <header class="top"><div class="brandlockup"><img class="brand-logo" src="gym-log-logo.png" alt="Logotipo GYM LOG"><div class="brandtext"><div class="brand">GYM <span>LOG</span></div></div></div><div class="row top-actions"><button class="ghost small" data-go="more">Más</button><button class="ghost small" data-go="settings" aria-label="Ajustes">⚙ Ajustes</button><button id="quickResume" class="secondary hidden">Reanudar</button></div></header><div class="version-tag" aria-label="Versión 3.0 de pruebas">v3.0 · Pruebas</div>
 <nav class="nav" id="nav" aria-label="Navegación principal"></nav><main id="main"></main><aside id="floatingTimer" class="gl-floating-timer hidden" aria-label="Descanso"><div><span class="small" id="floatingTimerLabel" role="status">Descanso</span><strong id="floatingTimerDigits">02:00</strong></div><button type="button" class="secondary" id="floatingTimerToggle">Pausar</button><button type="button" class="ghost" id="floatingTimerAdd" aria-label="Añadir 15 segundos">+15 s</button><button type="button" class="ghost" id="floatingTimerOpen" aria-label="Abrir temporizador">↗</button><button type="button" class="ghost" id="floatingTimerClose" aria-label="Ocultar temporizador">×</button></aside></div>
@@ -481,8 +481,8 @@ function findReference(ex){return null} // La vinculación por parecido de nombr
 const normalizeLabel=x=>String(x||'').trim().toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ');
 function eligibleExercises(){
  const merged=new Map(embeddedMaster().map(row=>{const e=GymCatalog.toApp(row);return [e.id,e]}));
- for(const e of db.library||[])if(e&&e.id&&e.name)merged.set(e.id,{...merged.get(e.id),...e});
- return [...merged.values()].map(e=>({...e,group:e.group||e.subgroup||'Otros',equipment:e.equipment||'Otro',typeLabel:e.typeLabel||'Fuerza'})).sort((a,b)=>a.name.localeCompare(b.name,'es'));
+ for(const e of db.library||[])if(e&&e.id&&e.name)merged.set(e.id,{...e,...merged.get(e.id)});
+ return [...merged.values()].map(e=>({...e,group:e.group||e.subgroup||'Otros',equipment:e.equipment||'Otro',typeLabel:e.typeLabel||'Fuerza'})).sort((a,b)=>Number(!!GymCatalog.visual(b).image)-Number(!!GymCatalog.visual(a).image)||a.name.localeCompare(b.name,'es'));
 }
 const verifiedLegacyReferences=Object.freeze({"excel-223":12,"excel-203":369,"excel-204":1414,"excel-144":1773,"excel-9":129,"excel-3":135,"excel-181":1744,"excel-180":139,"excel-225":1748,"excel-217":1528,"excel-97":365});function matchedCatalogExercise(e){if(/^excel-\d+$/.test(e?.referenceExerciseId||'')){const id=verifiedLegacyReferences[e.referenceExerciseId];return (id&&db.library.find(r=>r.id==='tamadu-'+id))||db.library.find(r=>r.id===e.referenceExerciseId)||null}return GymCatalog.match(e,db.library)}
 function safeMediaUrl(x){const t=String(x||'').trim();// No se cargan medios remotos de fichas heredadas ni de importaciones.

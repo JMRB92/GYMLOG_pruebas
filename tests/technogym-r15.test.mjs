@@ -25,7 +25,7 @@ test('Los 142 SVG históricos conservan su integridad y quedan fuera de las fich
  assert.equal(new Set(paths).size,142);assert.equal(new Set(hashes).size,142);
 });
 test('El precache incluye las referencias y usa la imagen oficial de la máquina MG46',()=>{
- assert.ok(sw.includes('gymlog-test-v3-execution'));assert.ok(html.includes('js/catalog.js?v=technogym-final'));for(const x of schematics)for(const p of [x.localImage,x.localImageFinal])assert.ok(!sw.includes('"./'+p+'"'),p);assert.ok(sw.includes('./js/technogym-final.js'));assert.ok(!sw.includes('./assets/exercises/technogym-mg46.webp'));assert.match(C.visual(C.pilot[0]).image,/^assets\/technogym\//);
+ assert.ok(sw.includes('gymlog-test-v3-review'));assert.ok(html.includes('js/catalog.js?v=technogym-final'));for(const x of schematics)for(const p of [x.localImage,x.localImageFinal])assert.ok(!sw.includes('"./'+p+'"'),p);assert.ok(sw.includes('./js/technogym-final.js'));assert.ok(!sw.includes('./assets/exercises/technogym-mg46.webp'));assert.match(C.visual(C.pilot[0]).image,/^assets\/technogym\//);
 });
 test('Las 15 fichas R14 conservan las dos imágenes Tamadu y atribuciones',()=>{
  for(const x of old.new){const y=prior.find(r=>r.id===x.id);assert.ok(y);for(const k of ['name','modelCode','image','imageFinal','licenseUrl','illustrationSourceId','instructions','group','equipment'])assert.deepEqual(y[k],x[k]);assert.ok(y.source.includes('CC BY-SA 4.0'));assert.equal(C.media(y),x.image);assert.match(C.visual(C.toApp(y)).image,/^assets\/technogym\//);}

@@ -41,7 +41,7 @@ test('Cada ficha tiene foto auténtica de equipo, y distingue ejecución cuando 
       assert.ok(sw.includes('./'+media.image),media.image);
     }
   }
-  assert.equal(execution,70);
+  assert.equal(execution,85);
   assert.ok(catalog.search(catalog.pilot.find(x=>x.id==='technogym-chest-press'),'MK70EH'));
 });
 

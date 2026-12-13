@@ -1264,7 +1264,20 @@ globalThis.GymTechnogym = {
           "originalSha256": "a5fca3af88b43fadf39fa446ca4a6f198c53a53514954ea094092087c322bc25"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Woodside Health Club",
+          "model": "",
+          "url": "https://www.youtube.com/watch?v=Ja0TOg74QEg",
+          "source": "https://www.youtube.com/watch?v=Ja0TOg74QEg",
+          "image": "assets/technogym/1d434d24ec549e28b86e.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "1d434d24ec549e28b86e92fa1bfe199893f57c29782f2ffc3c4832787c906d34",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=UbPU915umHU",
@@ -1272,6 +1285,15 @@ globalThis.GymTechnogym = {
           "publisher": "UZED",
           "official": false,
           "match": "Vídeo del movimiento indicado. Comprueba los ajustes de tu modelo.",
+          "selected": false,
+          "httpStatus": 200
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=Ja0TOg74QEg",
+          "title": "Technogym Pure Strength Plate Loaded | Pull Down",
+          "publisher": "Woodside Health Club",
+          "official": false,
+          "match": "Demostración en un equipo Technogym.",
           "selected": true,
           "httpStatus": 200
         }
@@ -1435,7 +1457,21 @@ globalThis.GymTechnogym = {
           "originalSha256": "28dfefa4fd44da262d501aa8097a085e504148c3f5b9511a491f78ff01dc0028"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Charlie Cuthbert",
+          "model": "",
+          "url": "https://www.youtube.com/watch?v=e52m4r4qtDM&t=116s",
+          "source": "https://www.youtube.com/watch?v=e52m4r4qtDM&t=116s",
+          "image": "assets/technogym/ac707edb4d5887e6249f.webp",
+          "width": 320,
+          "height": 180,
+          "originalSha256": "ac707edb4d5887e6249fd091b43e9551598061a00e221a94210104f7edc7164e",
+          "kind": "video-still",
+          "crop": false,
+          "frameTimeSeconds": 116
+        }
+      ],
       "youtube": [
         {
           "name": "Extensión de tríceps en máquina",
@@ -1445,7 +1481,16 @@ globalThis.GymTechnogym = {
           "match": "Movimiento identificado por el título y la descripción. Comprueba el modelo de tu máquina.",
           "httpStatus": 200,
           "title": "Technogym Arm Extension - Set Up & Execution",
-          "selected": true
+          "selected": false
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=e52m4r4qtDM&t=116s",
+          "title": "Technogym Arm Extension - Set Up & Execution",
+          "publisher": "Charlie Cuthbert",
+          "official": false,
+          "match": "Demostración en un equipo Technogym.",
+          "selected": true,
+          "httpStatus": 200
         }
       ]
     },
@@ -1980,7 +2025,21 @@ globalThis.GymTechnogym = {
           "originalSha256": "f6e18023ef5e7990da395c238ba7e09f7d59a74b4400c3682b207b46d75ffa17"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Technogym",
+          "model": "",
+          "url": "https://www.youtube.com/watch?v=u8309LXYi2Y&t=27s",
+          "source": "https://www.youtube.com/watch?v=u8309LXYi2Y&t=27s",
+          "image": "assets/technogym/e53007a8f94541c22ad8.webp",
+          "width": 101,
+          "height": 180,
+          "originalSha256": "e53007a8f94541c22ad8f30a6d0b62ab4165afeea9595322e02aa1dcaed31355",
+          "kind": "video-still",
+          "crop": false,
+          "frameTimeSeconds": 27
+        }
+      ],
       "youtube": [
         {
           "name": "Sentadilla hack",
@@ -1990,7 +2049,16 @@ globalThis.GymTechnogym = {
           "match": "Movimiento identificado por el título y la descripción. Comprueba el modelo de tu máquina.",
           "httpStatus": 200,
           "title": "How to master squats with Technogym Pure Hack Squat (ft. @gregchipponicoaching )",
-          "selected": true
+          "selected": false
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=u8309LXYi2Y&t=27s",
+          "title": "How to master squats with Technogym Pure Hack Squat (ft. @gregchipponicoaching )",
+          "publisher": "Technogym",
+          "official": true,
+          "match": "Demostración en un equipo Technogym.",
+          "selected": true,
+          "httpStatus": 200
         }
       ]
     },
@@ -2105,7 +2173,21 @@ globalThis.GymTechnogym = {
           "originalSha256": "5b9e3f9e0656f83b5596609e91fa21b35c9e4108693cfb6345b7743f88d8e44e"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Technogym",
+          "model": "",
+          "url": "https://www.youtube.com/watch?v=qNZlos052jk&t=11s",
+          "source": "https://www.youtube.com/watch?v=qNZlos052jk&t=11s",
+          "image": "assets/technogym/38a6bbdc20a1dbb997dd.webp",
+          "width": 101,
+          "height": 180,
+          "originalSha256": "38a6bbdc20a1dbb997dd15d887a0d52acf2a3879b4fdc4ac5d663038501a7d3f",
+          "kind": "video-still",
+          "crop": false,
+          "frameTimeSeconds": 11
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=qNZlos052jk",
@@ -2113,6 +2195,15 @@ globalThis.GymTechnogym = {
           "publisher": "Technogym",
           "official": true,
           "match": "Presentación conjunta de Glute Press, Standing Calf y Hip Thrust.",
+          "selected": false,
+          "httpStatus": 200
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=qNZlos052jk&t=11s",
+          "title": "New Technogym Equipment! | Glute Press, Standing Calf and the Hip Thrust from Selection line",
+          "publisher": "Technogym",
+          "official": true,
+          "match": "Demostración en un equipo Technogym.",
           "selected": true,
           "httpStatus": 200
         }
@@ -2370,7 +2461,21 @@ globalThis.GymTechnogym = {
           "httpStatus": 200
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Technogym",
+          "model": "",
+          "url": "https://www.youtube.com/watch?v=qNZlos052jk&t=39s",
+          "source": "https://www.youtube.com/watch?v=qNZlos052jk&t=39s",
+          "image": "assets/technogym/773827970adb15daa18d.webp",
+          "width": 101,
+          "height": 180,
+          "originalSha256": "773827970adb15daa18d8834beacb29d7804e03fe4837919f489a0b2123db688",
+          "kind": "video-still",
+          "crop": false,
+          "frameTimeSeconds": 39
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=qNZlos052jk",
@@ -2378,6 +2483,15 @@ globalThis.GymTechnogym = {
           "publisher": "Technogym",
           "official": true,
           "match": "Presentación conjunta de Glute Press, Standing Calf y Hip Thrust.",
+          "selected": false,
+          "httpStatus": 200
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=qNZlos052jk&t=39s",
+          "title": "New Technogym Equipment! | Glute Press, Standing Calf and the Hip Thrust from Selection line",
+          "publisher": "Technogym",
+          "official": true,
+          "match": "Demostración en un equipo Technogym.",
           "selected": true,
           "httpStatus": 200
         }
@@ -3270,7 +3384,20 @@ globalThis.GymTechnogym = {
           "httpStatus": 200
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "OPEX Fitness",
+          "model": "",
+          "url": "https://www.youtube.com/watch?v=iyJ15x6yMEw",
+          "source": "https://www.youtube.com/watch?v=iyJ15x6yMEw",
+          "image": "assets/technogym/579c4fd68908d815bbb0.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "579c4fd68908d815bbb069bb35349daee1be621ff79c9050ecc1cc6f2485e2a1",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "name": "Pullover en polea",
@@ -3280,7 +3407,16 @@ globalThis.GymTechnogym = {
           "match": "Capítulo de la demostración en Kinesis One.",
           "httpStatus": 200,
           "title": "Technogym Kinesis One video covering 67 exercises",
-          "selected": true
+          "selected": false
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=iyJ15x6yMEw",
+          "title": "Straight Arm Cable Rope Pulldown",
+          "publisher": "OPEX Fitness",
+          "official": false,
+          "match": "Demostración del mismo movimiento en un equipo equivalente.",
+          "selected": true,
+          "httpStatus": 200
         }
       ]
     },
@@ -3454,7 +3590,21 @@ globalThis.GymTechnogym = {
           "httpStatus": 200
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "SET FOR SET",
+          "model": "",
+          "url": "https://www.youtube.com/watch?v=BiKacu0K1F0&t=15s",
+          "source": "https://www.youtube.com/watch?v=BiKacu0K1F0&t=15s",
+          "image": "assets/technogym/6567b3deb1ff0dffb861.webp",
+          "width": 320,
+          "height": 180,
+          "originalSha256": "6567b3deb1ff0dffb861b33be43b416bc5e396ceb4aa9867c66b22812744d22d",
+          "kind": "video-still",
+          "crop": false,
+          "frameTimeSeconds": 15
+        }
+      ],
       "youtube": [
         {
           "name": "Elevaciones frontales",
@@ -3464,7 +3614,16 @@ globalThis.GymTechnogym = {
           "match": "Capítulo de la demostración en Kinesis One.",
           "httpStatus": 200,
           "title": "Technogym Kinesis One video covering 67 exercises",
-          "selected": true
+          "selected": false
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=BiKacu0K1F0&t=15s",
+          "title": "Cable Front Raise w/Rotation | SFS Exercise Library",
+          "publisher": "SET FOR SET",
+          "official": false,
+          "match": "Demostración del mismo movimiento en un equipo equivalente.",
+          "selected": true,
+          "httpStatus": 200
         }
       ]
     },
@@ -3506,7 +3665,21 @@ globalThis.GymTechnogym = {
           "httpStatus": 200
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "OriGym",
+          "model": "",
+          "url": "https://www.youtube.com/watch?v=J6KJt6Kv7Ao&t=11s",
+          "source": "https://www.youtube.com/watch?v=J6KJt6Kv7Ao&t=11s",
+          "image": "assets/technogym/8c51804666ce2387eb03.webp",
+          "width": 160,
+          "height": 90,
+          "originalSha256": "8c51804666ce2387eb033a1f4170317a7168e1c64242ad6f27f0ee182a7075fc",
+          "kind": "video-still",
+          "crop": false,
+          "frameTimeSeconds": 11
+        }
+      ],
       "youtube": [
         {
           "name": "Curl de bíceps",
@@ -3516,7 +3689,7 @@ globalThis.GymTechnogym = {
           "match": "Capítulo de la demostración en Kinesis One.",
           "httpStatus": 200,
           "title": "Technogym Kinesis One video covering 67 exercises",
-          "selected": true
+          "selected": false
         },
         {
           "name": "Curl de bíceps de pie",
@@ -3527,6 +3700,15 @@ globalThis.GymTechnogym = {
           "httpStatus": 200,
           "title": "Technogym Kinesis One video covering 67 exercises",
           "selected": false
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=J6KJt6Kv7Ao&t=11s",
+          "title": "How To Do Standing Cable Bicep Curls | Exercise Demo",
+          "publisher": "OriGym",
+          "official": false,
+          "match": "Demostración del mismo movimiento en un equipo equivalente.",
+          "selected": true,
+          "httpStatus": 200
         }
       ]
     },
@@ -3687,7 +3869,20 @@ globalThis.GymTechnogym = {
           "httpStatus": 200
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "StrengthLog",
+          "model": "",
+          "url": "https://www.youtube.com/watch?v=U_qMtEvHuQM",
+          "source": "https://www.youtube.com/watch?v=U_qMtEvHuQM",
+          "image": "assets/technogym/3f32d3e6772c5da0018c.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "3f32d3e6772c5da0018c5b41e9cb29413a7690f681de10cc7167742048dd8e7a",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "name": "Extensión de tríceps sobre cabeza unilateral",
@@ -3697,7 +3892,16 @@ globalThis.GymTechnogym = {
           "match": "Capítulo de la demostración en Kinesis One.",
           "httpStatus": 200,
           "title": "Technogym Kinesis One video covering 67 exercises",
-          "selected": true
+          "selected": false
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=U_qMtEvHuQM",
+          "title": "Cable Rope Overhead Triceps Extension: Demonstration",
+          "publisher": "StrengthLog",
+          "official": false,
+          "match": "Demostración del mismo movimiento en un equipo equivalente.",
+          "selected": true,
+          "httpStatus": 200
         }
       ]
     },
@@ -3781,7 +3985,20 @@ globalThis.GymTechnogym = {
           "originalSha256": "a086f4050b3f3598ea7595ba04e0739ecdb8e80e9c370e2ea3691a015e214726"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "BODYLINE ACADEMY",
+          "model": "",
+          "url": "https://www.youtube.com/watch?v=lNPC-RjT1AI",
+          "source": "https://www.youtube.com/watch?v=lNPC-RjT1AI",
+          "image": "assets/technogym/0172335624b18055dbc6.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "0172335624b18055dbc65a20ed705ff3b4251faf9f2ef658cf39f07c89c6f983",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=z9Rb2ZC95q8",
@@ -3789,6 +4006,15 @@ globalThis.GymTechnogym = {
           "publisher": "Steev",
           "official": false,
           "match": "Técnica equivalente en una estación de poleas de referencia.",
+          "selected": false,
+          "httpStatus": 200
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=lNPC-RjT1AI",
+          "title": "FOREARMS (EXTENSORS) - Cable Reverse Wrist Curls With Straight Handle",
+          "publisher": "BODYLINE ACADEMY",
+          "official": false,
+          "match": "Demostración del mismo movimiento en un equipo equivalente.",
           "selected": true,
           "httpStatus": 200
         }
@@ -4176,7 +4402,21 @@ globalThis.GymTechnogym = {
           "httpStatus": 200
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Travis Tarrant",
+          "model": "",
+          "url": "https://www.youtube.com/watch?v=0KEP6A1deBE&t=60s",
+          "source": "https://www.youtube.com/watch?v=0KEP6A1deBE&t=60s",
+          "image": "assets/technogym/237bafbb838826950a5b.webp",
+          "width": 320,
+          "height": 180,
+          "originalSha256": "237bafbb838826950a5b258f025246f9994cd589a2c7293a31cd79d7fa465748",
+          "kind": "video-still",
+          "crop": false,
+          "frameTimeSeconds": 60
+        }
+      ],
       "youtube": [
         {
           "name": "Crunch en polea",
@@ -4186,7 +4426,16 @@ globalThis.GymTechnogym = {
           "match": "Capítulo de la demostración en Kinesis One.",
           "httpStatus": 200,
           "title": "Technogym Kinesis One video covering 67 exercises",
-          "selected": true
+          "selected": false
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=0KEP6A1deBE&t=60s",
+          "title": "Exercise Tutorial: Kneeling Cable Crunch",
+          "publisher": "Travis Tarrant",
+          "official": false,
+          "match": "Demostración del mismo movimiento en un equipo equivalente.",
+          "selected": true,
+          "httpStatus": 200
         }
       ]
     },
@@ -4365,15 +4614,38 @@ globalThis.GymTechnogym = {
           "originalSha256": "0462b1851269acf8a20800e109da5d259f8d059771902c5301173979e4e2017a"
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Starr Weight Training Gym",
+          "model": "",
+          "url": "https://www.youtube.com/watch?v=qsJxo-7qiqo&t=48s",
+          "source": "https://www.youtube.com/watch?v=qsJxo-7qiqo&t=48s",
+          "image": "assets/technogym/be29d06be2fbc160d63f.webp",
+          "width": 320,
+          "height": 180,
+          "originalSha256": "be29d06be2fbc160d63fe6a997f1a103ed08a1e814194ea36045840199c678ed",
+          "kind": "video-still",
+          "crop": false,
+          "frameTimeSeconds": 48
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=smKd9jiaOB4",
-          "selected": true,
+          "selected": false,
           "match": "Mismo ejercicio. Comprueba los ajustes de tu modelo.",
           "title": "TECHNOGYM ARTIS REAR DELT ROW",
           "publisher": "UZED",
           "official": false,
+          "httpStatus": 200
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=qsJxo-7qiqo&t=48s",
+          "title": "How to use Technogym Rear Delt Row Machine",
+          "publisher": "Starr Weight Training Gym",
+          "official": false,
+          "match": "Demostración en un equipo Technogym.",
+          "selected": true,
           "httpStatus": 200
         }
       ]
@@ -4895,15 +5167,37 @@ globalThis.GymTechnogym = {
           "httpStatus": 200
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Live Lean TV Daily Exercises",
+          "model": "",
+          "url": "https://www.youtube.com/watch?v=12g2avOv7so",
+          "source": "https://www.youtube.com/watch?v=12g2avOv7so",
+          "image": "assets/technogym/529c6d32de8779babd02.webp",
+          "width": 480,
+          "height": 360,
+          "originalSha256": "529c6d32de8779babd02db8b76620a005d3f041a08d4dd37730bde389e6ceddd",
+          "kind": "video-still",
+          "crop": false
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=uqjI986tu6M&t=517s",
-          "selected": true,
+          "selected": false,
           "match": "Capítulo de la demostración en Kinesis One.",
           "title": "Technogym Kinesis One video covering 67 exercises",
           "publisher": "Nixion Keziah | KangetheFitness",
           "official": false,
+          "httpStatus": 200
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=12g2avOv7so",
+          "title": "How To Do A STANDING CABLE SHRUG WITH STRAIGHT BAR | Exercise Demonstration Video and Guide",
+          "publisher": "Live Lean TV Daily Exercises",
+          "official": false,
+          "match": "Demostración del mismo movimiento en un equipo equivalente.",
+          "selected": true,
           "httpStatus": 200
         }
       ]
@@ -4963,15 +5257,38 @@ globalThis.GymTechnogym = {
           "httpStatus": 200
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "Travis Tarrant",
+          "model": "",
+          "url": "https://www.youtube.com/watch?v=fZJTIydOIxg&t=112s",
+          "source": "https://www.youtube.com/watch?v=fZJTIydOIxg&t=112s",
+          "image": "assets/technogym/3fcc67032eef3fbe3c65.webp",
+          "width": 160,
+          "height": 90,
+          "originalSha256": "3fcc67032eef3fbe3c65ae716b3060f6f28d50af7bedfacd840895c66830b373",
+          "kind": "video-still",
+          "crop": false,
+          "frameTimeSeconds": 112
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=uqjI986tu6M&t=603s",
-          "selected": true,
+          "selected": false,
           "match": "Capítulo de la demostración en Kinesis One.",
           "title": "Technogym Kinesis One video covering 67 exercises",
           "publisher": "Nixion Keziah | KangetheFitness",
           "official": false,
+          "httpStatus": 200
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=fZJTIydOIxg&t=112s",
+          "title": "Exercise Tutorial: Cable Reverse Curl",
+          "publisher": "Travis Tarrant",
+          "official": false,
+          "match": "Demostración del mismo movimiento en un equipo equivalente.",
+          "selected": true,
           "httpStatus": 200
         }
       ]
@@ -4990,15 +5307,38 @@ globalThis.GymTechnogym = {
           "httpStatus": 200
         }
       ],
-      "execution": [],
+      "execution": [
+        {
+          "name": "The Body Engineers",
+          "model": "",
+          "url": "https://www.youtube.com/watch?v=8rCiYVdRpsk&t=68s",
+          "source": "https://www.youtube.com/watch?v=8rCiYVdRpsk&t=68s",
+          "image": "assets/technogym/6077bf985f87c68c9b76.webp",
+          "width": 320,
+          "height": 180,
+          "originalSha256": "6077bf985f87c68c9b76d26bfe9c9c90812600d69c9976be1c0627600908c51c",
+          "kind": "video-still",
+          "crop": false,
+          "frameTimeSeconds": 68
+        }
+      ],
       "youtube": [
         {
           "url": "https://www.youtube.com/watch?v=uqjI986tu6M&t=354s",
-          "selected": true,
+          "selected": false,
           "match": "Capítulo de la demostración en Kinesis One.",
           "title": "Technogym Kinesis One video covering 67 exercises",
           "publisher": "Nixion Keziah | KangetheFitness",
           "official": false,
+          "httpStatus": 200
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=8rCiYVdRpsk&t=68s",
+          "title": "Cable Single Arm lat pulldown",
+          "publisher": "The Body Engineers",
+          "official": false,
+          "match": "Demostración del mismo movimiento en un equipo equivalente.",
+          "selected": true,
           "httpStatus": 200
         }
       ]

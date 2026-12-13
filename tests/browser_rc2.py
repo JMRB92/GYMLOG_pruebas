@@ -57,7 +57,7 @@ with sync_playwright() as playwright:
     page = start(ctx)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
-    expect(page).to_have_title('GYM LOG 3.0 RC 3 PRUEBAS')
+    expect(page).to_have_title('GYM LOG 3.0 · Pruebas')
     expect(page.get_by_text('Siguiente entrenamiento', exact=True)).to_be_visible()
     future = page.locator('.calendar-day.future').first
     selected_date = future.get_attribute('data-calendar-date')

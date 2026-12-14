@@ -3,6 +3,10 @@
 'use strict';
 const slots=Object.freeze({
  // [ID de ejercicio, ID de referencia, recurso, nombre de la imagen, aclaración opcional]
+ 'ostgs2unmw4twqx1':['','','technogym-seated-adductor','Aducción de cadera sentado en máquina','Imagen de referencia del movimiento, no del modelo del gimnasio.'],
+ '3o0eivffmw4twqx1':['','','technogym-upper-back','Remo alto en máquina','Ejemplo de una máquina de espalda alta, no del modelo del gimnasio.'],
+ '9io3hgicmw4twqx4':['','','technogym-low-row','Remo sentado en máquina','Ejemplo de remo en máquina, no del modelo del gimnasio.'],
+ 'ketcphvpmw4twqx5':['','','technogym-reverse-fly','Aperturas inversas en máquina para deltoides posterior','Ejemplo del movimiento para hombro trasero, no del modelo del gimnasio.'],
  'nxr1nislmw4twqx1':['excel-54','excel-54','tamadu-94','Curl de bíceps con barra Z'],
  'ksg3o4rcmw4twqx2':['excel-83','excel-83','tamadu-566','Press militar con barra','Ejemplo del movimiento con barra; la tabla no especifica equipo.'],
  'nrc1qarzmw4twqx2':['excel-187','excel-187','tamadu-917','Elevación frontal en polea con barra recta'],

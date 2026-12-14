@@ -25,7 +25,13 @@ def settled(page):
 with sync_playwright() as p:
     browser=p.chromium.launch(headless=True, executable_path=os.environ.get("GYMLOG_CHROMIUM_PATH"))
     ctx=browser.new_context(viewport={"width":390,"height":844},service_workers="block",accept_downloads=True)
-    ctx.add_init_script("if(localStorage.getItem('gymlog_pruebas_db')===null)localStorage.setItem('gymlog_pruebas_db',"+json.dumps(json.dumps(FIXTURE))+");")
+    stale_profile=json.loads(json.dumps(FIXTURE))
+    stale_pro=next(r for r in json.loads(Path('data/routines.json').read_text(encoding='utf-8')) if r['id']=='saaf23izmw4twqx1')
+    stale_pro['active']=True
+    stale_pro['name']='GYM LOG — Hipertrofia 5 días'
+    stale_pro['days'][0]['exercises'][1].update({'exerciseId':'tamadu-615','referenceExerciseId':'tamadu-615','name':'Sentadilla'})
+    stale_profile['routines'].append(stale_pro)
+    ctx.add_init_script("if(localStorage.getItem('gymlog_pruebas_db')===null)localStorage.setItem('gymlog_pruebas_db',"+json.dumps(json.dumps(stale_profile))+");")
     page=ctx.new_page();errors=[];page.on("pageerror",lambda e: errors.append(str(e)));page.on("dialog",lambda d:d.accept())
     page.goto(BASE);ready(page)
     assert state(page)["sessions"][0]["exercises"][0]["sets"][0]["weight"]==60
@@ -143,13 +149,17 @@ with sync_playwright() as p:
     templates={r.get('sourceTemplateId',r['id']):r for r in state(page)['routines'] if r.get('isTemplate')}
     definitions=json.loads(Path('data/routines.json').read_text(encoding='utf-8'))
     assert len(templates)==len(definitions)==14
-    assert {r['name']: (len(r['days']),bool(r.get('proOnly'))) for r in definitions if r.get('proOnly') or r['name'].startswith('Synergym')} == {
-        'GYM LOG — Hipertrofia 5 días': (5, True),
-        'Synergym — Fuerza inicial 3 días': (3, False),
-        'Synergym — Full body 3 días': (3, False),
+    assert {r['name']: (len(r['days']),bool(r.get('proOnly'))) for r in definitions if r.get('proOnly') or r['id'].startswith('synergym-')} == {
+        'PRO - Hipertrofia 5 días': (5, True),
+        'Fuerza inicial 3 días': (3, False),
+        'Full body 3 días': (3, False),
     }
     def slots(r): return [(d['id'],[(e['id'],e['exerciseId'],e['sets'],e['reps'],e['rest']) for e in d['exercises']]) for d in r['days']]
     for r in definitions: assert slots(templates[r['id']])==slots(r), r['name']
+    assert templates['saaf23izmw4twqx1']['active']
+    assert templates['saaf23izmw4twqx1']['days']==next(r['days'] for r in definitions if r['id']=='saaf23izmw4twqx1')
+    assert slots(next(r for r in state(page)['routines'] if r['id']=='test-r'))==slots(FIXTURE['routines'][0])
+    assert state(page)['sessions'][0]['exercises'][0]['sets'][0]['weight']==60
     page.locator('#nav [data-page="routines"]').click()
     for definition in definitions:
         routine_id = definition['id']
@@ -162,8 +172,10 @@ with sync_playwright() as p:
         expect(page.locator(f'[data-action="delete-routine"][data-id="{routine_id}"]')).to_have_count(0)
     expect(page.locator('[data-action="routine-edit"][data-id="test-r"]')).to_be_enabled()
     expect(page.locator('.gl-routine-card summary', has_text='Opciones')).to_have_count(0)
-    for card in page.locator('.gl-routine-card').all():
-        expect(card.locator('.gl-routine-logo')).to_have_attribute('src','gym-log-logo.png')
+    cards=page.locator('.gl-routine-card').all()
+    assert [card.locator('[data-action="choose-start"]').get_attribute('data-id') for card in cards[:2]]==['v9qglsh2mw4twqx2','2naoxvgdmw4twqx1']
+    for i,card in enumerate(cards):
+        expect(card.locator('.gl-routine-logo')).to_have_attribute('src','doblejota-logo.png' if i<2 else 'gym-log-logo.png')
         expect(card.locator('.gl-routine-direct-actions [data-action="share-routine"]')).to_be_visible()
         expect(card.locator('.gl-routine-direct-actions [data-action="duplicate-routine"]')).to_be_visible()
     assert not errors,errors

@@ -37,13 +37,9 @@ function seed(){
   settings:{unit:'kg',autoTimer:true,compound:120,isolation:120,backupReminder:{mode:'ask',until:0}},
   lastRoutine:null,lastDay:null};
 }
-const TEMPLATE_NAMES=[
- 'Plan de entrenamiento — 5 días','TABLA DE ENTRENAMIENTO','GYM LOG — Hipertrofia 5 días',
- 'GYM LOG — Cuerpo completo 2 días','GYM LOG — Cuerpo completo 3 días','GYM LOG — Torso-pierna 4 días',
- 'GYM LOG — Empuje, tirón y pierna 3 días','GYM LOG — Casa con mancuernas 3 días','GYM LOG — Calistenia 3 días',
- 'GYM LOG — Suspensión TRX 3 días','GYM LOG — Fuerza básica 3 días','GYM LOG — Sesiones breves 3 días',
- 'Synergym — Fuerza inicial 3 días','Synergym — Full body 3 días'
-];
+const officialRoutineNames=new Map(Object.entries({"2naoxvgdmw4twqx1":"Tabla entrenamiento Doble J Gym 2","v9qglsh2mw4twqx2":"Tabla entrenamiento Doble J Gym 1","saaf23izmw4twqx1":"PRO - Hipertrofia 5 días","gl-official-1":"Cuerpo completo 2 días","gl-official-2":"Cuerpo completo 3 días","gl-official-3":"Torso-pierna 4 días","gl-official-4":"Empuje, tirón y pierna 3 días","gl-official-5":"Casa con mancuernas 3 días","gl-official-6":"Calistenia 3 días","gl-official-7":"Suspensión TRX 3 días","gl-official-8":"Fuerza básica 3 días","gl-official-9":"Sesiones breves 3 días","synergym-fullbody":"Fuerza inicial 3 días","synergym-fullbody-2":"Full body 3 días"}));
+const legacyOfficialNames=new Map(Object.entries({"Plan de entrenamiento — 5 días":"Tabla entrenamiento Doble J Gym 2","TABLA DE ENTRENAMIENTO":"Tabla entrenamiento Doble J Gym 1","GYM LOG — Hipertrofia 5 días":"PRO - Hipertrofia 5 días","GYM LOG — Cuerpo completo 2 días":"Cuerpo completo 2 días","GYM LOG — Cuerpo completo 3 días":"Cuerpo completo 3 días","GYM LOG — Torso-pierna 4 días":"Torso-pierna 4 días","GYM LOG — Empuje, tirón y pierna 3 días":"Empuje, tirón y pierna 3 días","GYM LOG — Casa con mancuernas 3 días":"Casa con mancuernas 3 días","GYM LOG — Calistenia 3 días":"Calistenia 3 días","GYM LOG — Suspensión TRX 3 días":"Suspensión TRX 3 días","GYM LOG — Fuerza básica 3 días":"Fuerza básica 3 días","GYM LOG — Sesiones breves 3 días":"Sesiones breves 3 días","Synergym — Fuerza inicial 3 días":"Fuerza inicial 3 días","Synergym — Full body 3 días":"Full body 3 días","Plan entrenamiento DobleJotaGym 1":"Tabla entrenamiento Doble J Gym 2","Plan entrenamiento DobleJotaGym 2":"Tabla entrenamiento Doble J Gym 1","Rutina híbrida de 5 días":"PRO - Hipertrofia 5 días","Rutina híbrida — 5 días":"PRO - Hipertrofia 5 días"}));
+const TEMPLATE_NAMES=[...officialRoutineNames.values()];
 const OBSOLETE_TEMPLATE_NAMES=new Set(['Full Body de 2 días','Push Pull Legs de 3 días','Hipertrofia de 5 días','Rutina híbrida — 5 días','Rutina híbrida de 5 días']);
 const ALLOWED_TEMPLATE_NAMES=new Set(TEMPLATE_NAMES);
 const visibleRoutine=r=>!r.isTemplate||ALLOWED_TEMPLATE_NAMES.has(r.name);
@@ -64,15 +60,17 @@ function normalizeDatabase({legacyActiveFallback=false}={}){
  for(const k of ['athletes','assignments','coachReports'])if(!Array.isArray(db[k]))db[k]=[];
  db.settings={unit:'kg',autoTimer:true,compound:120,isolation:120,backupReminder:{mode:'ask',until:0},...(db.settings||{})};
  if(!db.settings.backupReminder)db.settings.backupReminder={mode:'ask',until:0};if(!db.settings.timerDefaultsV110){if(Number(db.settings.compound)===150)db.settings.compound=120;if(Number(db.settings.isolation)===90)db.settings.isolation=120;db.settings.timerDefaultsV110=true;}
- // Migración de nombres antiguos de plantillas a los nombres oficiales.
- const routineRenames={
-  'Plan entrenamiento DobleJotaGym 1':'Plan de entrenamiento — 5 días',
-  'Plan entrenamiento DobleJotaGym 2':'TABLA DE ENTRENAMIENTO',
-  'Rutina híbrida de 5 días':'GYM LOG — Hipertrofia 5 días',
-  'Rutina híbrida — 5 días':'GYM LOG — Hipertrofia 5 días'
- };
- db.routines.forEach(r=>{if(r.isTemplate!==false&&routineRenames[r.name])r.name=routineRenames[r.name];if(r.isTemplate&&r.name==='GYM LOG — Hipertrofia 5 días')r.proOnly=true});
- db.routines.forEach(r=>{if(typeof r.isTemplate!=='boolean')r.isTemplate=TEMPLATE_NAMES.includes(r.name)||OBSOLETE_TEMPLATE_NAMES.has(r.name);if(r.isTemplate&&r.name==='GYM LOG — Hipertrofia 5 días')r.proOnly=true;if(typeof r.active!=='boolean')r.active=false;if(!Array.isArray(r.days))r.days=[];r.days.forEach(d=>{if(!d.id)d.id=uid();if(!Array.isArray(d.exercises))d.exercises=[]})});
+ // Solo se renombran plantillas de serie; no las copias personales ni los entrenamientos guardados.
+ db.routines.forEach(r=>{
+  if(typeof r.isTemplate!=='boolean')r.isTemplate=officialRoutineNames.has(r.sourceTemplateId||r.id)||legacyOfficialNames.has(r.name)||ALLOWED_TEMPLATE_NAMES.has(r.name)||OBSOLETE_TEMPLATE_NAMES.has(r.name);
+  if(r.isTemplate){
+   r.name=officialRoutineNames.get(r.sourceTemplateId)||officialRoutineNames.get(r.id)||legacyOfficialNames.get(r.name)||r.name;
+   if(r.name==='PRO - Hipertrofia 5 días')r.proOnly=true;
+  }
+  if(typeof r.active!=='boolean')r.active=false;
+  if(!Array.isArray(r.days))r.days=[];
+  r.days.forEach(d=>{if(!d.id)d.id=uid();if(!Array.isArray(d.exercises))d.exercises=[]});
+ });
  ensureDefaultTemplates();
  ensureDobleTemplates();
  removeObsoleteTemplates();
@@ -460,10 +458,16 @@ function mountWater(main){
  for(const [label,ml] of [['Vaso pequeño',200],['Vaso grande',330],['Botella pequeña',500],['Botella',1000],['Botella grande',1500],['Botella XL',2000]]){const b=document.createElement('button');b.type='button';b.className='secondary';b.style.cssText='min-height:84px;white-space:normal;padding:8px 3px;color:#60baff';b.innerHTML='<span aria-hidden="true" style="display:block;font-size:26px">'+(ml<500?'🥛':'💧')+'</span><strong>'+ (ml<1000?ml+' ml':(ml/1000).toLocaleString('es-ES')+' L')+'</strong><small style="display:block">'+label+'</small>';b.disabled=!meta;b.onclick=()=>{if(change(ml)){history.push(ml);refresh()}};grid.append(b)}
  undo.onclick=()=>{if(history.length&&change(-history.at(-1))){history.pop();refresh()}};refresh();const cal=main.querySelector('#calendarScroll')?.closest('.card');if(cal)cal.before(card);else main.append(card);
 }
-// Logo Doble J reservado a sus dos rutinas oficiales cuando se incorporen.
-const dobleJRoutineIds=new Set([]);
+// Identidad y posición de Doble J ligadas a sus dos plantillas, no a las copias.
+const dobleJRoutineOrder=new Map([['v9qglsh2mw4twqx2',1],['2naoxvgdmw4twqx1',2]]);
+const dobleJNames=new Map([['Tabla entrenamiento Doble J Gym 1',1],['Tabla entrenamiento Doble J Gym 2',2]]);
+const dobleJRank=r=>r.isTemplate?(dobleJRoutineOrder.get(r.sourceTemplateId)||dobleJRoutineOrder.get(r.id)||dobleJNames.get(r.name)||0):0;
+function routineListPriority(r){
+ if(r.proOnly)return 0;
+ return dobleJRank(r)||(r.isTemplate?({'synergym-fullbody':3,'synergym-fullbody-2':4})[r.id]||10:20);
+}
 function routineLogo(r){
- const dobleJ=dobleJRoutineIds.has(r.id);
+ const dobleJ=dobleJRank(r)>0;
  return '<img class="gl-routine-logo" src="'+(dobleJ?'doblejota-logo.png':'gym-log-logo.png')+'" alt="'+(dobleJ?'Doble J':'GYM LOG PRO')+'" width="30" height="30">';
 }
 function homeView(){
@@ -618,12 +622,19 @@ let embeddedCache;function embeddedMaster(){if(embeddedCache)return embeddedCach
 async function syncExternalCatalog(){try{await applyCatalog(GymCatalog.validate(embeddedMaster()).map(GymCatalog.toApp),'Tamadu y Technogym')}catch(e){catalogStatus='No se pudo actualizar la biblioteca de ejercicios';console.error(e)}}
 async function importCatalogFile(event){event.target.value='';alert('La biblioteca se actualiza con el catálogo integrado.')}
 function proPasswordSignature(v){let h=2166136261;for(let i=0;i<String(v).length;i++){h^=String(v).charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16)}async function loadProConfig(){try{const r=await fetch('config/pro-config.json',{cache:'no-cache'});if(r.ok){const c=await r.json();if(typeof c.password==='string'&&c.password.length)window.GYMLOG_PRO_PASSWORD=c.password}}catch(e){}const sig=proPasswordSignature(window.GYMLOG_PRO_PASSWORD||'12345678');if(readStored('gymlog_test_pro_active')==='1'&&readStored('gymlog_test_pro_signature')!==sig){removeStored('gymlog_test_pro_active');removeStored('gymlog_test_pro_signature')}}
+// La plantilla PRO publicada se restaura también en perfiles que guardaron una revisión antigua.
+function restoreOfficialProDays(dst,src,validatedDays){
+ if(!dst.isTemplate||src.id!=='saaf23izmw4twqx1'||!(dst.id===src.id||dst.sourceTemplateId===src.id||dst.name===src.name)||!dst.days?.length)return false;
+ if(JSON.stringify(dst.days)===JSON.stringify(validatedDays))return false;
+ dst.days=validatedDays;
+ return true;
+}
 async function syncExternalTemplates(){
  try{
   let defs=Array.isArray(window.__GYMLOG_ROUTINES__)?window.__GYMLOG_ROUTINES__:null;
-  if(!defs){const res=await fetch('data/routines.json?v=rc3',{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);defs=await res.json()}
+  if(!defs){const res=await fetch('data/routines.json?v=original-pro-doblej',{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);defs=await res.json()}
   if(!Array.isArray(defs))throw Error('El archivo de rutinas no es una lista.');
-  const before=JSON.stringify(db.routines);
+  const before=JSON.stringify(db.routines);let restoredOriginalPro=false;
   for(const src of defs){
    if(!src.name||!Array.isArray(src.days))continue;
    const days=JSON.parse(JSON.stringify(src.days));
@@ -632,16 +643,17 @@ async function syncExternalTemplates(){
    if(!dst){dst={id:src.id||uid(),active:false,createdAt:now()};db.routines.push(dst)}
    // Preserve existing template day/exercise identifiers and historical associations.
    if(!Array.isArray(dst.days)||!dst.days.length)Object.assign(dst,{name:src.name,sourceTemplateId:src.id||src.name,isTemplate:true,proOnly:!!src.proOnly,days:validatedDays});
+   else if(restoreOfficialProDays(dst,src,validatedDays))restoredOriginalPro=true;
   }
   // Las rutinas personales no se migran ni renombran por coincidencias de catálogo.
   for(const r of db.routines.filter(x=>x.isTemplate))for(const d of r.days||[])for(const e of d.exercises||[])if(["o80kgkwymw4twqx2","gymlog114-slot-2naoxvgdmw4twqx1-5-1","blb4k4r5mw4twqx4"].includes(e.id)&&e.exerciseId==='tamadu-9008'){Object.assign(e,{exerciseId:'tamadu-12',referenceExerciseId:'tamadu-12',name:'Aductores',catalogName:'Aductores',equipment:'Máquina',migrationNote:'Corrección de variante: máquina de aductores. No trasladar automáticamente cargas de otros movimientos.'})}
-  normalizeDatabase();if(JSON.stringify(db.routines)!==before&&!await save())throw Error('No se pudieron guardar las rutinas');if(['routines','home','library'].includes(page))render();
+  normalizeDatabase();if(JSON.stringify(db.routines)!==before&&!await save(restoredOriginalPro)){db.routines=JSON.parse(before);throw Error('No se pudieron guardar las rutinas');}if(['routines','home','library'].includes(page))render();
  }catch(error){console.warn('No se pudieron leer data/routines.json:',error);}
 }
 function showPrivacyNotice(force=false){if(!force&&readStored('gymlog_test_privacy_hide')==='1')return;const wrap=document.createElement('div');wrap.className='modal-backdrop';wrap.innerHTML=`<section class="modal-panel" role="dialog" aria-modal="true"><div class="modal-head">Aviso de privacidad</div><div class="modal-scroll privacy-copy"><p><b>Tus datos son solo tuyos.</b></p><p>GYM LOG no solicita registro ni sincroniza datos en la nube. Rutinas, progresos, medidas, fotos y alias de deportistas se guardan localmente. Los archivos compartidos mediante otras aplicaciones salen de este dispositivo únicamente al elegir compartirlos. Las copias completas pueden contener información privada sin cifrar.</p><p>Si borras los datos del navegador o del sitio web, puedes perder toda tu información.</p><p>Haz copias de seguridad periódicas desde Ajustes para conservar y recuperar tu progreso.</p></div><div class="modal-actions"><button id="privacyAccept">Aceptar</button><button class="secondary" id="privacyHide">No volver a mostrar más</button></div></section>`;document.body.appendChild(wrap);$('#privacyAccept').onclick=()=>wrap.remove();$('#privacyHide').onclick=()=>{if(!writeStored('gymlog_test_privacy_hide','1'))alert('No se pudo guardar esta preferencia.');wrap.remove()}}
 function showStartAd(done){if(readStored('gymlog_test_pro_active')==='1'){done();return}const wrap=document.createElement('div');wrap.className='modal-backdrop';wrap.innerHTML=`<section class="modal-panel" role="dialog" aria-modal="true"><div class="row between" style="padding:10px 14px"><b>GYM LOG 24/7</b><button class="ghost" id="adClose" aria-label="Cerrar publicidad">✕</button></div><div class="modal-scroll"><div class="ad-follow">¡Síguenos en Instagram!</div><a href="https://www.instagram.com/gymlog247?exln=NjFqa3JzcmpmNGNm" target="_blank" rel="noopener"><img class="ad-qr" src="assets-gymlog247-qr.png" alt="Código QR de GYM LOG 24/7 para Instagram"></a></div></section>`;document.body.appendChild(wrap);const close=()=>{wrap.remove();done()};$('#adClose').onclick=close;wrap.onclick=e=>{if(e.target===wrap)close()}}
 function routinesView(){
- const templatePriority=['GYM LOG — Hipertrofia 5 días','Synergym — Fuerza inicial 3 días','Synergym — Full body 3 días'];const orderedRoutines=[...db.routines].filter(r=>visibleRoutine(r)&&!(r.proOnly&&readStored('gymlog_test_pro_active')!=='1')).sort((a,b)=>Number(b.isTemplate)-Number(a.isTemplate)||(templatePriority.indexOf(a.name)<0?99:templatePriority.indexOf(a.name))-(templatePriority.indexOf(b.name)<0?99:templatePriority.indexOf(b.name))||a.name.localeCompare(b.name,'es'));
+ const orderedRoutines=[...db.routines].filter(r=>visibleRoutine(r)&&!(r.proOnly&&readStored('gymlog_test_pro_active')!=='1')).sort((a,b)=>routineListPriority(a)-routineListPriority(b)||a.name.localeCompare(b.name,'es'));
  return `<div class="routines-toolbar"><div class="title">Mis rutinas</div><div class="routines-toolbar-actions"><button data-action="new-routine">Importar desde texto</button><button class="secondary" data-action="manual-routine">＋ Crear rutina</button><button class="secondary" data-go="generator">Generador local</button></div></div><div class="template-note">Las rutinas de serie están protegidas: siempre aparecen aquí, no se pueden editar ni eliminar. Puedes duplicarlas y modificar la copia. Las rutinas que crees tú sí se pueden editar y eliminar.</div><div class="grid">${orderedRoutines.map(r=>`<div class="card"><div class="row between"><div class="subtitle">${routineLogo(r)}${esc(r.name)}</div><span class="routine-state ${r.active?'active':''}">${r.active?'Activa':'Inactiva'}</span></div><p class="muted small">${r.days.length} días · ${r.days.reduce((n,d)=>n+d.exercises.length,0)} ejercicios${r.isTemplate?(r.proOnly?' · Plantilla oficial PRO':' · Plantilla oficial Synergym'):' · Rutina personal'}</p><div class="actions"><button data-action="toggle-active" data-id="${esc(r.id)}" class="${r.active?'secondary':'ghost'}">${r.active?'Desactivar':'Activar en Inicio'}</button><button data-action="routine-edit" data-id="${esc(r.id)}" ${r.isTemplate?'disabled title="Duplica esta rutina para editarla"':''}>Editar</button><button data-action="choose-start" data-id="${esc(r.id)}">Empezar</button>${r.isTemplate?`<button class="ghost" data-action="view-template" data-id="${esc(r.id)}">Ver rutina</button>`:''}<button class="secondary" data-action="share-routine" data-id="${esc(r.id)}">Compartir rutina</button><button class="ghost" data-action="duplicate-routine" data-id="${esc(r.id)}">Duplicar</button>${r.isTemplate?'':'<button class="danger" data-action="delete-routine" data-id="'+r.id+'">Eliminar</button>'}</div></div>`).join('')}</div>`
 }
 function workoutView(){const s=db.activeSession;if(!s)return `<div class="empty">No hay entrenamiento activo.<br><button data-go="home">Volver al inicio</button></div>`;return `<div class="stickytools"><div class="row between"><button class="secondary" data-action="show-routine">← Rutina</button><button data-action="open-timer">⏱ Descanso ${timer.running?formatTime(getRemaining()):''}</button></div><div class="gl-workout-heading"><div><div class="subtitle">${esc(s.routineNameSnapshot)}</div><div class="muted small">${esc(s.dayNameSnapshot)} · ${s.retrospectiveAt?'Fecha de registro '+esc(new Date(s.retrospectiveAt).toLocaleString('es-ES')):'iniciado '+new Date(s.startedAt).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}</div></div></div></div><div class="card"><div class="section-head"><div class="subtitle">Ejercicios</div><button class="secondary" data-action="add-session-ex">＋ Añadir</button></div>${s.exercises.map((e,i)=>exerciseSessionView(e,i)).join('')}<div class="actions"><button data-action="finish-session">Finalizar y guardar</button></div></div>`}

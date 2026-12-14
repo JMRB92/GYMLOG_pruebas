@@ -1,7 +1,7 @@
 [
   {
     "id": "2naoxvgdmw4twqx1",
-    "name": "Plan de entrenamiento — 5 días",
+    "name": "Tabla entrenamiento Doble J Gym 2",
     "isTemplate": true,
     "active": false,
     "days": [
@@ -504,7 +504,7 @@
   },
   {
     "id": "v9qglsh2mw4twqx2",
-    "name": "TABLA DE ENTRENAMIENTO",
+    "name": "Tabla entrenamiento Doble J Gym 1",
     "isTemplate": true,
     "active": false,
     "days": [
@@ -1036,7 +1036,7 @@
   },
   {
     "id": "saaf23izmw4twqx1",
-    "name": "GYM LOG — Hipertrofia 5 días",
+    "name": "PRO - Hipertrofia 5 días",
     "isTemplate": true,
     "active": false,
     "proOnly": true,
@@ -1561,7 +1561,7 @@
   },
   {
     "id": "gl-official-1",
-    "name": "GYM LOG — Cuerpo completo 2 días",
+    "name": "Cuerpo completo 2 días",
     "isTemplate": true,
     "active": false,
     "proOnly": false,
@@ -1751,7 +1751,7 @@
   },
   {
     "id": "gl-official-2",
-    "name": "GYM LOG — Cuerpo completo 3 días",
+    "name": "Cuerpo completo 3 días",
     "isTemplate": true,
     "active": false,
     "proOnly": false,
@@ -2032,7 +2032,7 @@
   },
   {
     "id": "gl-official-3",
-    "name": "GYM LOG — Torso-pierna 4 días",
+    "name": "Torso-pierna 4 días",
     "isTemplate": true,
     "active": false,
     "proOnly": false,
@@ -2439,7 +2439,7 @@
   },
   {
     "id": "gl-official-4",
-    "name": "GYM LOG — Empuje, tirón y pierna 3 días",
+    "name": "Empuje, tirón y pierna 3 días",
     "isTemplate": true,
     "active": false,
     "proOnly": false,
@@ -2687,7 +2687,7 @@
   },
   {
     "id": "gl-official-5",
-    "name": "GYM LOG — Casa con mancuernas 3 días",
+    "name": "Casa con mancuernas 3 días",
     "isTemplate": true,
     "active": false,
     "days": [
@@ -2954,7 +2954,7 @@
   },
   {
     "id": "gl-official-6",
-    "name": "GYM LOG — Calistenia 3 días",
+    "name": "Calistenia 3 días",
     "isTemplate": true,
     "active": false,
     "days": [
@@ -3221,7 +3221,7 @@
   },
   {
     "id": "gl-official-7",
-    "name": "GYM LOG — Suspensión TRX 3 días",
+    "name": "Suspensión TRX 3 días",
     "isTemplate": true,
     "active": false,
     "days": [
@@ -3488,7 +3488,7 @@
   },
   {
     "id": "gl-official-8",
-    "name": "GYM LOG — Fuerza básica 3 días",
+    "name": "Fuerza básica 3 días",
     "isTemplate": true,
     "active": false,
     "proOnly": false,
@@ -3648,7 +3648,7 @@
   },
   {
     "id": "gl-official-9",
-    "name": "GYM LOG — Sesiones breves 3 días",
+    "name": "Sesiones breves 3 días",
     "isTemplate": true,
     "active": false,
     "proOnly": false,
@@ -3810,7 +3810,7 @@
   },
   {
     "id": "synergym-fullbody",
-    "name": "Synergym — Fuerza inicial 3 días",
+    "name": "Fuerza inicial 3 días",
     "proOnly": false,
     "isTemplate": true,
     "sourceNotes": "Adaptación de la guía pública de Synergym: https://synergym.es/blog/como-disenar-tu-primera-rutina-de-fuerza-en-el-gimnasio-paso-a-paso/. Descanso seleccionado: 120 s. Peso muerto opcional 2 × 6.",
@@ -3993,7 +3993,7 @@
   },
   {
     "id": "synergym-fullbody-2",
-    "name": "Synergym — Full body 3 días",
+    "name": "Full body 3 días",
     "proOnly": false,
     "isTemplate": true,
     "sourceNotes": "Adaptación de la guía pública de Synergym: https://synergym.es/blog/entrenamiento-full-body-o-por-grupo-muscular-que-es-mejor-para-ti/. Descanso seleccionado: 120 s. Añadir plancha 2 × 30–45 s al final.",

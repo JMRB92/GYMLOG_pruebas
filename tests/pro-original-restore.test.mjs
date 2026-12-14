@@ -1,0 +1,24 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+test('Plantilla PRO original: los 37 ejercicios coinciden íntegramente con la versión oficial',()=>{
+ const routine=JSON.parse(read('data/routines.json')).find(r=>r.id==='saaf23izmw4twqx1');
+ assert.equal(createHash('sha256').update(JSON.stringify({...routine,name:'GYM LOG — Hipertrofia 5 días'})).digest('hex'),'58f89a58ad9da98cb404b7deea50a7614e7a7f6fd9dcef9c7868b4c4c42009f4');
+ assert.equal(routine.name,'PRO - Hipertrofia 5 días');
+ const fn=read('index.html').split('function restoreOfficialProDays(')[1].split('async function syncExternalTemplates(')[0];
+ const restore=new Function('return function restoreOfficialProDays('+fn)();
+ const old=structuredClone(routine);
+ old.active=true;
+ old.days[0].exercises[1].name='Sentadilla';
+ const local={...structuredClone(old),isTemplate:false};
+ const personal=structuredClone(local);
+ assert.equal(restore(local,routine,routine.days),false);
+ assert.deepEqual(local,personal);
+ assert.equal(restore(old,routine,routine.days),true);
+ assert.equal(old.active,true);
+ assert.equal(old.id,routine.id);
+ assert.deepEqual(old.days,routine.days);
+ assert.equal(restore(old,routine,routine.days),false);
+});

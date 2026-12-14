@@ -178,3 +178,24 @@ main{padding:18px 16px}.title{font-weight:780;letter-spacing:-.65px;font-size:cl
 .gl-routine-logo{width:30px;height:30px;object-fit:contain;vertical-align:middle;margin-right:7px;border-radius:6px}
 .gl-routine-card>.actions>.gl-routine-direct-actions{flex:0 0 100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));gap:7px;margin-top:3px}
 .gl-routine-direct-actions>button{width:100%;margin:0;white-space:normal;min-height:44px}
+
+/* En móvil, la cabecera se adapta al ancho y las tarjetas no pasan bajo otra barra fija. */
+.top-button-short{display:none}
+@media (max-width: 600px) {
+  .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 8px;padding:8px 12px}
+  .top .brandlockup{flex:0 0 auto;min-width:max-content;gap:7px}
+  .top .brand-logo{width:32px;height:32px;flex-shrink:0}
+  .top .brand{font-size:16px;white-space:nowrap}
+  .top .top-actions{flex:1 1 auto;min-width:0;max-width:100%;flex-wrap:wrap;justify-content:flex-end}
+  .top .top-actions button{min-width:44px;min-height:44px;max-width:100%;padding:6px 9px;font-size:.75rem;line-height:1.2;white-space:normal;overflow-wrap:anywhere}
+  .top-button-full{display:none}
+  .top-button-short{display:inline}
+  .routines-toolbar{position:static;margin:0 0 10px;padding:0 0 10px}
+  .routines-toolbar-actions{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .routines-toolbar-actions>button,.routines-toolbar-actions>details>summary{min-height:44px;overflow-wrap:anywhere;line-height:1.25}
+  .routines-toolbar-actions>details>summary{padding:7px 8px}
+  .routines-toolbar-actions>details[open]{grid-column:1/-1}
+  .gl-routine-card>.row>.subtitle{min-width:0;overflow-wrap:anywhere}
+  .gl-routine-card>.row>.routine-state{flex-shrink:0}
+  .version-tag{position:static;display:table;margin:0 12px 10px auto}
+}

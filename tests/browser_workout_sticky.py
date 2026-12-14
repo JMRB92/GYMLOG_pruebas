@@ -5,7 +5,10 @@ from playwright.sync_api import sync_playwright,expect
 BASE=os.environ.get('GYMLOG_TEST_URL','http://127.0.0.1:8765/')
 EX_ID='sticky-ex'
 SRC='assets/technogym-illustrations/technogym-seated-adductor-inicio.webp'
-state={'version':1,'library':[],'routines':[],'sessions':[],
+state={'version':1,'library':[],'routines':[],'sessions':[
+ {'id':'old-no-unit','status':'completed','completedAt':'2026-10-15T17:30:00Z',
+  'exercises':[{'id':'old-series','exerciseId':'technogym-seated-adductor','name':'Aductor en máquina','metric':'reps',
+  'sets':[{'weight':50,'reps':5,'completed':True},{'weight':42.5,'reps':10,'completed':True}]}]}],
  'activeSession':{'id':'sticky-workout','status':'active','routineNameSnapshot':'Entreno de prueba',
  'dayNameSnapshot':'Pierna','startedAt':datetime.now(timezone.utc).isoformat(),'weightUnit':'kg',
  'exercises':[{'id':EX_ID,'exerciseId':'technogym-seated-adductor','name':'Aductor en máquina','metric':'reps','rest':90,
@@ -32,6 +35,8 @@ with sync_playwright() as pw:
   page.locator('#quickResume').click()
   expect(floating).to_be_visible()
   card=page.locator(f'[data-session-exercise="{EX_ID}"]')
+  expect(card.locator('.gl-previous-set').nth(0)).to_contain_text('50 kg × 5')
+  expect(card.locator('.gl-previous-set').nth(1)).to_contain_text('42.5 kg × 10')
   header=card.locator('.gl-sticky-exercise')
   expect(header.get_by_text('Aductor en máquina',exact=False)).to_be_visible()
   thumb=header.get_by_role('button',name='Ver imagen de Aductor en máquina')

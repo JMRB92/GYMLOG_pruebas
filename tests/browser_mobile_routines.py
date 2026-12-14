@@ -17,7 +17,7 @@ with sync_playwright() as pw:
   if scale!=1:page.evaluate("s=>{document.documentElement.style.fontSize=16*s+'px'}",scale)
   nav.click()
   share=page.get_by_role('button',name='Compartir GYM LOG',exact=True)
-  resume=page.get_by_role('button',name='Recuperar entrenamiento',exact=True)
+  resume=page.get_by_role('button',name='Reanudar entrenamiento',exact=True)
   expect(share).to_be_visible();expect(resume).to_be_visible()
   assert page.evaluate("""() => {
     const rect = s => document.querySelector(s).getBoundingClientRect();

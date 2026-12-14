@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffcc00"><meta name="description" content="GYM LOG: registra tus entrenamientos, rutinas, series, cargas y progreso de forma local."><link rel="manifest" href="manifest.webmanifest?v=review"><link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GYM LOG"><title>GYM LOG 3.0 · Pruebas</title>
+<meta name="theme-color" content="#ffcc00"><meta name="description" content="GYM LOG: registra tus entrenamientos, rutinas, series, cargas y progreso de forma local."><link rel="manifest" href="manifest.webmanifest?v=official-logo"><link rel="icon" href="favicon-32.png?v=official-logo" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=official-logo"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GYM LOG"><title>GYM LOG 3.0 · Pruebas</title>
 <link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/ui.css?v=mobile-layout"></head>
 <body><div class="app">
 <header class="top"><div class="brandlockup"><img class="brand-logo" src="gym-log-logo.png" alt="Logotipo GYM LOG"><div class="brandtext"><div class="brand">GYM <span>LOG</span></div></div></div><div class="row top-actions"><button type="button" class="ghost small" data-action="share-link" aria-label="Compartir GYM LOG"><span class="top-button-full">Compartir GYM LOG</span><span class="top-button-short" aria-hidden="true">Compartir</span></button><button id="quickResume" class="secondary hidden" aria-label="Recuperar entrenamiento"><span class="top-button-full">Recuperar entrenamiento</span><span class="top-button-short" aria-hidden="true">Recuperar</span></button></div></header>
@@ -1273,18 +1273,23 @@ function importText(){
 }
 
 function copyAppLink(){
- const url='https://jmrb92.github.io/GYMLOG/';
- // Abrir siempre una interfaz visible; no depender de que el navegador permita copiar en segundo plano.
+ const url='https://jmrb92.github.io/GYMLOG/',qr='assets/share-gymlog-qr.png';
  document.getElementById('shareGymModal')?.remove();
- const wrap=document.createElement('div');wrap.id='shareGymModal';wrap.style.cssText='position:fixed;inset:0;background:#17212699;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px';
- wrap.innerHTML=`<div role="dialog" aria-modal="true" aria-labelledby="shareGymTitle" class="card" style="max-width:480px;width:100%;box-shadow:0 12px 40px #0004"><div class="row between"><div class="subtitle" id="shareGymTitle">Compartir GYM LOG</div><button type="button" class="ghost" id="shareGymClose" aria-label="Cerrar">✕</button></div><p>Comparte este enlace con tu amigo:</p><input id="shareGymUrl" type="text" readonly value="${url}" style="margin:4px 0 10px"><div id="shareGymStatus" class="small muted" role="status" style="margin:5px 0 10px">Pulsa «Copiar enlace» o selecciona y copia la dirección.</div><div class="actions"><button type="button" id="shareGymCopy">Copiar enlace</button><button type="button" class="secondary" id="shareGymNative">Compartir…</button><button type="button" class="ghost" id="shareGymSelect">Seleccionar enlace</button></div></div>`;
+ const previousFocus=document.activeElement,wrap=document.createElement('div');wrap.id='shareGymModal';wrap.className='modal-backdrop';
+ wrap.innerHTML=`<section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="shareGymTitle"><div class="modal-head row between"><span id="shareGymTitle">Compartir GYM LOG</span><button type="button" class="ghost" id="shareGymClose" aria-label="Cerrar">✕</button></div><div class="modal-scroll"><p style="margin-top:0">Escanea el QR con la cámara o envía el enlace.</p><figure style="text-align:center;margin:0 0 12px"><img id="shareGymQr" src="${qr}" width="200" height="200" style="display:block;width:min(100%,200px);height:auto;margin:0 auto 6px" alt="Código QR para abrir GYM LOG"><figcaption><a href="${qr}" download="GYM-LOG-QR.png">Descargar QR</a></figcaption></figure><input id="shareGymUrl" type="url" aria-label="Enlace a GYM LOG" readonly value="${url}"><p id="shareGymStatus" class="small muted" role="status" style="margin-bottom:0"></p></div><div class="modal-actions" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button type="button" id="shareGymCopy">Copiar enlace</button><button type="button" class="secondary" id="shareGymNative">Compartir</button></div></section>`;
  document.body.appendChild(wrap);
- const field=wrap.querySelector('#shareGymUrl'),status=wrap.querySelector('#shareGymStatus'),close=()=>wrap.remove();
- wrap.querySelector('#shareGymClose').onclick=close;wrap.onclick=e=>{if(e.target===wrap)close()};
- wrap.querySelector('#shareGymSelect').onclick=()=>{field.focus();field.select();status.textContent='Enlace seleccionado. Usa Ctrl+C (o Mantén pulsado y Copiar en el móvil).'};
- wrap.querySelector('#shareGymCopy').onclick=async()=>{let copied=false;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url);copied=true}}catch(e){}if(!copied){try{field.focus();field.select();copied=document.execCommand('copy')}catch(e){copied=false}}status.textContent=copied?'Enlace copiado. Ya puedes pegarlo y enviarlo.':'El navegador no permitió copiar automáticamente. El enlace está seleccionado; cópialo manualmente.';if(!copied){field.focus();field.select()}};
- wrap.querySelector('#shareGymNative').onclick=async()=>{try{if(navigator.share){await navigator.share({title:'GYM LOG',text:'Prueba GYM LOG para organizar tus entrenamientos:',url});status.textContent='Se ha abierto el menú para compartir.'}else{field.focus();field.select();status.textContent='Este navegador no ofrece el menú de compartir. Copia el enlace seleccionado.'}}catch(e){if(e?.name!=='AbortError')status.textContent='No se pudo abrir el menú de compartir. Puedes copiar el enlace manualmente.'}};
- field.focus();field.select();
+ const field=wrap.querySelector('#shareGymUrl'),status=wrap.querySelector('#shareGymStatus'),closeButton=wrap.querySelector('#shareGymClose');
+ const close=()=>{wrap.remove();previousFocus?.focus();};
+ closeButton.onclick=close;wrap.onclick=e=>{if(e.target===wrap)close()};
+ wrap.onkeydown=e=>{
+  if(e.key==='Escape'){e.preventDefault();close();return}
+  if(e.key!=='Tab')return;
+  const items=wrap.querySelectorAll('button,a[href],input');const first=items[0],last=items[items.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+ };
+ wrap.querySelector('#shareGymCopy').onclick=async()=>{let copied=false;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url);copied=true}}catch(e){}if(!copied){try{field.focus();field.select();copied=document.execCommand('copy')}catch(e){copied=false}}status.textContent=copied?'Enlace copiado.':'No se pudo copiar automáticamente. Mantén pulsado el enlace para copiarlo.'};
+ wrap.querySelector('#shareGymNative').onclick=async()=>{try{if(navigator.share){await navigator.share({title:'GYM LOG',url});}else{status.textContent='Este navegador no permite compartir directamente. Usa «Copiar enlace» o «Descargar QR».'}}catch(e){if(e?.name!=='AbortError')status.textContent='No se pudo compartir. Puedes copiar el enlace o descargar el QR.'}};
+ closeButton.focus();
 }
 async function shareRoutine(r){const data=JSON.stringify({format:'gymlog-routine',version:1,routine:r},null,2);const filename=`${safeName(r.name)}.gymlog`;try{const file=new File([data],filename,{type:'application/json'});if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({title:`Rutina ${r.name} · GYM LOG`,text:'Te comparto esta rutina para importarla en GYM LOG.',files:[file]});return}}catch(e){if(e?.name==='AbortError')return}download(data,filename,'application/json');alert('Se ha exportado únicamente esta rutina. Envíale el archivo .gymlog a tu amigo; podrá importarlo sin compartir tus otras rutinas ni tu historial.')}
 

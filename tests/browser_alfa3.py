@@ -310,7 +310,7 @@ with sync_playwright() as p:
     assert not state(p8)['plans']
     assert state(p8)['sessions'][0]['id']=='test-s'
     ctx.close()
-    # Alfa 9: generador, calculadoras, calendario y PNG local.
+    # Alfa 9: importación directa, calculadoras, calendario y PNG local.
     ctx=browser.new_context(service_workers="block",accept_downloads=True)
     data9=json.loads(json.dumps(FIXTURE))
     data9["sessions"][0]["weightUnit"]="kg"
@@ -318,19 +318,10 @@ with sync_playwright() as p:
     p9=ctx.new_page();p9.on("dialog",lambda d:d.accept());p9.goto(BASE);ready(p9)
     assert {r['id'] for r in state(p9)['routines'] if r.get('isTemplate')} == {r['id'] for r in definitions}
     p9.locator('#nav [data-page="routines"]').click()
-    open_disclosures(p9,p9.locator('[data-go="generator"]'));p9.locator('[data-go="generator"]').click()
-    p9.locator('#genDays').select_option('4')
-    p9.locator('#progWeight').fill('60');p9.locator('#progReps').fill('12');p9.locator('#progRir').fill('2')
-    p9.locator('[data-action="suggest-progression"]').click()
-    expect(p9.locator('#progResult')).to_contain_text('62.5')
-    p9.locator('#progMin').fill('5');p9.locator('#progMax').fill('8');p9.locator('#progReps').fill('8')
-    p9.locator('[data-action="suggest-progression"]').click()
-    expect(p9.locator('#progResult')).to_contain_text('62.5')
-    p9.locator('#genMinutes').fill('30')
-    p9.locator('#genExclude').select_option('tamadu-73')
-    p9.locator('[data-action="generate-routine"]').click();settled(p9)
-    assert all(x['exerciseId']!='tamadu-73' for d in next(r for r in state(p9)['routines'] if r['name']=='Rutina generada')['days'] for x in d['exercises'])
-    assert len(next(r for r in state(p9)['routines'] if r['name']=='Rutina generada')['days'])==4
+    toolbar=p9.locator('.routines-toolbar')
+    expect(toolbar.locator('[data-go="generator"]')).to_have_count(0)
+    expect(toolbar.get_by_role('button',name='Importar rutina',exact=True)).to_be_visible()
+    expect(toolbar.get_by_role('button',name='Crear rutina')).to_be_visible()
     p9.locator('#nav [data-page="more"]').click()
     p9.locator('[data-go="calculators"]').click()
     assert p9.locator('[data-action="sport-calc"]').count()==17

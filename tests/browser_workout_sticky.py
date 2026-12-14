@@ -59,7 +59,7 @@ with sync_playwright() as pw:
   box,bar=floating.bounding_box(),nav.bounding_box()
   assert box['x']>=0 and box['x']+box['width']<=width+1
   assert box['y']+box['height']<=bar['y']
-  for button in floating.locator('button').all():
+  for button in floating.locator('button:visible').all():
    b=button.bounding_box()
    assert b['x']>=box['x'] and b['x']+b['width']<=box['x']+box['width']
   page.evaluate("window.scrollTo(0,200)")
@@ -71,6 +71,24 @@ with sync_playwright() as pw:
   floating.locator('#floatingTimerSubtract').click()
   expect(digits).to_have_text('02:00')
   assert page.evaluate("window.scrollY")==scroll
+  floating.locator('#floatingTimerToggle').click()
+  expect(floating.locator('#floatingTimerToggle')).to_have_text('Pausar')
+  restart=floating.get_by_role('button',name='Reiniciar',exact=True)
+  expect(restart).to_be_visible()
+  box=floating.bounding_box()
+  for button in floating.locator('button:visible').all():
+   b=button.bounding_box()
+   assert b['x']>=box['x'] and b['x']+b['width']<=box['x']+box['width']
+  floating.locator('#floatingTimerSubtract').click()
+  expect(digits).to_have_text('01:30')
+  restart.click()
+  expect(digits).to_have_text('02:00')
+  expect(floating.locator('#floatingTimerToggle')).to_have_text('Pausar')
+  floating.locator('#floatingTimerToggle').click()
+  expect(floating.locator('#floatingTimerToggle')).to_have_text('Iniciar')
+  expect(restart).to_be_hidden()
+  paused=digits.text_content()
+  expect(digits).to_have_text(paused)
   floating.locator('#floatingTimerToggle').click()
   expect(floating.locator('#floatingTimerToggle')).to_have_text('Pausar')
   nav.locator('[data-page="home"]').click();expect(floating).to_be_hidden()
@@ -89,8 +107,21 @@ with sync_playwright() as pw:
   page.locator('[data-action="back-workout"]').click()
   expect(floating).to_be_visible()
   expect(floating.locator('#floatingTimerSubtract')).to_be_disabled()
-  floating.locator('#floatingTimerAdd').click()
-  expect(digits).to_have_text('00:30')
+  expect(floating.locator('#floatingTimerToggle')).to_be_enabled()
+  floating.locator('#floatingTimerToggle').click()
+  expect(digits).to_have_text('01:00')
+  expect(floating.locator('#floatingTimerToggle')).to_have_text('Pausar')
+  floating.locator('#floatingTimerOpen').click()
+  page.locator('#timerCustom').fill('2')
+  page.locator('[data-action="timer-set"]:not([data-seconds])').click()
+  page.locator('[data-action="back-workout"]').click()
+  floating.locator('#floatingTimerToggle').click()
+  expect(digits).to_have_text('00:00',timeout=8000)
+  expect(floating.locator('#floatingTimerToggle')).to_have_text('Iniciar')
+  expect(restart).to_be_hidden()
+  floating.locator('#floatingTimerToggle').click()
+  expect(digits).to_have_text('00:02')
+  expect(restart).to_be_visible()
   ctx.close()
  browser.close()
 print('Reloj solo en entrenamiento y miniatura clicable al deslizar: 320, 390 y 1280 px.')

@@ -1,0 +1,32 @@
+name: Preparar ilustraciones para GYM LOG pruebas
+on:
+  push:
+    branches: ['review-media/transfer-266']
+    paths: ['.github/workflows/review-media-transfer.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    if: github.repository == 'JMRB92/GYMLOG_pruebas'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preparar el árbol sin tocar main
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat .review-upload/part-* > "$RUNNER_TEMP/gymlog.patch.gz"
+          echo "22d8f55e41ae491c83c98484655183c5b288d935d93169024ce7121d48072108  $RUNNER_TEMP/gymlog.patch.gz" | sha256sum --check
+          git switch --detach c3657dc72cfd1f1f8c6f4a29447d4211db95ff6c
+          gzip -dc "$RUNNER_TEMP/gymlog.patch.gz" | git apply --index --binary
+          test "$(git write-tree)" = 6d268c350e7aaa2ef3eceb04c0b3c9e1b9d62c36
+          node tests/storage-safety.mjs
+          node --test tests/*.test.mjs
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Añadir borradores solo a las fichas sin imágenes'
+          git push origin HEAD:refs/heads/review-media/validated-266

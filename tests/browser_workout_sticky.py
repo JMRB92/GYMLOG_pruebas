@@ -13,13 +13,14 @@ state={'version':1,'library':[],'routines':[],'sessions':[
  'dayNameSnapshot':'Pierna','startedAt':datetime.now(timezone.utc).isoformat(),'weightUnit':'kg',
  'exercises':[{'id':EX_ID,'exerciseId':'technogym-seated-adductor','name':'Aductor en máquina','metric':'reps','rest':90,
  'sets':[{'id':f's{i}','weight':40,'reps':10,'completed':False} for i in range(10)]}]},
- 'restTimer':{'running':True,'end':int(datetime.now(timezone.utc).timestamp()*1000)+600000,'remaining':600,'open':True,'hidden':False},
+ 'restTimer':{'running':False,'end':0,'remaining':120,'open':False,'hidden':True},
  'settings':{'unit':'kg','backupReminder':{'mode':'never','until':0}}}
 with sync_playwright() as pw:
  browser=pw.chromium.launch(headless=True,executable_path=os.environ.get('GYMLOG_CHROMIUM_PATH'))
  for width in (320,390,1280):
   ctx=browser.new_context(viewport={'width':width,'height':750},service_workers='block',is_mobile=width<600,has_touch=width<600)
-  ctx.add_init_script("if(localStorage.getItem('gymlog_pruebas_db')===null)localStorage.setItem('gymlog_pruebas_db',"+json.dumps(json.dumps(state))+");")
+  key=json.dumps(os.environ.get('GYMLOG_LEGACY_KEY','gymlog_pruebas_db'))
+  ctx.add_init_script(f'if(localStorage.getItem({key})===null)localStorage.setItem({key},'+json.dumps(json.dumps(state))+');')
   page=ctx.new_page();page.goto(BASE)
   nav=page.locator('#nav')
   nav.locator('[data-page="home"]').wait_for()
@@ -31,7 +32,7 @@ with sync_playwright() as pw:
    assert not page.locator('body').evaluate("el=>el.classList.contains('gl-timer-visible')")
   page.locator('#main [data-go="timer"]').click()
   expect(floating).to_be_hidden()
-  expect(page.locator('[data-action="timer-toggle"]')).to_have_text('Pausar')
+  expect(page.locator('[data-action="timer-toggle"]')).to_have_text('Iniciar')
   page.locator('#quickResume').click()
   expect(floating).to_be_visible()
   card=page.locator(f'[data-session-exercise="{EX_ID}"]')
@@ -54,14 +55,42 @@ with sync_playwright() as pw:
   }""")
   thumb.click();expect(page.locator('#exDetailTitle')).to_have_text('Aductor en máquina')
   page.locator('#exerciseDetailClose').click()
+  # The timer stays above navigation and the adjustments preserve the scroll position.
+  box,bar=floating.bounding_box(),nav.bounding_box()
+  assert box['x']>=0 and box['x']+box['width']<=width+1
+  assert box['y']+box['height']<=bar['y']
+  for button in floating.locator('button').all():
+   b=button.bounding_box()
+   assert b['x']>=box['x'] and b['x']+b['width']<=box['x']+box['width']
+  page.evaluate("window.scrollTo(0,200)")
+  scroll=page.evaluate("window.scrollY")
+  digits=floating.locator('#floatingTimerDigits')
+  expect(digits).to_have_text('02:00')
   floating.locator('#floatingTimerAdd').click()
-  expect(floating.locator('#floatingTimerToggle')).to_have_text('Pausar')
+  expect(digits).to_have_text('02:30')
+  floating.locator('#floatingTimerSubtract').click()
+  expect(digits).to_have_text('02:00')
+  assert page.evaluate("window.scrollY")==scroll
   floating.locator('#floatingTimerToggle').click()
-  expect(floating.locator('#floatingTimerToggle')).to_have_text('Iniciar')
+  expect(floating.locator('#floatingTimerToggle')).to_have_text('Pausar')
   nav.locator('[data-page="home"]').click();expect(floating).to_be_hidden()
   page.locator('#quickResume').click();expect(floating).to_be_visible()
-  expect(floating.locator('#floatingTimerToggle')).to_have_text('Iniciar')
-  floating.locator('#floatingTimerClose').click();expect(floating).to_be_hidden()
+  expect(floating.locator('#floatingTimerToggle')).to_have_text('Pausar')
+  floating.locator('#floatingTimerOpen').click()
+  expect(floating).to_be_hidden()
+  page.locator('[data-action="timer-set"][data-seconds="60"]').click()
+  expect(page.locator('#timerDigits')).to_have_text('01:00')
+  page.get_by_role('button',name='Quitar 30 segundos').click()
+  expect(page.locator('#timerDigits')).to_have_text('00:30')
+  page.get_by_role('button',name='Quitar 30 segundos').click()
+  expect(page.locator('#timerDigits')).to_have_text('00:00')
+  page.get_by_role('button',name='Quitar 30 segundos').click()
+  expect(page.locator('#timerDigits')).to_have_text('00:00')
+  page.locator('[data-action="back-workout"]').click()
+  expect(floating).to_be_visible()
+  expect(floating.locator('#floatingTimerSubtract')).to_be_disabled()
+  floating.locator('#floatingTimerAdd').click()
+  expect(digits).to_have_text('00:30')
   ctx.close()
  browser.close()
 print('Reloj solo en entrenamiento y miniatura clicable al deslizar: 320, 390 y 1280 px.')

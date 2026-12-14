@@ -93,8 +93,8 @@ with sync_playwright() as p:
     expect(page.locator('#floatingTimer')).to_be_hidden()
     page.locator('#nav [data-page="more"]').click();page.locator('[data-go="timer"]').click()
     old_end=state(page)['restTimer']['end']
-    page.locator('[data-action="timer-add"][data-seconds="15"]').click();settled(page)
-    assert abs(state(page)['restTimer']['end']-old_end-15000)<1000
+    page.locator('[data-action="timer-add"][data-seconds="30"]').click();settled(page)
+    assert abs(state(page)['restTimer']['end']-old_end-30000)<1000
     page.locator('[data-action="timer-toggle"]').click();settled(page)
     assert state(page)['restTimer']['running'] is False
     expect(page.locator('#floatingTimer')).to_be_hidden()

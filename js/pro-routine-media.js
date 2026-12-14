@@ -166,13 +166,13 @@ const entries=new Map(Object.entries({
     "Colócate de lado a la polea y aleja el agarre del pecho sin dejar que el tronco rote."
   ],
   "w52e4ywsmw4twqx1": [
-    "excel-29",
-    "excel-29",
-    "tamadu-723",
-    "Jalón al pecho con agarre ancho",
+    "Jalón unilateral en polea",
+    "excel-171",
+    "tamadu-1972",
+    "Jalón unilateral en polea",
     "Polea",
     "Espalda",
-    "Dirige los codos hacia abajo hasta acercar la barra al pecho; retorna con control."
+    ""
   ],
   "4mjtwznfmw4twqx1": [
     "usmqoi3jmw4twqwy",
@@ -193,28 +193,20 @@ const entries=new Map(Object.entries({
     "Tira de la cuerda hacia la altura de la cara separando sus extremos y mantén el cuello relajado."
   ],
   "76euh6dnmw4twqx1": [
-    "excel-54",
-    "excel-54",
-    "tamadu-94",
-    "Curl de bíceps con barra Z",
-    "Barra Z",
-    "Bíceps",
-    "Flexiona los codos manteniendo el tronco estable y desciende despacio."
-  ],
-  "gymlog114-slot-saaf23izmw4twqx1-5-8": [
-    "excel-15",
-    "excel-15",
-    "tamadu-805",
-    "Extensión de tríceps en polea con cuerda",
-    "Polea",
-    "Tríceps",
-    "Mantén los brazos próximos al tronco y extiende los codos; controla el retorno."
+    "pro-alternar-brazos",
+    "",
+    "#alternar-brazos",
+    "Bíceps / Tríceps",
+    "No fijado",
+    "Brazos",
+    "La rutina indica alternar bíceps y tríceps sin fijar un ejercicio concreto."
   ]
 }));
 function find(ex,library,catalog){
  const row=entries.get(ex?.id);
  if(!row||ex.exerciseId!==row[0]||ex.referenceExerciseId!==row[1])return null;
  const [,,target,name,equipment,group,instructions]=row;
+ if(target==='#alternar-brazos')return {ref:null,visual:{image:'assets/pro-routine-media/alternar-brazos.webp',end:'',kind:'muscle-group',source:'Ilustración anatómica genérica de GYM LOG generada con IA'},name,equipment,group,instructions};
  if(target.startsWith('@')){
   const path='assets/pro-routine-media/'+target.slice(1);
   return {ref:null,visual:{image:path+'-inicio.webp',end:path+'-final.webp',source:'Ilustraciones de GYM LOG generadas con IA; borradores pendientes de revisión'},name,equipment,group,instructions};

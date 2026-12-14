@@ -989,17 +989,17 @@
     "days": [
       {
         "id": "6dwyqrh9mw4twqx1",
-        "name": "Día 1 — Lunes — Pierna A",
+        "name": "Lunes — Pierna A",
         "exercises": [
           {
             "id": "5osnbcopmw4twqx1",
             "exerciseId": "mqaxvqzxmw4twqwy",
-            "name": "Aductor (cierre)",
+            "name": "Aductor en máquina (cierre)",
             "variant": "",
             "sets": 3,
             "reps": "10–15",
-            "rest": 120,
-            "notes": "",
+            "rest": 90,
+            "notes": "Cargas indicadas: 70-70-70",
             "metric": "reps",
             "catalogName": "Aducción de cadera en máquina",
             "referenceExerciseId": "excel-223"
@@ -1011,8 +1011,8 @@
             "variant": "",
             "sets": 4,
             "reps": "10–15",
-            "rest": 120,
-            "notes": "",
+            "rest": 90,
+            "notes": "Cargas indicadas: 15-15-15 discos",
             "metric": "reps",
             "catalogName": "Extensión de piernas en máquina",
             "referenceExerciseId": "excel-203"
@@ -1025,7 +1025,7 @@
             "sets": 3,
             "reps": "8–12",
             "rest": 120,
-            "notes": "",
+            "notes": "Cargas indicadas: 12-12-12",
             "metric": "reps",
             "catalogName": "Zancadas caminando con mancuernas",
             "referenceExerciseId": "excel-209"
@@ -1038,7 +1038,7 @@
             "sets": 4,
             "reps": "8–12",
             "rest": 120,
-            "notes": "",
+            "notes": "Cargas indicadas: 80-80-80",
             "metric": "reps",
             "catalogName": "Prensa de piernas inclinada a 45°",
             "referenceExerciseId": "excel-206"
@@ -1050,8 +1050,8 @@
             "variant": "",
             "sets": 4,
             "reps": "15–20",
-            "rest": 120,
-            "notes": "",
+            "rest": 90,
+            "notes": "Cargas indicadas: 80-80-80",
             "metric": "reps",
             "catalogName": "Elevación de gemelos de pie en máquina",
             "referenceExerciseId": "excel-227"
@@ -1064,7 +1064,7 @@
             "sets": 3,
             "reps": "8–12",
             "rest": 120,
-            "notes": "",
+            "notes": "Cargas indicadas: sin peso",
             "metric": "reps",
             "catalogName": "Sentadilla Hack en máquina",
             "referenceExerciseId": "excel-204"
@@ -1073,7 +1073,7 @@
       },
       {
         "id": "wuy1ea8rmw4twqx1",
-        "name": "Día 2 — Martes — Pecho, hombro y tríceps",
+        "name": "Martes — Pecho + hombro + tríceps",
         "exercises": [
           {
             "id": "b0cm0etjmw4twqx1",
@@ -1083,7 +1083,7 @@
             "sets": 4,
             "reps": "8–12",
             "rest": 120,
-            "notes": "",
+            "notes": "Cargas indicadas: 20-30-30-30",
             "metric": "reps",
             "catalogName": "Press inclinado en máquina",
             "referenceExerciseId": "excel-144"
@@ -1096,7 +1096,7 @@
             "sets": 3,
             "reps": "6–10",
             "rest": 120,
-            "notes": "",
+            "notes": "Cargas indicadas: 20-20-20-20",
             "metric": "reps",
             "catalogName": "Press de banca en máquina sentado",
             "referenceExerciseId": "excel-9"
@@ -1108,8 +1108,8 @@
             "variant": "",
             "sets": 3,
             "reps": "10–15",
-            "rest": 120,
-            "notes": "",
+            "rest": 90,
+            "notes": "Cargas indicadas: 35-35-35 // 60-60-60",
             "metric": "reps",
             "catalogName": "Aperturas en máquina Peck Deck o Contractora",
             "referenceExerciseId": "excel-3"
@@ -1122,7 +1122,7 @@
             "sets": 3,
             "reps": "8–12",
             "rest": 120,
-            "notes": "",
+            "notes": "Cargas indicadas: 15-15-15 x2",
             "metric": "reps",
             "catalogName": "Press de pecho en polea baja",
             "referenceExerciseId": "excel-146"
@@ -1134,8 +1134,8 @@
             "variant": "",
             "sets": 4,
             "reps": "12–20",
-            "rest": 120,
-            "notes": "",
+            "rest": 90,
+            "notes": "Cargas indicadas: 50-50-50",
             "metric": "reps",
             "catalogName": "Elevaciones laterales en máquina",
             "referenceExerciseId": "excel-181"
@@ -1147,8 +1147,8 @@
             "variant": "",
             "sets": 3,
             "reps": "8–12",
-            "rest": 120,
-            "notes": "",
+            "rest": 90,
+            "notes": "Cargas indicadas: 60-60-60",
             "metric": "reps",
             "catalogName": "Extensión de tríceps en polea con cuerda",
             "referenceExerciseId": "excel-15"
@@ -1156,12 +1156,12 @@
           {
             "id": "n9ccll98mw4twqx1",
             "exerciseId": "r21qkcs5mw4twqwy",
-            "name": "Extensión de tríceps sobre cabeza",
+            "name": "Extensión tríceps sobre cabeza",
             "variant": "",
             "sets": 3,
             "reps": "10–15",
-            "rest": 120,
-            "notes": "",
+            "rest": 90,
+            "notes": "Cargas indicadas: 40-40-40",
             "metric": "reps",
             "catalogName": "Extensión de tríceps sobre la cabeza en polea con cuerda",
             "referenceExerciseId": "excel-201"
@@ -1170,7 +1170,7 @@
       },
       {
         "id": "96zl8a46mw4twqx1",
-        "name": "Día 3 — Miércoles — Espalda y bíceps",
+        "name": "Miércoles — Espalda + bíceps",
         "exercises": [
           {
             "id": "p6h335m5mw4twqx1",
@@ -1180,7 +1180,7 @@
             "sets": 4,
             "reps": "6–10",
             "rest": 120,
-            "notes": "",
+            "notes": "Cargas indicadas: 60-70-70-60",
             "metric": "reps",
             "catalogName": "Jalón con agarre ancho",
             "referenceExerciseId": "excel-29"
@@ -1193,7 +1193,7 @@
             "sets": 4,
             "reps": "8–12",
             "rest": 120,
-            "notes": "",
+            "notes": "Cargas indicadas: 70-70-70-70",
             "metric": "reps",
             "catalogName": "Remo sentado en polea baja",
             "referenceExerciseId": "excel-161"
@@ -1206,7 +1206,7 @@
             "sets": 3,
             "reps": "8–12",
             "rest": 120,
-            "notes": "",
+            "notes": "Cargas indicadas: 40-40-40 x2",
             "metric": "reps",
             "catalogName": "Remo unilateral en máquina",
             "referenceExerciseId": "excel-167"
@@ -1218,8 +1218,8 @@
             "variant": "",
             "sets": 3,
             "reps": "10–15",
-            "rest": 120,
-            "notes": "",
+            "rest": 90,
+            "notes": "Cargas indicadas: 30-30-30-30",
             "metric": "reps",
             "catalogName": "Pullover en polea con cuerda",
             "referenceExerciseId": "excel-177"
@@ -1231,8 +1231,8 @@
             "variant": "",
             "sets": 4,
             "reps": "12–20",
-            "rest": 120,
-            "notes": "",
+            "rest": 90,
+            "notes": "Cargas indicadas: 40-40-40-40",
             "metric": "reps",
             "catalogName": "Face pull en polea con cuerda",
             "referenceExerciseId": "excel-188"
@@ -1244,8 +1244,8 @@
             "variant": "",
             "sets": 2,
             "reps": "12–20",
-            "rest": 120,
-            "notes": "",
+            "rest": 90,
+            "notes": "Cargas indicadas: 30-30",
             "metric": "reps",
             "catalogName": "Aperturas inversas en máquina (Peck Deck invertido)",
             "referenceExerciseId": "excel-180"
@@ -1257,8 +1257,8 @@
             "variant": "",
             "sets": 3,
             "reps": "8–12",
-            "rest": 120,
-            "notes": "",
+            "rest": 90,
+            "notes": "Cargas indicadas: 12-12-12",
             "metric": "reps",
             "catalogName": "Curl alterno con mancuernas",
             "referenceExerciseId": "excel-52"
@@ -1270,8 +1270,8 @@
             "variant": "",
             "sets": 3,
             "reps": "10–15",
-            "rest": 120,
-            "notes": "",
+            "rest": 90,
+            "notes": "Cargas indicadas: 20-20-20",
             "metric": "reps",
             "catalogName": "Curl inclinado con mancuernas",
             "referenceExerciseId": "excel-57"
@@ -1280,7 +1280,7 @@
       },
       {
         "id": "q5ukxyrhmw4twqx1",
-        "name": "Día 4 — Jueves — Pierna B y extras",
+        "name": "Jueves — Pierna B + extras",
         "exercises": [
           {
             "id": "auwk3kx6mw4twqx1",
@@ -1289,8 +1289,8 @@
             "variant": "",
             "sets": 3,
             "reps": "12–20",
-            "rest": 120,
-            "notes": "",
+            "rest": 90,
+            "notes": "Cargas indicadas: 40-40-40",
             "metric": "reps",
             "catalogName": "Abducción de cadera en máquina",
             "referenceExerciseId": "excel-225"
@@ -1303,7 +1303,7 @@
             "sets": 4,
             "reps": "8–12",
             "rest": 120,
-            "notes": "",
+            "notes": "Cargas indicadas: 80-120-120-120",
             "metric": "reps",
             "catalogName": "Hip thrust en máquina específica",
             "referenceExerciseId": "excel-217"
@@ -1315,8 +1315,8 @@
             "variant": "",
             "sets": 3,
             "reps": "10–15",
-            "rest": 120,
-            "notes": "",
+            "rest": 90,
+            "notes": "Cargas indicadas: 60-60-60",
             "metric": "reps",
             "catalogName": "Curl femoral sentado en máquina de discos",
             "referenceExerciseId": "excel-212"
@@ -1329,7 +1329,7 @@
             "sets": 3,
             "reps": "8–10",
             "rest": 120,
-            "notes": "",
+            "notes": "Cargas indicadas: 35-35-35",
             "metric": "reps",
             "catalogName": "Peso muerto rumano con barra",
             "referenceExerciseId": "excel-214"
@@ -1341,8 +1341,8 @@
             "variant": "",
             "sets": 3,
             "reps": "10–15",
-            "rest": 120,
-            "notes": "",
+            "rest": 90,
+            "notes": "Cargas indicadas: 60-60-60",
             "metric": "reps",
             "catalogName": "Curl de pierna tumbado en máquina de femoral",
             "referenceExerciseId": "excel-97"
@@ -1354,7 +1354,7 @@
             "variant": "",
             "sets": 2,
             "reps": "10–15",
-            "rest": 120,
+            "rest": 90,
             "notes": "",
             "metric": "reps",
             "catalogName": "Hiperextensiones lumbares con lastre",
@@ -1367,7 +1367,7 @@
             "variant": "",
             "sets": 3,
             "reps": "8–15",
-            "rest": 120,
+            "rest": 90,
             "notes": "",
             "metric": "reps",
             "catalogName": "Abdominales con rueda",
@@ -1379,8 +1379,8 @@
             "name": "Pallof press",
             "variant": "",
             "sets": 2,
-            "reps": "10–15",
-            "rest": 120,
+            "reps": "10–15/lado",
+            "rest": 90,
             "notes": "",
             "metric": "reps",
             "catalogName": "Pallof press en polea",
@@ -1390,7 +1390,7 @@
       },
       {
         "id": "umau7109mw4twqx1",
-        "name": "Día 5 — Sábado — Pecho, espalda y hombro",
+        "name": "Sábado — Pecho + espalda",
         "exercises": [
           {
             "id": "euzb1ungmw4twqx1",
@@ -1400,10 +1400,11 @@
             "sets": 3,
             "reps": "6–10",
             "rest": 120,
-            "notes": "",
+            "notes": "Cargas indicadas: 20-30-30",
             "metric": "reps",
             "catalogName": "Press inclinado en máquina",
-            "referenceExerciseId": "excel-144"
+            "referenceExerciseId": "excel-144",
+            "section": "Pecho"
           },
           {
             "id": "l49p4xuxmw4twqx1",
@@ -1412,24 +1413,26 @@
             "variant": "",
             "sets": 3,
             "reps": "10–15",
-            "rest": 120,
-            "notes": "",
+            "rest": 90,
+            "notes": "Cargas indicadas: 60-60-60",
             "metric": "reps",
             "catalogName": "Aperturas en máquina Peck Deck o Contractora",
-            "referenceExerciseId": "excel-3"
+            "referenceExerciseId": "excel-3",
+            "section": "Pecho"
           },
           {
             "id": "w52e4ywsmw4twqx1",
-            "exerciseId": "excel-29",
-            "name": "Jalón al pecho",
-            "variant": "Agarre bilateral",
+            "exerciseId": "Jalón unilateral en polea",
+            "name": "Jalón unilateral",
+            "variant": "",
             "sets": 3,
             "reps": "8–12",
             "rest": 120,
-            "notes": "",
+            "notes": "Cargas indicadas: 40-40-40x2",
             "metric": "reps",
-            "catalogName": "Jalón con agarre ancho",
-            "referenceExerciseId": "excel-29"
+            "catalogName": "Jalón unilateral en polea",
+            "referenceExerciseId": "excel-171",
+            "section": "Espalda"
           },
           {
             "id": "4mjtwznfmw4twqx1",
@@ -1439,10 +1442,11 @@
             "sets": 3,
             "reps": "8–12",
             "rest": 120,
-            "notes": "",
+            "notes": "Cargas indicadas: 72-72-72",
             "metric": "reps",
             "catalogName": "Remo en máquina con apoyo de pecho",
-            "referenceExerciseId": "excel-169"
+            "referenceExerciseId": "excel-169",
+            "section": "Espalda"
           },
           {
             "id": "40s9t10emw4twqx1",
@@ -1451,11 +1455,12 @@
             "variant": "",
             "sets": 3,
             "reps": "10–15",
-            "rest": 120,
-            "notes": "",
+            "rest": 90,
+            "notes": "Cargas indicadas: 40-40-49",
             "metric": "reps",
             "catalogName": "Face pull en polea con cuerda",
-            "referenceExerciseId": "excel-188"
+            "referenceExerciseId": "excel-188",
+            "section": "Hombro"
           },
           {
             "id": "liepwjk7mw4twqx1",
@@ -1464,45 +1469,33 @@
             "variant": "",
             "sets": 3,
             "reps": "10–15",
-            "rest": 120,
+            "rest": 90,
             "notes": "",
             "metric": "reps",
             "catalogName": "Elevaciones laterales en máquina",
-            "referenceExerciseId": "excel-181"
+            "referenceExerciseId": "excel-181",
+            "section": "Hombro"
           },
           {
             "id": "76euh6dnmw4twqx1",
-            "exerciseId": "excel-54",
-            "name": "Curl de bíceps con barra Z",
+            "exerciseId": "pro-alternar-brazos",
+            "name": "Bíceps / Tríceps",
             "variant": "",
             "sets": 3,
             "reps": "15–20",
-            "rest": 120,
-            "notes": "",
+            "rest": 90,
+            "notes": "Alternar bíceps y tríceps. No se fija un ejercicio concreto.",
             "metric": "reps",
-            "catalogName": "Curl con barra EZ",
-            "referenceExerciseId": "excel-54",
-            "catalogStatus": "pending"
-          },
-          {
-            "id": "gymlog114-slot-saaf23izmw4twqx1-5-8",
-            "exerciseId": "excel-15",
-            "name": "Extensión de tríceps en polea con cuerda",
-            "variant": "",
-            "sets": 3,
-            "reps": "15–20",
-            "rest": 120,
-            "notes": "",
-            "metric": "reps",
-            "catalogName": "Extensión de tríceps en polea con cuerda",
-            "referenceExerciseId": "excel-15",
-            "catalogStatus": "pending"
+            "catalogName": "Bíceps / Tríceps",
+            "referenceExerciseId": "",
+            "catalogStatus": "pending",
+            "section": "Alternar"
           }
         ]
       }
     ],
     "createdAt": "2026-11-06T10:25:46.309Z",
-    "sourceNotes": "RIR general recomendado 1–2 según la indicación de la rutina; selección exacta del ejercicio de bíceps y tríceps del Día 5 pendiente.",
+    "sourceNotes": "RIR: 1–2 en la mayoría de series; no hace falta llegar al fallo en todas. Descanso: 2–3 min en compuestos y 60–90 s en aislantes. Progresión: al completar el máximo de repeticiones en todas las series con buena técnica, sube el peso. Ejemplo 3×6–10: 8 / 8 / 7, mantén el peso; 10 / 10 / 10, súbelo. Con el nuevo peso, empieza de nuevo en 6–8 repeticiones.",
     "brand": "gymlog"
   },
   {

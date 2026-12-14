@@ -5,7 +5,7 @@ await import('../js/technogym-final.js');
 await import('../js/catalog.js');
 await import('../js/pro-routine-media.js');
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
-test('Suplementos para los 23 huecos de la plantilla PRO sin mutar ejercicios ni reutilizar enlaces erróneos',()=>{
+test('Suplementos para los 22 posiciones de la plantilla PRO sin mutar ejercicios ni reutilizar enlaces erróneos',()=>{
  const html=read('index.html');
  const db={library:[...JSON.parse(html.match(/id="embeddedCatalog">([\s\S]*?)<\/script>/)[1]),...GymCatalog.pilot].map(GymCatalog.toApp)};
  const a=html.indexOf('const verifiedLegacyReferences'),b=html.indexOf('const FALLBACK_IMAGE=',a);
@@ -21,9 +21,9 @@ test('Suplementos para los 23 huecos de la plantilla PRO sin mutar ejercicios ni
   supplements.push(next.visual.image);
   assert.equal(helpers.missingProExerciseMedia({...ex,exerciseId:'tamadu-9'},null),null);
   assert.equal(helpers.missingProExerciseMedia({...ex,id:'personal-slot'},null),null);
-  if(next.ref===null)for(const path of [next.visual.image,next.visual.end])assert.ok(existsSync(new URL('../'+path,import.meta.url)),path);
+  if(next.ref===null)for(const path of [next.visual.image,next.visual.end].filter(Boolean))assert.ok(existsSync(new URL('../'+path,import.meta.url)),path);
  }
- assert.equal(supplements.length,23);
- assert.equal(new Set(supplements).size,20);
+ assert.equal(supplements.length,22);
+ assert.equal(new Set(supplements).size,21);
  assert.equal(JSON.stringify(r),snapshot);
 });

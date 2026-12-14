@@ -28,7 +28,9 @@ with sync_playwright() as pw:
         assert src and 'sin-imagen' not in src,ex['name']
         start_images.append(src)
         page.locator('#exerciseDetailClose').click()
-    assert len(start_images)==37
+    assert len(start_images)==36
+    assert any("tamadu-1972" in src for src in start_images)
+    assert any("alternar-brazos.webp" in src for src in start_images)
     checks=page.evaluate("""async paths=>await Promise.all([...new Set(paths)].map(async path=>{
       const img=new Image();img.referrerPolicy='no-referrer';img.src=path;
       try{await Promise.race([img.decode(),new Promise((_,reject)=>setTimeout(()=>reject(Error('timeout')),12000))]);return [path,img.naturalWidth>0]}catch(e){return [path,false]}

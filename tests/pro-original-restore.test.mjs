@@ -1,12 +1,27 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {createHash} from 'node:crypto';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
-test('Plantilla PRO original: los 37 ejercicios coinciden íntegramente con la versión oficial',()=>{
+test('Plantilla PRO: conserva los 36 bloques y las cargas de la versión enviada por Juanma',()=>{
  const routine=JSON.parse(read('data/routines.json')).find(r=>r.id==='saaf23izmw4twqx1');
- assert.equal(createHash('sha256').update(JSON.stringify({...routine,name:'GYM LOG — Hipertrofia 5 días'})).digest('hex'),'58f89a58ad9da98cb404b7deea50a7614e7a7f6fd9dcef9c7868b4c4c42009f4');
  assert.equal(routine.name,'PRO - Hipertrofia 5 días');
+ assert.deepEqual(routine.days.map(d=>d.exercises.length),[6,7,8,8,7]);
+ assert.match(routine.sourceNotes,/8 \/ 8 \/ 7.*10 \/ 10 \/ 10/);
+ const [mon,tue,wed,thu,sat]=routine.days.map(d=>d.exercises);
+ assert.equal(mon[1].sets,4);
+ assert.equal(mon[1].notes,'Cargas indicadas: 15-15-15 discos');
+ assert.equal(tue[1].sets,3);
+ assert.equal(tue[1].notes,'Cargas indicadas: 20-20-20-20');
+ assert.equal(tue[2].notes,'Cargas indicadas: 35-35-35 // 60-60-60');
+ assert.equal(wed[2].notes,'Cargas indicadas: 40-40-40 x2');
+ assert.equal(thu[7].reps,'10–15/lado');
+ assert.deepEqual(sat.map(e=>e.name),['Press inclinado','Aperturas','Jalón unilateral','Remo con apoyo de pecho','Face pull','Elevaciones laterales','Bíceps / Tríceps']);
+ assert.deepEqual(sat.map(e=>e.section),['Pecho','Pecho','Espalda','Espalda','Hombro','Hombro','Alternar']);
+ assert.equal(sat[4].notes,'Cargas indicadas: 40-40-49');
+ assert.equal(sat[5].notes,'');
+ assert.equal(sat[6].referenceExerciseId,'');
+ assert.equal(sat[6].reps,'15–20');
+ assert.equal(sat[6].sets,3);
  const fn=read('index.html').split('function restoreOfficialProDays(')[1].split('async function syncExternalTemplates(')[0];
  const restore=new Function('return function restoreOfficialProDays('+fn)();
  const old=structuredClone(routine);

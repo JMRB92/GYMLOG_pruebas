@@ -1,0 +1,30 @@
+name: Ensayo de migración GYM LOG 3.0
+on:
+  push:
+    branches: ['release/gymlog-3-migracion']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rehearsal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: JMRB92/GYMLOG
+          ref: 81693da919d8ed0b77d27f4e00e74896e56979ce
+          path: .production-reference
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/storage-safety.mjs && node --test tests/*.test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Ensayar la actualización de la aplicación sin publicar
+        run: python -u tests/rehearse-production.py --public .production-reference

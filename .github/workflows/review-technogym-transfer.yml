@@ -1,0 +1,32 @@
+name: Preparar ilustraciones Technogym para pruebas
+on:
+  push:
+    branches: ['review-media/transfer-technogym-85']
+    paths: ['.github/workflows/review-technogym-transfer.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    if: github.repository == 'JMRB92/GYMLOG_pruebas'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preparar el árbol sin tocar main
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat .review-upload/part-* > "$RUNNER_TEMP/gymlog-tg.patch.gz"
+          echo "7912a8ac11b8efcf7844266a37de5000772e2a9d1aa1897a76ac9770ad5e2691  $RUNNER_TEMP/gymlog-tg.patch.gz" | sha256sum --check
+          git switch --detach c2585118fc7f4495be440785029bebbc89d6d4c2
+          gzip -dc "$RUNNER_TEMP/gymlog-tg.patch.gz" | git apply --index --binary
+          test "$(git write-tree)" = d0354551d6a5a246c5436fe0985e4c4d1cdca970
+          node tests/storage-safety.mjs
+          node --test tests/*.test.mjs
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Añadir miniaturas e ilustraciones a las 85 fichas Technogym'
+          git push origin HEAD:refs/heads/review-media/validated-technogym-85

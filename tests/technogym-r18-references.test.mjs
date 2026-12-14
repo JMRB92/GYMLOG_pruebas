@@ -16,7 +16,10 @@ test('Las 85 fichas, incluidas las 72 históricas, conservan un ID único',()=>{
   assert.equal(catalog.validate(catalog.pilot).length,85);
   for(const id of Object.keys(historical))assert.ok(id in references,id);
   const embedded=JSON.parse(read('index.html').toString().match(/id="embeddedCatalog">([\s\S]*?)<\/script>/)[1]);
-  assert.equal(embedded.filter(row=>catalog.visual(row).image).length+catalog.pilot.length,414);
+  const imageOf=row=>catalog.visual(row).image;
+  const drafts=embedded.filter(row=>imageOf(row).startsWith('assets/review-exercises/'));
+  assert.equal(drafts.length,257);
+  assert.equal(embedded.filter(row=>imageOf(row)&&!imageOf(row).startsWith('assets/review-exercises/')).length+catalog.pilot.length,414);
 });
 
 test('Cada ficha tiene foto auténtica de equipo, y distingue ejecución cuando hay evidencia',()=>{

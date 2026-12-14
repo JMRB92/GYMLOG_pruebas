@@ -28,7 +28,9 @@ with sync_playwright() as pw:
     data=page.evaluate("""() => [...JSON.parse(document.getElementById('embeddedCatalog').textContent),...GymCatalog.pilot].map(r=>({id:r.id,name:r.name,...GymCatalog.visual(r)}))""")
     tamadu=[r for r in data if r['id'].startswith('tamadu-') and r['image']]
     tg=[r for r in data if r['id'].startswith('technogym-')]
-    assert len(tamadu)==329 and len(tg)==85
+    drafts=[r for r in tamadu if r["image"].startswith("assets/review-exercises/")]
+    assert len(drafts)==257 and len(tamadu)-len(drafts)==329 and len(tg)==85
+    assert all(r["end"]==r["image"].replace("-inicio.webp","-final.webp") for r in drafts)
     urls=page.evaluate("""rows=>[...new Set(rows.flatMap(r=>[r.image,r.end]).filter(Boolean).concat(Object.values(GymTechnogym.references).flatMap(r=>[...r.execution,...r.equipment].map(m=>m.image).filter(Boolean))))]""",data)
     print(f"Decodificando {len(urls)} imágenes en Chromium (sin caché PWA)",flush=True)
     result=page.evaluate("""async urls=>{
@@ -47,7 +49,7 @@ with sync_playwright() as pw:
     failed=[x for x in result if x['error']]
     print(json.dumps({'total':len(result),'decoded':len(result)-len(failed),'failed':failed},ensure_ascii=False),flush=True)
     page.locator('#nav [data-page="library"]').click()
-    for row in [tamadu[0],tg[0]]:
+    for row in [next(r for r in tamadu if r not in drafts),tg[0],drafts[0]]:
         page.locator('#libSearch').fill(row['name'])
         card=page.locator('.gl-library-card').filter(has=page.locator('button.exercise-open[data-exercise-id="'+row['id']+'"]')).first
         card.wait_for()
@@ -55,7 +57,9 @@ with sync_playwright() as pw:
         assert decoded(thumb, {'noPlaceholder':True}),row['id']
         card.locator('button.exercise-open').click()
         detail=page.locator('#exerciseDetailImage')
-        assert decoded(detail, {'noPlaceholder':True}),row['id']
+        assert decoded(detail, {'noPlaceholder':True})
+        if row in drafts:
+            assert decoded(page.locator('.exercise-detail-image[src$="-final.webp"]'), {'noPlaceholder':True,'contains':'assets/review-exercises/'}),row['id']
         page.locator('#exerciseDetailClose').click()
     assert not failed, f'{len(failed)} imágenes no decodificadas'
     ctx.close()

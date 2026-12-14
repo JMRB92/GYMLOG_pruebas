@@ -24,5 +24,5 @@ test('Technogym: vinculación explícita conserva ID independiente y no altera a
  assert.equal(C.pilot[0].id,'technogym-mg46');assert.match(C.visual(C.pilot[0]).image,/^assets\/technogym\//);
 });
 test('Technogym: etiquetado visible y caché de código actualizada',()=>{
- assert.ok(html.includes('Otros modelos compatibles'));assert.ok(html.includes('technogym-final'));assert.ok(read('sw.js').includes('js/catalog.js?v=technogym-final'));
+ assert.ok(html.includes('Otros modelos compatibles'));assert.ok(html.includes('technogym-final'));assert.ok(read('sw.js').includes(html.match(/js\/catalog\.js\?v=[a-z-]+/)[0]));
 });

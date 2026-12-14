@@ -484,7 +484,7 @@
     "days": [
       {
         "id": "a43cwjl0mw4twqx2",
-        "name": "DÍA 1 — PECHO Y TRÍCEPS",
+        "name": "Día 1 — Pecho y tríceps",
         "exercises": [
           {
             "id": "q4ircvvvmw4twqx2",
@@ -585,7 +585,7 @@
       },
       {
         "id": "ttak09c9mw4twqx2",
-        "name": "DÍA 2 — ESPALDA Y BÍCEPS",
+        "name": "Día 2 — Espalda y bíceps",
         "exercises": [
           {
             "id": "4he0fkl1mw4twqx4",
@@ -687,7 +687,7 @@
       },
       {
         "id": "qvzacipbmw4twqx4",
-        "name": "DÍA 3 — PIERNAS COMPLETAS",
+        "name": "Día 3 — Piernas completas",
         "exercises": [
           {
             "id": "blb4k4r5mw4twqx4",
@@ -788,7 +788,7 @@
       },
       {
         "id": "6707a51zmw4twqx4",
-        "name": "DÍA 4 — HOMBROS",
+        "name": "Día 4 — Hombros",
         "exercises": [
           {
             "id": "nhq9pjwlmw4twqx4",
@@ -874,7 +874,7 @@
       },
       {
         "id": "h9snusggmw4twqx5",
-        "name": "DÍA 5 — TREN SUPERIOR — ESPALDA, PECHO Y BRAZOS",
+        "name": "Día 5 — Tren superior: espalda, pecho y brazos",
         "exercises": [
           {
             "id": "cezu9xqomw4twqx5",
@@ -895,14 +895,14 @@
           {
             "id": "7m8q0mk8mw4twqx5",
             "exerciseId": "excel-170",
-            "name": "Máquina \"T\" agarre superior",
+            "name": "Máquina «T» agarre superior",
             "variant": "",
             "sets": 4,
             "reps": "12, 10, 8, 6",
             "rest": 120,
             "notes": "",
             "metric": "reps",
-            "catalogName": "Máquina \"T\" agarre superior",
+            "catalogName": "Máquina «T» agarre superior",
             "rir": "indicado sin valor",
             "referenceExerciseId": "excel-170",
             "referenceVideoUrl": "",

@@ -33,7 +33,12 @@ with sync_playwright() as pw:
   page.locator('#main [data-go="timer"]').click()
   expect(floating).to_be_hidden()
   expect(page.locator('[data-action="timer-toggle"]')).to_have_text('Iniciar')
-  page.locator('#quickResume').click()
+  quick=page.locator('#quickResume')
+  expect(quick).to_have_accessible_name('Reanudar entrenamiento')
+  assert ' '.join(quick.inner_text().split())=='Reanudar entrenamiento'
+  assert quick.evaluate("el=>{const box=el.getBoundingClientRect();return box.right<=innerWidth && el.scrollWidth<=el.clientWidth+1}")
+  assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+  quick.click()
   expect(floating).to_be_visible()
   card=page.locator(f'[data-session-exercise="{EX_ID}"]')
   expect(card.locator('.gl-previous-set').nth(0)).to_contain_text('50 kg × 5')

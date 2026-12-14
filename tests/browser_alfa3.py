@@ -161,6 +161,11 @@ with sync_playwright() as p:
             expect(page.locator(f'[data-action="routine-edit"][data-id="{routine_id}"]')).to_be_disabled()
         expect(page.locator(f'[data-action="delete-routine"][data-id="{routine_id}"]')).to_have_count(0)
     expect(page.locator('[data-action="routine-edit"][data-id="test-r"]')).to_be_enabled()
+    expect(page.locator('.gl-routine-card summary', has_text='Opciones')).to_have_count(0)
+    for card in page.locator('.gl-routine-card').all():
+        expect(card.locator('.gl-routine-logo')).to_have_attribute('src','gym-log-logo.png')
+        expect(card.locator('.gl-routine-direct-actions [data-action="share-routine"]')).to_be_visible()
+        expect(card.locator('.gl-routine-direct-actions [data-action="duplicate-routine"]')).to_be_visible()
     assert not errors,errors
     ctx.close()
     # Registro avanzado: migrar sesión activa, registrar dropset y conservar datos tras recargar.

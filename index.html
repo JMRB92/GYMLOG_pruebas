@@ -497,6 +497,7 @@ function eligibleExercises(){
 const verifiedLegacyReferences=Object.freeze({"excel-223":12,"excel-203":369,"excel-204":1414,"excel-144":1773,"excel-9":129,"excel-3":135,"excel-181":1744,"excel-180":139,"excel-225":1748,"excel-217":1528,"excel-97":365});const historicalMediaEquivalents=Object.freeze({'tamadu-12':'technogym-seated-adductor','tamadu-369':'technogym-leg-extension','tamadu-1414':'technogym-hack-squat','tamadu-1773':'technogym-incline-chest-press','tamadu-1744':'technogym-lateral-raise','tamadu-139':'technogym-reverse-fly','tamadu-1748':'technogym-seated-abductor','tamadu-1528':'technogym-hip-thrust','tamadu-365':'technogym-prone-leg-curl'});
 function matchedCatalogExercise(e){
  if(!e)return null;
+ if(e.exerciseId===''&&e.referenceExerciseId==='')return null;
  const stored=db.library.find(r=>r.id===e.exerciseId)||db.library.find(r=>r.id===e.id);
  let exact=null;
  for(const id of [e.referenceExerciseId,stored?.referenceExerciseId,e.exerciseId,e.id].filter(Boolean)){
@@ -632,7 +633,7 @@ async function importCatalogFile(event){event.target.value='';alert('La bibliote
 function proPasswordSignature(v){let h=2166136261;for(let i=0;i<String(v).length;i++){h^=String(v).charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16)}async function loadProConfig(){try{const r=await fetch('config/pro-config.json',{cache:'no-cache'});if(r.ok){const c=await r.json();if(typeof c.password==='string'&&c.password.length)window.GYMLOG_PRO_PASSWORD=c.password}}catch(e){}const sig=proPasswordSignature(window.GYMLOG_PRO_PASSWORD||'12345678');if(readStored('gymlog_test_pro_active')==='1'&&readStored('gymlog_test_pro_signature')!==sig){removeStored('gymlog_test_pro_active');removeStored('gymlog_test_pro_signature')}}
 // La plantilla PRO publicada se restaura también en perfiles que guardaron una revisión antigua.
 function restoreOfficialProDays(dst,src,validatedDays){
- if(!dst.isTemplate||src.id!=='saaf23izmw4twqx1'||!(dst.id===src.id||dst.sourceTemplateId===src.id||dst.name===src.name)||!dst.days?.length)return false;
+ if(!dst.isTemplate||!['saaf23izmw4twqx1','v9qglsh2mw4twqx2'].includes(src.id)||!(dst.id===src.id||dst.sourceTemplateId===src.id||dst.name===src.name)||!dst.days?.length)return false;
  if(JSON.stringify(dst.days)===JSON.stringify(validatedDays))return false;
  dst.days=validatedDays;
  return true;

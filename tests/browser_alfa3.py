@@ -184,10 +184,12 @@ with sync_playwright() as p:
     ctx=browser.new_context(service_workers="block",accept_downloads=True)
     advanced=json.loads(json.dumps(FIXTURE))
     advanced["activeSession"]={"id":"advanced","routineId":"test-r","routineNameSnapshot":"Prueba avanzada","dayId":"d1","dayNameSnapshot":"Día de prueba","status":"active","startedAt":"2026-10-15T17:00:00.000Z","exercises":[{"id":"adv-a","exerciseId":"excel-1","name":"Press","exerciseNameSnapshot":"Press","sets":[{"id":"as1","weight":60,"reps":10,"completed":False}],"rest":120,"metric":"reps"},{"id":"adv-b","exerciseId":"excel-54","name":"Curl","exerciseNameSnapshot":"Curl","sets":[{"id":"bs1","weight":20,"reps":12,"completed":False}],"rest":120,"metric":"reps"}]}
+    for row in advanced["activeSession"]["exercises"]:
+        row["supersetId"]="legacy-pair"
     ctx.add_init_script("if(localStorage.getItem('gymlog_pruebas_db')===null)localStorage.setItem('gymlog_pruebas_db',"+json.dumps(json.dumps(advanced))+");")
     p2=ctx.new_page();p2.on("dialog",lambda d:d.accept());p2.goto(BASE);ready(p2);p2.locator('#quickResume').click()
-    open_disclosures(p2, p2.locator('[data-action="group-superset"][data-ex="adv-a"]').first)
-    p2.locator('[data-action="group-superset"][data-ex="adv-a"]').first.click();settled(p2)
+    expect(p2.locator('[data-action="group-superset"]')).to_have_count(0)
+    expect(p2.locator('[data-action="ungroup-superset"]')).to_have_count(2)
     assert state(p2)['activeSession']['exercises'][0]['supersetId']==state(p2)['activeSession']['exercises'][1]['supersetId']
     open_disclosures(p2, p2.locator('[data-action="edit-set-tech"][data-ex="adv-a"]'))
     p2.locator('[data-action="edit-set-tech"][data-ex="adv-a"]').click()
@@ -212,6 +214,8 @@ with sync_playwright() as p:
     fresh["activeSession"]={"id":"alfa7","routineId":"test-r","routineNameSnapshot":"Alfa 7","dayId":"d1","dayNameSnapshot":"Día de prueba","status":"active","startedAt":"2026-10-15T17:00:00.000Z","exercises":[]}
     for i,exercise in enumerate(["tamadu-75","excel-54","excel-75","excel-69","gl-cardio-001","gl-mob-001"]):
         fresh["activeSession"]["exercises"].append({"id":"a7-"+str(i),"exerciseId":exercise,"name":exercise,"exerciseNameSnapshot":exercise,"sets":[{"id":"s-"+str(i),"weight":60 if i<4 else "","reps":35 if i<4 else "","duration":600 if i>=4 else "","distance":2 if i==4 else "","completed":False}],"targetRir":2,"targetRpe":8,"rest":120,"metric":"cardio" if i==4 else "duration" if i==5 else "reps"})
+    for row in fresh["activeSession"]["exercises"][:4]:
+        row["supersetId"]="legacy-circuit"
     ctx.add_init_script("if(localStorage.getItem('gymlog_pruebas_db')===null)localStorage.setItem('gymlog_pruebas_db',"+json.dumps(json.dumps(fresh))+");")
     p7=ctx.new_page();p7.on("dialog",lambda d:d.accept());p7.goto(BASE);ready(p7);p7.locator('#quickResume').click()
     expect(p7.locator('[data-session-exercise="a7-0"]')).to_contain_text('RIR objetivo 2')
@@ -224,8 +228,7 @@ with sync_playwright() as p:
             return Math.abs(header.getBoundingClientRect().top -
                 document.querySelector('header.top').getBoundingClientRect().bottom) <= 2;
         }""", exercise_id)
-    open_disclosures(p7, p7.locator('[data-action="group-superset"][data-ex="a7-0"][data-count="4"]'))
-    p7.locator('[data-action="group-superset"][data-ex="a7-0"][data-count="4"]').click();settled(p7)
+    expect(p7.locator('[data-action="group-superset"]')).to_have_count(0)
     assert len(set(e['supersetId'] for e in state(p7)['activeSession']['exercises'][:4]))==1
     p7.locator('[data-action="toggle-set"][data-ex="a7-1"]').click();settled(p7)
     assert not state(p7)['activeSession']['exercises'][1]['sets'][0]['completed']
@@ -777,12 +780,14 @@ with sync_playwright() as p:
     ctx=browser.new_context(service_workers="block")
     sample=json.loads(json.dumps(FIXTURE))
     sample['routines'][0]['days'][0]['exercises']=[{'id':'g'+str(i),'exerciseId':'test-ex','name':'Press de prueba','sets':2,'reps':'8–12','rest':90,'metric':'reps'} for i in range(3)]+[{'id':'card20','exerciseId':'test-ex','name':'Cardio de prueba','sets':1,'reps':'60 s','rest':90,'metric':'cardio'},{'id':'mob20','exerciseId':'test-ex','name':'Movilidad de prueba','sets':1,'reps':'60 s','rest':90,'metric':'duration'}]
+    for row in sample['routines'][0]['days'][0]['exercises'][:3]:
+        row['supersetId']='legacy-planned-trio'
     ctx.add_init_script("if(localStorage.getItem('gymlog_pruebas_db')===null)localStorage.setItem('gymlog_pruebas_db',"+json.dumps(json.dumps(sample))+");")
     p20=ctx.new_page();p20.on("dialog",lambda d:d.accept());p20.goto(BASE);ready(p20)
     p20.locator('#nav [data-page="routines"]').click()
     open_disclosures(p20, p20.locator('[data-action="routine-edit"][data-id="test-r"]'))
     p20.locator('[data-action="routine-edit"][data-id="test-r"]').click()
-    p20.locator('[data-plan-group="0"][data-count="3"]').click()
+    expect(p20.locator('[data-plan-group]')).to_have_count(0)
     expect(p20.locator('[data-unplan-group]')).to_have_count(3)
     p20.locator('#saveRoutine').click();settled(p20)
     assert all(x.get('supersetId') for x in next(r for r in state(p20)['routines'] if r['id']=='test-r')['days'][0]['exercises'][:3])

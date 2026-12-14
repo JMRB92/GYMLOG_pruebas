@@ -1,4 +1,4 @@
-"""Closing regressions: one-tap recording, no empty history, clear groups and offline QR."""
+"""Closing regressions: one-tap recording, no empty history, no new grouping and offline QR."""
 import json
 import os
 from pathlib import Path
@@ -55,11 +55,8 @@ with sync_playwright() as pw:
         assert not state(page)['sessions']
         assert state(page)['activeSession']['id']==before
 
-        exercise.get_by_text('Técnicas avanzadas',exact=True).click()
-        expect(exercise.get_by_role('button',name='Superserie (2 ejercicios)')).to_be_visible()
-        expect(exercise.get_by_role('button',name='Triserie (3 ejercicios)')).to_be_visible()
-        expect(exercise.get_by_text('Agrupa este ejercicio y los siguientes.',exact=False)).to_be_visible()
-        exercise.get_by_text('Técnicas avanzadas',exact=True).click()
+        expect(exercise.locator('.gl-tech-actions')).to_have_count(0)
+        expect(page.locator('[data-action="group-superset"]')).to_have_count(0)
 
         row=exercise.locator('.setrow').first
         weight=row.locator('[data-set-field="weight"]')
@@ -80,4 +77,4 @@ with sync_playwright() as pw:
         assert saved['sessions'][0]['exercises'][0]['sets'][0]['completed']
         ctx.close()
     browser.close()
-print('Primer toque, bloqueo de entreno vacío, técnicas y QR offline: comprobados.')
+print('Primer toque, bloqueo de entreno vacío, sin botones de agrupación y QR offline: comprobados.')

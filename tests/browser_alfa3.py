@@ -90,13 +90,13 @@ with sync_playwright() as p:
     assert state(page)["restTimer"]["running"] is True
     page.reload();ready(page)
     assert state(page)["restTimer"]["running"] is True
-    expect(page.locator('#floatingTimer')).to_be_visible()
+    expect(page.locator('#floatingTimer')).to_be_hidden()
+    page.locator('#nav [data-page="more"]').click();page.locator('[data-go="timer"]').click()
     old_end=state(page)['restTimer']['end']
-    page.locator('#floatingTimerAdd').click();settled(page)
+    page.locator('[data-action="timer-add"][data-seconds="15"]').click();settled(page)
     assert abs(state(page)['restTimer']['end']-old_end-15000)<1000
-    page.locator('#floatingTimerToggle').click();settled(page)
+    page.locator('[data-action="timer-toggle"]').click();settled(page)
     assert state(page)['restTimer']['running'] is False
-    page.locator('#floatingTimerClose').click()
     expect(page.locator('#floatingTimer')).to_be_hidden()
     page.locator('#nav [data-page="library"]').click()
     page.wait_for_selector('.tamadu-body [data-muscle="4"]',timeout=20000)

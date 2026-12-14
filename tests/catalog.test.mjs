@@ -4,4 +4,15 @@ test('Catálogo completo de Tamadu, incluidas imágenes individuales y secuencia
 test('No recuperar catálogos antiguos',()=>{assert.ok(!html.includes("fetch('data/exercises-master.json')"));assert.ok(!html.includes("fetch('data/exercises-fallback.json')"));assert.ok(!read('sw.js').includes('exercises-fallback.json'));});
 
 test('Búsqueda por palabras independientes, músculos y acentos',()=>{const r={name:'Press de banca',equipment:'Barra',primary:['Pectoral mayor']};assert.ok(C.search(r,'barra pectoral préss'));assert.ok(!C.search(r,'mancuerna'));});
-test('Mejoras solo entre series comparables completadas',()=>{const a={weight:60,reps:10,completed:true},b={weight:62.5,reps:11,completed:true};assert.deepEqual(C.seriesImprovement(b,a,'kg','kg'),['+2.5 kg','+1 reps']);assert.deepEqual(C.seriesImprovement(b,a,'kg','lb'),[]);assert.deepEqual(C.seriesImprovement({...b,reps:8},a,'kg','kg'),[]);assert.deepEqual(C.seriesImprovement({...b,completed:false},a,'kg','kg'),[]);});
+test('Diferencias independientes de peso y repeticiones en series comparables',()=>{
+ const a={weight:60,reps:10,completed:true};
+ const changes=(b,unit='kg',oldUnit='kg')=>C.seriesChanges({...a,...b},a,unit,oldUnit);
+ assert.deepEqual(changes({weight:62.5,reps:8}),[{direction:'up',label:'+2.5 kg'},{direction:'down',label:'−2 reps'}]);
+ assert.deepEqual(changes({weight:57.5,reps:11}),[{direction:'down',label:'−2.5 kg'},{direction:'up',label:'+1 reps'}]);
+ assert.deepEqual(changes({weight:55}),[{direction:'down',label:'−5 kg'}]);
+ assert.deepEqual(changes({weight:55},'lb','lb'),[{direction:'down',label:'−5 lb'}]);
+ for(const x of [{},{weight:null},{weight:''},{weight:55,completed:false},{weight:55,type:'drop'},{weight:55,assistance:1}])assert.deepEqual(changes(x),[]);
+ assert.deepEqual(changes({weight:55},'kg','lb'),[]);
+ assert.deepEqual(changes({weight:55},'kg','unknown'),[]);
+ assert.deepEqual(changes({weight:60.0001}),[]);
+});

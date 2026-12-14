@@ -54,10 +54,16 @@ with sync_playwright() as pw:
         card=page.locator('.gl-library-card').filter(has=page.locator('button.exercise-open[data-exercise-id="'+row['id']+'"]')).first
         card.wait_for()
         thumb=card.locator('img.exercise-cover')
-        assert decoded(thumb, {'noPlaceholder':True}),row['id']
+        assert decoded(thumb, {'noPlaceholder':True,**({'contains':'assets/technogym-illustrations/'+row['id']+'-inicio.webp'} if row in tg else {})}),row['id']
         card.locator('button.exercise-open').click()
         detail=page.locator('#exerciseDetailImage')
         assert decoded(detail, {'noPlaceholder':True})
+        if row in tg:
+            assert decoded(detail, {'noPlaceholder':True,'exact':page.evaluate('(src)=>new URL(src,document.baseURI).href',row['image'])})
+            for phase in ['inicio','final']:
+                illustration=page.locator('[data-illustration-phase="'+phase+'"]')
+                assert decoded(illustration, {'contains':'assets/technogym-illustrations/'+row['id']+'-'+phase+'.webp'})
+                assert illustration.evaluate('(img)=>img.naturalWidth===820 && img.naturalHeight===820')
         if row in drafts:
             assert decoded(page.locator('.exercise-detail-image[src$="-final.webp"]'), {'noPlaceholder':True,'contains':'assets/review-exercises/'}),row['id']
         page.locator('#exerciseDetailClose').click()
@@ -76,7 +82,7 @@ with sync_playwright() as pw:
     if p.locator('#privacyAccept').count(): p.locator('#privacyAccept').click()
     p.locator('#quickResume').click()
     img=p.locator('[data-session-exercise="legacy-slot"] .exercise-inline-image')
-    assert decoded(img, {'noPlaceholder':True,'contains':'/assets/technogym/'}),'Legacy image'
+    assert decoded(img, {'noPlaceholder':True,'contains':'/assets/technogym-illustrations/'}),'Legacy image'
     p.locator('[data-session-exercise="legacy-slot"] .exercise-thumb-btn').click()
     assert decoded(p.locator('#exerciseDetailImage'), {})
     p.locator('#exerciseDetailClose').click()
@@ -132,7 +138,7 @@ with sync_playwright() as pw:
         const row=GymCatalog.pilot.find(r=>r.id===id);
         const refs=GymTechnogym.references[id];
         const primary=[...refs.execution,...refs.equipment].find(m=>m.image);
-        return [id,{thumb:new URL(GymCatalog.visual(row).image,location.href).href,
+        return [id,{thumb:new URL('assets/technogym-illustrations/'+id+'-inicio.webp',location.href).href,
                     detail:new URL(primary.image,location.href).href}];
     }))""",[model for _,model in equivalents])
     def assert_image(locator,url,label):

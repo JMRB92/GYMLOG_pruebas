@@ -39,3 +39,13 @@ test('Ventanas rápidas incluyen hoy y exactamente 7 o 30 días naturales',()=>{
 test('No modifica las sesiones ni los identificadores del historial',()=>{
  const original=structuredClone(base);R.build([base],'2026-12-10','2026-12-10');assert.deepEqual(base,original);assert.equal(base.id,'s1');
 });
+
+test('PDF generado localmente tiene cabecera y cierre válidos',async()=>{
+ await import('../js/exchange.js');
+ const report=R.build([base],'2026-12-10','2026-12-10');
+ const pdf=globalThis.GymExchange.pdf(report.lines);
+ const text=new TextDecoder('latin1').decode(pdf);
+ assert.ok(text.startsWith('%PDF-1.4'));
+ assert.ok(text.includes('%%EOF'));
+ assert.ok(pdf.length>500);
+});

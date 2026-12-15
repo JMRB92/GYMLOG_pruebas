@@ -24,7 +24,7 @@ with sync_playwright() as pw:
  page.goto(BASE)
  page.locator('#nav [data-page="home"]').wait_for()
  if page.locator('#privacyHide').count(): page.locator('#privacyHide').click()
- page.locator('[data-go="history"]').click()
+ page.get_by_role('button',name='Ver historial',exact=True).click()
  expect(page.locator('.gl-progress-export')).to_be_visible()
  with page.expect_download() as download_info:
   page.locator('[data-action="export-progress-pdf"][data-period="7"]').click()

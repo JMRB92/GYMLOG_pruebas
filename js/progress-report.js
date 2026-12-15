@@ -1,7 +1,7 @@
 /* Informes PDF de progreso: lectura pura del historial, sin red ni almacenamiento. */
 (function(root){
 'use strict';
-const validDate=value=>typeof value==='string'&&/^\\d{4}-\\d{2}-\\d{2}$/.test(value)&&new Date(value+'T12:00:00').toISOString().slice(0,10)===value;
+const validDate=value=>{if(typeof value!=='string'||!/^\\d{4}-\\d{2}-\\d{2}$/.test(value))return false;const [y,m,d]=value.split('-').map(Number),date=new Date(y,m-1,d,12);return date.getFullYear()===y&&date.getMonth()===m-1&&date.getDate()===d};
 const localDate=value=>{const d=new Date(value);return Number.isFinite(+d)?d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'):''};
 const fmtDate=value=>{const d=new Date(value);return Number.isFinite(+d)?d.toLocaleDateString('es-ES',{dateStyle:'long'}):'Fecha no disponible'};
 const fmtTime=value=>{const d=new Date(value);return Number.isFinite(+d)?d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}):''};

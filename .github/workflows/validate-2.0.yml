@@ -1,7 +1,7 @@
 name: Validación GYM LOG 2.0
 on:
   push:
-    branches: ['main']
+    branches: ['main','feature/exportar-progreso-pdf']
   pull_request:
     branches: ['main']
   workflow_dispatch:
@@ -42,7 +42,7 @@ jobs:
           done
   pages:
     name: Comprobar el despliegue de pruebas
-    if: github.event_name == 'push' && github.repository == 'JMRB92/GYMLOG_pruebas'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'JMRB92/GYMLOG_pruebas'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:

@@ -17,11 +17,24 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/storage-safety.mjs && node --test tests/*.test.mjs
-      - uses: actions/setup-python@v5
+      - name: Preparar entorno para verificar PDF aunque falle una prueba histórica ajena
+        if: always()
+        uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install playwright pypdf openpyxl
-      - run: python -m playwright install --with-deps chromium
+      - name: Instalar Playwright y lector PDF
+        if: always()
+        run: pip install playwright pypdf
+      - name: Instalar Chromium
+        if: always()
+        run: python -m playwright install --with-deps chromium
+      - name: Verificar descarga y lectura del PDF de progreso
+        if: always()
+        run: |
+          python -m http.server 8765 > /tmp/gymlog-http.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          python tests/browser_progress_pdf.py
+      - run: pip install openpyxl
       - name: Ejecutar las suites de Chromium
         run: |
           python -m http.server 8765 > /tmp/gymlog-http.log 2>&1 &

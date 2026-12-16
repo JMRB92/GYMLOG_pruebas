@@ -1,7 +1,7 @@
 name: Validación GYM LOG 2.0
 on:
   push:
-    branches: ['main']
+    branches: ['main','feature/exportar-progreso-pdf']
   pull_request:
     branches: ['main']
   workflow_dispatch:
@@ -17,11 +17,31 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/storage-safety.mjs && node --test tests/*.test.mjs
-      - uses: actions/setup-python@v5
+      - name: Preparar entorno para verificar PDF aunque falle una prueba histórica ajena
+        if: always()
+        uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install playwright pypdf openpyxl
-      - run: python -m playwright install --with-deps chromium
+      - name: Instalar Playwright y lector PDF
+        if: always()
+        run: pip install playwright pypdf
+      - name: Instalar Chromium
+        if: always()
+        run: python -m playwright install --with-deps chromium
+      - name: Verificar descarga y lectura del PDF de progreso
+        if: always()
+        run: |
+          python -m http.server 8765 > /tmp/gymlog-http.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          python tests/browser_progress_pdf.py
+      - name: Guardar captura visual de Descargar progreso
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gymlog-descargar-progreso-visual
+          path: artifacts/progress-download-tab.png
+          if-no-files-found: warn
+      - run: pip install openpyxl
       - name: Ejecutar las suites de Chromium
         run: |
           python -m http.server 8765 > /tmp/gymlog-http.log 2>&1 &
@@ -42,7 +62,7 @@ jobs:
           done
   pages:
     name: Comprobar el despliegue de pruebas
-    if: github.event_name == 'push' && github.repository == 'JMRB92/GYMLOG_pruebas'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'JMRB92/GYMLOG_pruebas'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:

@@ -41,13 +41,18 @@ jobs:
           name: gymlog-descargar-progreso-visual
           path: artifacts/progress-download-tab.png
           if-no-files-found: warn
-      - run: pip install openpyxl
+      - name: Instalar openpyxl para las suites de Chromium
+        if: always()
+        run: pip install openpyxl
       - name: Ejecutar las suites de Chromium
+        if: always()
         run: |
           python -m http.server 8765 > /tmp/gymlog-http.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           curl -fsS http://127.0.0.1:8765/ >/dev/null
           for suite in tests/browser*.py; do
+            # Esta prueba ya se ejecuta en el paso específico anterior.
+            [[ "$suite" == "tests/browser_progress_pdf.py" ]] && continue
             output="$(mktemp)"
             if python -u "$suite" > "$output" 2>&1; then
               cat "$output"

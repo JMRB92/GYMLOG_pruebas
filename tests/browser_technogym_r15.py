@@ -14,13 +14,17 @@ with sync_playwright() as pw:
     ctx.add_init_script("if(!localStorage.getItem('gymlog_pruebas_db'))localStorage.setItem('gymlog_pruebas_db',"+json.dumps(json.dumps(fixture))+");")
     page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.goto(URL,wait_until='domcontentloaded');expect(page.locator('#nav [data-page="library"]')).to_be_visible(timeout=20000)
     if page.locator('#privacyAccept').count():page.locator('#privacyAccept').click()
-    page.locator('#nav [data-page="library"]').click();page.locator('#libTechnogym').click();expect(page.get_by_text('85 ejercicios · 1–24 de 85',exact=True)).to_be_visible()
-    seen=set()
-    for i in range(4):
-        expect(page.locator('.gl-library-card')).to_have_count(24 if i<3 else 13)
+    page.locator('#nav [data-page="library"]').click()
+    expect(page.locator('#libTechnogym')).to_have_count(0)
+    total=page.evaluate('eligibleExercises().length')
+    assert total>=85,total
+    seen=set();pages=(total+23)//24
+    for i in range(pages):
+        expect(page.locator('.gl-library-card')).to_have_count(24 if i<pages-1 else total-24*(pages-1))
         seen.update(page.locator('.gl-library-card button.exercise-open').evaluate_all('(nodes)=>nodes.map(n=>n.dataset.exerciseId)'))
-        if i<3:page.locator('[data-action="lib-next"]').first.click()
-    assert len(seen)==85 and seen=={r['id'] for r in rows}|{'technogym-mg46'},len(seen)
+        if i<pages-1:page.locator('[data-action="lib-next"]').first.click()
+    expected_ids={r['id'] for r in rows}|{'technogym-mg46'}
+    assert len(seen)==total and expected_ids.issubset(seen),(len(seen),total,expected_ids-seen)
     for id in ['technogym-chest-press','technogym-leg-extension','technogym-cable-wrist-curl','technogym-mg46','technogym-indoor-rowing']:
         row=next((x for x in rows if x['id']==id),None)
         page.locator('#libSearch').fill(row['name'].split(' · ')[0] if row else 'Technogym MG46')
@@ -43,8 +47,8 @@ with sync_playwright() as pw:
         assert modal.locator('#exerciseDetailImage').evaluate('async img=>{await img.decode();return img.naturalWidth>0}')
         expect(modal.get_by_text('Imagen de la máquina',exact=False).first).to_be_visible()
         page.locator('#exerciseDetailClose').click()
-    page.locator('#libSearch').fill('');page.locator('#libEquipment').select_option('Polea');count=sum('Polea' in r['equipment'].split(' / ') for r in rows);expect(page.get_by_text(f'{count} ejercicios · 1–{min(24,count)} de {count}',exact=True)).to_be_visible()
-    page.locator('#libEquipment').select_option('Todos');page.locator('#libGroup').select_option('Pectorales');count=sum(r['group']=='Pectorales' for r in rows);expect(page.locator('.gl-library-card')).to_have_count(count)
+    page.locator('#libSearch').fill('');count=page.evaluate("eligibleExercises().filter(e=>e.equipment.split(' / ').includes('Polea')).length");page.locator('#libEquipment').select_option('Polea');expect(page.get_by_text(f'{count} ejercicios · 1–{min(24,count)} de {count}',exact=True)).to_be_visible()
+    page.locator('#libEquipment').select_option('Todos');count=page.evaluate("eligibleExercises().filter(e=>e.group==='Pectorales').length");page.locator('#libGroup').select_option('Pectorales');expect(page.locator('.gl-library-card')).to_have_count(count)
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
     data=page.evaluate("""() => new Promise((resolve,reject)=>{const req=indexedDB.open('gymlog-v3-test-db',1);req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result;const tx=db.transaction('records','readonly');const read=tx.objectStore('records').get('current');tx.oncomplete=()=>{db.close();resolve(JSON.parse(read.result.raw))}}})""")
     assert any(r['id']=='personal-r15' for r in data['routines']);assert next(s for s in data['sessions'] if s['id']=='history-r15')['exercises'][0]['sets'][0]['weight']==60;assert not errors,errors

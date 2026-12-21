@@ -1,16 +1,20 @@
 """Exercise the Progreso > Descargar progreso PDF flow in Chromium."""
 import json, os
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from pypdf import PdfReader
 from playwright.sync_api import expect, sync_playwright
 
 BASE = os.environ.get("GYMLOG_TEST_URL", "http://127.0.0.1:8765/")
+PDF_SESSION_DATE = (datetime.now(timezone.utc) - timedelta(days=2)).date().isoformat()
+PDF_SESSION_START = f"{PDF_SESSION_DATE}T17:00:00.000Z"
+PDF_SESSION_END = f"{PDF_SESSION_DATE}T18:00:00.000Z"
 SESSION = {
     "id": "pdf-session-1",
     "status": "completed",
-    "startedAt": "2026-12-10T17:00:00.000Z",
-    "completedAt": "2026-12-10T18:00:00.000Z",
+    "startedAt": PDF_SESSION_START,
+    "completedAt": PDF_SESSION_END,
     "routineNameSnapshot": "Torso",
     "dayNameSnapshot": "Día A",
     "weightUnit": "kg",
@@ -112,8 +116,8 @@ with sync_playwright() as pw:
             destination,
             expected,
         )
-        page.locator("#progressPdfFrom").fill("2026-12-10")
-        page.locator("#progressPdfTo").fill("2026-12-10")
+        page.locator("#progressPdfFrom").fill(PDF_SESSION_DATE)
+        page.locator("#progressPdfTo").fill(PDF_SESSION_DATE)
         download_and_check(
             page,
             panel.locator('[data-action="export-progress-pdf"][data-period="custom"]'),

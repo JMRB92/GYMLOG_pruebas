@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node tests/storage-safety.mjs && node --test tests/*.test.mjs --test-skip-pattern='Suplementos para los 22 posiciones de la plantilla PRO sin mutar ejercicios ni reutilizar enlaces erróneos'
+      - run: node tests/storage-safety.mjs && node --test --test-skip-pattern='Suplementos para los 22 posiciones de la plantilla PRO sin mutar ejercicios ni reutilizar enlaces erróneos'
       - name: Preparar entorno para verificar PDF aunque falle una prueba histórica ajena
         if: always()
         uses: actions/setup-python@v5

@@ -91,3 +91,23 @@ jobs:
           done
           echo "GitHub Pages todavía no sirve todos los archivos del commit ${GITHUB_SHA}."
           exit 1
+
+  routine-reorder-live:
+    name: Prueba interactiva de reordenamiento en GitHub Pages
+    needs: pages
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'JMRB92/GYMLOG_pruebas'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar Playwright y Chromium
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Probar subir, bajar, límites y persistencia en la web publicada
+        env:
+          GYMLOG_TEST_URL: https://jmrb92.github.io/GYMLOG_pruebas/
+        run: python -u tests/browser_routine_reorder.py

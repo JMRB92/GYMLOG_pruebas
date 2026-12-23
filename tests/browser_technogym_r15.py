@@ -18,7 +18,7 @@ with sync_playwright() as pw:
     expect(page.locator('#libTechnogym')).to_have_count(0)
     result_count=page.locator('.gl-library-controls + .muted.small')
     def displayed_total():
-        match=re.search(r'(\\d+)\\s+ejercicios',result_count.inner_text())
+        match=re.search(r'(\d+)\s+ejercicios',result_count.inner_text())
         assert match,result_count.inner_text()
         return int(match.group(1))
     total=displayed_total()

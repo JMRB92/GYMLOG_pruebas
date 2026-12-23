@@ -103,7 +103,7 @@ with sync_playwright() as pw:
               const r=dialog.getBoundingClientRect();
               const grids=[...dialog.querySelectorAll('.fieldgrid')];
               return r.left>=0 && r.right<=innerWidth+1 &&
-                grids.every(g=>getComputedStyle(g).gridTemplateColumns.split(' ').length===1) &&
+                grids.every(g=>{const cells=[...g.children];return cells.length<2||Math.abs(cells[0].getBoundingClientRect().left-cells[1].getBoundingClientRect().left)<1}) &&
                 overlay.scrollWidth<=innerWidth+1;
             }"""), width
             expect(modal.locator('#routineExSave')).to_be_visible()

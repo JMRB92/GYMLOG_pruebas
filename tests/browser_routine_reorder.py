@@ -24,7 +24,7 @@ read_state = """name => new Promise((resolve, reject) => {
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(headless=True, executable_path=os.environ.get('GYMLOG_CHROMIUM_PATH'))
-    for width in (390, 1280):
+    for width in (320, 360, 390, 430, 1280):
         context = browser.new_context(viewport={'width': width, 'height': 850},
                                       is_mobile=width < 600, has_touch=width < 600,
                                       service_workers='block')
@@ -68,6 +68,47 @@ with sync_playwright() as pw:
             )
 
         open_editor()
+        # The routine editor must not compress its exercise description or controls.
+        if width <= 600:
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), width
+            rows = page.locator('#daysEdit .routine-exercise-row')
+            assert rows.count() >= 3
+            for index in range(rows.count()):
+                row = rows.nth(index)
+                geometry = row.evaluate("""el => {
+                  const r=el.getBoundingClientRect();
+                  const info=el.querySelector('.routine-exercise-info').getBoundingClientRect();
+                  const actions=el.querySelector('.routine-exercise-actions').getBoundingClientRect();
+                  const reorder=el.querySelector('.routine-exercise-reorder').getBoundingClientRect();
+                  return {width:innerWidth, scrollWidth:document.documentElement.scrollWidth,
+                    row:{left:r.left,right:r.right},info:{left:info.left,right:info.right},
+                    actions:{left:actions.left,right:actions.right},
+                    reorder:{left:reorder.left,right:reorder.right},
+                    display:getComputedStyle(el).display};
+                }""")
+                assert geometry['display'] == 'grid', (width, geometry)
+                assert geometry['scrollWidth'] <= geometry['width'] + 1, (width, geometry)
+                assert geometry['info']['left'] >= geometry['row']['left'] - 1
+                assert geometry['info']['right'] <= geometry['row']['right'] + 1
+                assert geometry['actions']['left'] >= geometry['row']['left'] - 1
+                assert geometry['actions']['right'] <= geometry['row']['right'] + 1
+                assert geometry['reorder']['left'] >= geometry['row']['left'] - 1
+                assert geometry['reorder']['right'] <= geometry['row']['right'] + 1
+            page.locator('#daysEdit [data-day="0"][data-edit-ex="0"]').click()
+            modal = page.locator('#routineExerciseModal')
+            expect(modal).to_be_visible()
+            assert page.evaluate("""() => {
+              const overlay=document.querySelector('#routineExerciseModal');
+              const dialog=overlay.querySelector('.exercise-modal');
+              const r=dialog.getBoundingClientRect();
+              const grids=[...dialog.querySelectorAll('.fieldgrid')];
+              return r.left>=0 && r.right<=innerWidth+1 &&
+                grids.every(g=>getComputedStyle(g).gridTemplateColumns.split(' ').length===1) &&
+                overlay.scrollWidth<=innerWidth+1;
+            }"""), width
+            expect(modal.locator('#routineExSave')).to_be_visible()
+            modal.locator('#routineExCancel').click()
+            expect(modal).to_have_count(0)
         initial = [e['name'] for e in duplicate['days'][0]['exercises']]
         up_first = page.locator('#daysEdit [data-day="0"][data-move-ex="0"][data-direction="-1"]')
         down_last = page.locator(f'#daysEdit [data-day="0"][data-move-ex="{len(initial)-1}"][data-direction="1"]')

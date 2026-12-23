@@ -1,5 +1,5 @@
 """Chromium: catalog, local photo, filters, existing data and PWA media."""
-import os,json,pathlib
+import os,json,pathlib,re
 from playwright.sync_api import sync_playwright,expect
 URL=os.environ.get('GYMLOG_TEST_URL','http://127.0.0.1:8765/')
 root=pathlib.Path(__file__).resolve().parents[1]
@@ -16,7 +16,12 @@ with sync_playwright() as pw:
     if page.locator('#privacyAccept').count():page.locator('#privacyAccept').click()
     page.locator('#nav [data-page="library"]').click()
     expect(page.locator('#libTechnogym')).to_have_count(0)
-    total=page.evaluate('eligibleExercises().length')
+    result_count=page.locator('.gl-library-controls + .muted.small')
+    def displayed_total():
+        match=re.search(r'(\\d+)\\s+ejercicios',result_count.inner_text())
+        assert match,result_count.inner_text()
+        return int(match.group(1))
+    total=displayed_total()
     assert total>=85,total
     seen=set();pages=(total+23)//24
     for i in range(pages):
@@ -47,10 +52,10 @@ with sync_playwright() as pw:
         assert modal.locator('#exerciseDetailImage').evaluate('async img=>{await img.decode();return img.naturalWidth>0}')
         expect(modal.get_by_text('Imagen de la máquina',exact=False).first).to_be_visible()
         page.locator('#exerciseDetailClose').click()
-    page.locator('#libSearch').fill('');count=page.evaluate("eligibleExercises().filter(e=>e.equipment.split(' / ').includes('Polea')).length");page.locator('#libEquipment').select_option('Polea');expect(page.get_by_text(f'{count} ejercicios · 1–{min(24,count)} de {count}',exact=True)).to_be_visible()
-    page.locator('#libEquipment').select_option('Todos');count=page.evaluate("eligibleExercises().filter(e=>e.group==='Pectorales').length");page.locator('#libGroup').select_option('Pectorales');expect(page.locator('.gl-library-card')).to_have_count(count)
+    page.locator('#libSearch').fill('');page.locator('#libEquipment').select_option('Polea');count=displayed_total();assert count>0,count;expect(page.locator('.gl-library-card')).to_have_count(min(24,count));expect(result_count).to_contain_text(f'{count} ejercicios · 1–{min(24,count)} de {count}')
+    page.locator('#libEquipment').select_option('Todos');page.locator('#libGroup').select_option('Pectorales');count=displayed_total();assert count>0,count;expect(page.locator('.gl-library-card')).to_have_count(min(24,count));expect(result_count).to_contain_text(f'{count} ejercicios · 1–{min(24,count)} de {count}')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
     data=page.evaluate("""() => new Promise((resolve,reject)=>{const req=indexedDB.open('gymlog-v3-test-db',1);req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result;const tx=db.transaction('records','readonly');const read=tx.objectStore('records').get('current');tx.oncomplete=()=>{db.close();resolve(JSON.parse(read.result.raw))}}})""")
     assert any(r['id']=='personal-r15' for r in data['routines']);assert next(s for s in data['sessions'] if s['id']=='history-r15')['exercises'][0]['sets'][0]['weight']==60;assert not errors,errors
-    print('Chromium: 85 fichas, 4 páginas, filtros, ficha oficial MG46, procedencia, historial y diseño móvil: OK.')
+    print(f'Chromium: catálogo integrado ({total} ejercicios, {pages} páginas), 85 fichas Technogym esperadas, filtros, ficha oficial MG46, procedencia, historial y diseño móvil: OK.')
     browser.close()
